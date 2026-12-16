@@ -55,9 +55,19 @@ platform suffix from snapshot names for this reason — names are exactly
 
 ## CI
 
-`.github/workflows/visual.yml` runs the sweep on `workflow_dispatch` and a
-weekly cron (ubuntu-latest, Node 24.18). It is intentionally **not** part of
-`ci.yml` because the baselines are platform-bound. On failure it uploads
+`.github/workflows/visual.yml` runs the sweep on demand (ubuntu-latest, Node
+24.18). Run it on a release branch before merging:
+
+```bash
+gh workflow run visual.yml --ref <branch>                  # compare
+gh workflow run visual.yml --ref <branch> -f update=true   # regenerate
+```
+
+With `update=true` it uploads fresh PNGs as the `visual-baselines` artifact;
+review them and commit them to `docs-pages.spec.ts-snapshots/`. Prefer that to
+regenerating locally: another Linux box has other fonts. The sweep is
+intentionally **not** part of `ci.yml` because the baselines are
+platform-bound. On failure it uploads
 `playwright-report/` and `test-results/` (which contain the actual/diff
 images) as an artifact.
 

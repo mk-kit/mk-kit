@@ -24,6 +24,8 @@ const DENSITY_STORAGE_KEY = 'mk-kit-density';
 
 /**
  * Curated representative routes (see projects/docs/src/app/app.routes.ts).
+ * `/changelog` is left out on purpose: every release rewrites it, so its
+ * baseline would be stale by definition.
  * Note: there is no dedicated "touch" route in the docs — the signature pad
  * (the touch-input component page) stands in for that slot.
  */
@@ -33,10 +35,8 @@ const ROUTES: ReadonlyArray<{
   /** CSS selector that must exist before capturing (async-loaded content). */
   waitFor?: string;
   /**
-   * Capture the viewport only. The changelog renders the whole release
-   * history through mk-markdown — its full-page height never stabilizes for
-   * Playwright (content pops in after the async fetch) and a tens-of-
-   *-thousands-of-pixels baseline would bloat the repo for no extra signal.
+   * Capture the viewport only: for pages whose full height is tens of
+   * thousands of pixels and would bloat the repo for no extra signal.
    */
   viewportOnly?: boolean;
 }> = [
@@ -79,12 +79,6 @@ const ROUTES: ReadonlyArray<{
     waitFor: '.api-item[open] .api-table',
     viewportOnly: true,
   },
-  {
-    path: '/changelog',
-    slug: 'changelog',
-    waitFor: '.mk-markdown h2',
-    viewportOnly: true,
-  },
   { path: '/components/signature', slug: 'signature' },
   { path: '/components/drag-drop', slug: 'drag-drop' },
 ];
@@ -121,8 +115,8 @@ async function settle(page: Page, viewportOnly = false): Promise<void> {
   // Chromium load lazy fallback fonts for below-the-fold glyphs, which
   // reflows text across the whole page ONCE (observed ~90px height change on
   // the table page). Take a throwaway full-page shot so the comparison only
-  // ever sees the post-reflow, stable layout. Viewport-only routes (the
-  // changelog) skip the full-page pass — their rendered height exceeds what
+  // ever sees the post-reflow, stable layout. Viewport-only routes
+  // skip the full-page pass — their rendered height exceeds what
   // Chromium will rasterize in one texture and the capture never returns.
   await page.screenshot({ fullPage: !viewportOnly });
   await page.evaluate(async () => {
