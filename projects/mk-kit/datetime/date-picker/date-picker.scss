@@ -130,6 +130,10 @@
 
 /* Popover panel — positioning (fixed, top layer) owned by mkAnchoredPanel. */
 .mk-date-picker__panel {
+  /* Drop the UA [popover] frame: the calendar inside is the surface. */
+  padding: 0;
+  border: 0;
+  background: transparent;
   box-shadow: var(--mk-shadow-lg);
   border-radius: var(--mk-radius-lg);
 }
