@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { DOCS_STYLE_STORAGE_KEY } from './shared/docs-style';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -56,7 +57,7 @@ describe('App', () => {
     expect([...links].every((a) => !!a.getAttribute('href'))).toBe(true);
   });
 
-  it('opens the appearance popover with theme, contrast and density groups', async () => {
+  it('opens the appearance popover with theme, style, contrast and density groups', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const trigger = fixture.nativeElement.querySelector('.docs-appearance-btn') as HTMLButtonElement;
@@ -70,7 +71,7 @@ describe('App', () => {
     const groups = [...panel.querySelectorAll('mk-button-toggle-group')].map((g) =>
       g.getAttribute('aria-label'),
     );
-    expect(groups).toEqual(['Theme', 'Contrast', 'Density']);
+    expect(groups).toEqual(['Theme', 'Style', 'Contrast', 'Density']);
 
     // Picking a value applies it through the theme service.
     const dark = [...panel.querySelectorAll('mk-button-toggle button')].find(
@@ -79,5 +80,43 @@ describe('App', () => {
     dark.click();
     await fixture.whenStable();
     expect(document.documentElement.getAttribute('data-mk-theme')).toBe('dark');
+  });
+
+  describe('glass style', () => {
+    const root = document.documentElement;
+    const reset = () => {
+      localStorage.removeItem(DOCS_STYLE_STORAGE_KEY);
+      root.removeAttribute('data-mk-preset');
+    };
+    beforeEach(reset);
+    afterEach(reset);
+
+    it('is applied from the appearance popover, remembered, and can be undone', async () => {
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      (fixture.nativeElement.querySelector('.docs-appearance-btn') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      const pick = async (label: string) => {
+        const group = document.querySelector('mk-button-toggle-group[aria-label="Style"]')!;
+        const button = [...group.querySelectorAll('button')].find((b) => b.textContent?.trim() === label)!;
+        button.click();
+        await fixture.whenStable();
+      };
+
+      await pick('Glass');
+      expect(root.getAttribute('data-mk-preset')).toBe('glass');
+      expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('glass');
+
+      await pick('Default');
+      expect(root.hasAttribute('data-mk-preset')).toBe(false);
+      expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('default');
+    });
+
+    it('restores the remembered style on load', async () => {
+      localStorage.setItem(DOCS_STYLE_STORAGE_KEY, 'glass');
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      expect(root.getAttribute('data-mk-preset')).toBe('glass');
+    });
   });
 });

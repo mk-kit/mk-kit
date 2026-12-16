@@ -4,6 +4,26 @@ All notable changes to **`@mk-kit/ui`** (published as `@mkornas/ui` up to
 0.33.0). The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions are published to npm on `v*` tags. Dates are ISO-8601.
 
+## [0.61.0] — 2026-12-16
+
+### Added
+
+- **`glass` preset** (`@mk-kit/ui/presets/glass.css`,
+  `<html data-mk-preset="glass">`) — a "liquid glass" look in light and dark.
+  Content stays on solid surfaces; menus, pickers, popovers, dialogs, sheets,
+  drawers, toasts and the app-shell header become a tinted blur with a specular
+  rim. Text on glass holds WCAG AA over any backdrop at the default opacities.
+  Panels turn solid for `prefers-reduced-transparency`, in print and without
+  `backdrop-filter`; the preset steps aside for high contrast and forced
+  colours. Tunable through `--mk-glass-opacity`, `--mk-glass-opacity-thick`,
+  `--mk-glass-blur`, `--mk-glass-saturate` and `--mk-glass-ambient-1` / `-2`.
+
+### Fixed
+
+- **A thick black (light) or white (dark) frame around the calendar popover** of
+  `mk-date-picker`, `mk-date-range-picker` and `mk-week-picker`. The panels
+  never reset the browser's default `[popover]` border, padding and background.
+
 ## [0.60.2] — 2026-10-09
 
 ### Fixed

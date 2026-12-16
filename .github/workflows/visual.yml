@@ -3,11 +3,20 @@ name: Visual regression
 # Screenshot sweep of the docs site against committed Linux baselines.
 # Deliberately NOT part of ci.yml: font rasterization differs across OSes, so
 # these snapshots are only meaningful on the same platform they were generated
-# on (ubuntu). Run on demand or on the weekly schedule.
+# on (ubuntu). Run it by hand on a release branch before merging:
+#
+#   gh workflow run visual.yml --ref <branch>                  # compare
+#   gh workflow run visual.yml --ref <branch> -f update=true   # regenerate
+#
+# `update` changes nothing in the repo: it uploads fresh PNGs as the
+# `visual-baselines` artifact, to be reviewed and committed.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+    inputs:
+      update:
+        description: Regenerate the baselines and upload them as an artifact
+        type: boolean
+        default: false
 
 concurrency:
   group: visual-${{ github.ref }}
@@ -33,7 +42,21 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run visual tests
+        if: ${{ !inputs.update }}
         run: npm run test:visual
+
+      - name: Regenerate baselines
+        if: ${{ inputs.update }}
+        run: npm run test:visual:update
+
+      - name: Upload regenerated baselines
+        if: ${{ inputs.update }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: visual-tests/docs-pages.spec.ts-snapshots
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload report and diffs
         if: failure()

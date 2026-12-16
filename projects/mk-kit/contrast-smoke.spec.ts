@@ -10,6 +10,7 @@
  * Add a pair here whenever a component picks a text token for a surface.
  */
 import css from './src/styles/mk-kit.css' with { loader: 'text' };
+import glassCss from './src/styles/presets/glass.css' with { loader: 'text' };
 import momentumCss from './src/styles/presets/momentum.css' with { loader: 'text' };
 import { type MkRgb, mkContrastRatio, mkParseRgb } from '@mk-kit/ui/data/charts';
 
@@ -78,24 +79,80 @@ describe('theme token contrast (WCAG AA)', () => {
  * fails loudly instead of silently testing the wrong colour, which is the
  * point: every pair below must be fully covered by the preset itself.
  */
-describe('preset "momentum" token contrast (WCAG AA)', () => {
-  for (const theme of ['light', 'dark'] as const) {
-    for (const { text, bg, where } of PAIRS) {
-      it(`${theme}: --mk-${text} on --mk-${bg} ≥ 4.5:1 (${where})`, () => {
+for (const [preset, presetCss] of [
+  ['momentum', momentumCss],
+  ['glass', glassCss],
+] as const) {
+  describe(`preset "${preset}" token contrast (WCAG AA)`, () => {
+    for (const theme of ['light', 'dark'] as const) {
+      for (const { text, bg, where } of PAIRS) {
+        it(`${theme}: --mk-${text} on --mk-${bg} ≥ 4.5:1 (${where})`, () => {
+          expect(
+            mkContrastRatio(token(text, theme, presetCss), token(bg, theme, presetCss)),
+          ).toBeGreaterThanOrEqual(AA);
+        });
+      }
+      it(`${theme}: --mk-primary-contrast on --mk-primary ≥ 4.5:1 (solid button labels)`, () => {
         expect(
-          mkContrastRatio(token(text, theme, momentumCss), token(bg, theme, momentumCss)),
+          mkContrastRatio(token('primary-contrast', theme, presetCss), token('primary', theme, presetCss)),
         ).toBeGreaterThanOrEqual(AA);
       });
+      for (const tone of ['success', 'warning', 'danger', 'info'] as const) {
+        it(`${theme}: --mk-${tone}-subtle-text on --mk-${tone}-subtle ≥ 4.5:1 (soft badges, alerts)`, () => {
+          expect(
+            mkContrastRatio(token(`${tone}-subtle-text`, theme, presetCss), token(`${tone}-subtle`, theme, presetCss)),
+          ).toBeGreaterThanOrEqual(AA);
+        });
+      }
     }
-    it(`${theme}: --mk-primary-contrast on --mk-primary ≥ 4.5:1 (solid button labels)`, () => {
-      expect(
-        mkContrastRatio(token('primary-contrast', theme, momentumCss), token('primary', theme, momentumCss)),
-      ).toBeGreaterThanOrEqual(AA);
-    });
-    for (const tone of ['success', 'warning', 'danger', 'info'] as const) {
-      it(`${theme}: --mk-${tone}-subtle-text on --mk-${tone}-subtle ≥ 4.5:1 (soft badges, alerts)`, () => {
+  });
+}
+
+/**
+ * Text on glass has no fixed background: it is the tint over whatever scrolls
+ * underneath. Luminance is extreme at the extremes, so a pair that holds over
+ * a pure black AND a pure white backdrop holds over anything between them.
+ * The sheen (a white gradient) is added at its strongest point.
+ */
+describe('preset "glass" text on the material (WCAG AA over any backdrop)', () => {
+  const value = (name: string, theme: 'light' | 'dark'): string => {
+    const all = [...glassCss.matchAll(new RegExp(`--mk-${name}:\\s*([^;]+);`, 'g'))];
+    expect(all.length, `--mk-${name} declared`).toBeGreaterThan(0);
+    return (theme === 'light' ? all[0] : all[all.length - 1])[1];
+  };
+  const over = (top: MkRgb, alpha: number, under: MkRgb): MkRgb => [
+    top[0] * alpha + under[0] * (1 - alpha),
+    top[1] * alpha + under[1] * (1 - alpha),
+    top[2] * alpha + under[2] * (1 - alpha),
+  ];
+  const BLACK: MkRgb = [0, 0, 0];
+  const WHITE: MkRgb = [255, 255, 255];
+
+  it('does not gate the material on a negated prefers-reduced-transparency', () => {
+    // Safari and Firefox do not know the feature, so `not (…)` is false there
+    // and the whole block would be dropped.
+    expect(glassCss).not.toMatch(/not \(prefers-reduced-transparency/);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    for (const opacity of ['glass-opacity', 'glass-opacity-thick']) {
+      for (const text of ['text', 'glass-text-muted', 'glass-danger-text']) {
+        it(`${theme}: --mk-${text} at --mk-${opacity}`, () => {
+          const alpha = parseFloat(value(opacity, theme)) / 100;
+          const sheen = parseFloat(/rgba\(255, 255, 255, ([\d.]+)\)/.exec(value('glass-sheen', theme))![1]);
+          const ink = token(text, theme, glassCss);
+          for (const backdrop of [BLACK, WHITE]) {
+            const glass = over(token('glass-tint', theme, glassCss), alpha, backdrop);
+            expect(mkContrastRatio(ink, glass)).toBeGreaterThanOrEqual(AA);
+            expect(mkContrastRatio(ink, over(WHITE, sheen, glass))).toBeGreaterThanOrEqual(AA);
+          }
+        });
+      }
+    }
+    for (const pool of ['glass-ambient-1', 'glass-ambient-2']) {
+      it(`${theme}: --mk-text-subtle on the --mk-${pool} page glow`, () => {
         expect(
-          mkContrastRatio(token(`${tone}-subtle-text`, theme, momentumCss), token(`${tone}-subtle`, theme, momentumCss)),
+          mkContrastRatio(token('text-subtle', theme, glassCss), token(pool, theme, glassCss)),
         ).toBeGreaterThanOrEqual(AA);
       });
     }

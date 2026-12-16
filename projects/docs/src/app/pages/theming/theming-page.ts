@@ -13,12 +13,16 @@ import {
   MkBadge,
   MkButton,
   MkCard,
+  MkMenu,
+  MkMenuItem,
+  MkMenuTrigger,
   MkProgressBar,
   MkSwitch,
   MkThemeService,
   mkAccentSwatch,
   type MkAccentKey,
 } from '@mk-kit/ui';
+import { DocsStyleService } from '../../shared/docs-style';
 
 interface TokenRow {
   name: string;
@@ -31,7 +35,7 @@ interface TokenGroup {
 
 @Component({
   selector: 'docs-theming-page',
-  imports: [MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar],
+  imports: [MkButton, MkCard, MkBadge, MkAlert, MkMenu, MkMenuItem, MkMenuTrigger, MkSwitch, MkProgressBar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -165,6 +169,50 @@ interface TokenGroup {
         Manrope but does not load it — add the Google Fonts link (weights
         500–800) or the stack falls back to the system sans.
       </p>
+
+      <h3>glass</h3>
+      <p>
+        A "liquid glass" look. Content — cards, tables, inputs — stays on solid
+        surfaces; whatever floats or navigates (menus, pickers, popovers,
+        dialogs, sheets, drawers, toasts, the app-shell header) turns into a
+        tinted blur with a specular rim. It belongs on
+        <code class="docs-inline">&lt;html&gt;</code>, because dialogs and
+        toasts render under <code class="docs-inline">&lt;body&gt;</code>. Try it
+        on this whole site (also under Appearance in the header; the choice is
+        remembered), then open the menu below, or scroll and watch the header:
+      </p>
+      <div class="tp-toggle">
+        <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.isGlass() ? 'default' : 'glass')">
+          {{ docsStyle.isGlass() ? 'Turn glass off' : 'Turn glass on' }}
+        </button>
+        <button mkButton variant="soft" tone="primary" [mkMenuTriggerFor]="glassMenu">Open a menu</button>
+        <mk-menu #glassMenu>
+          <mk-menu-item>Rename</mk-menu-item>
+          <mk-menu-item>Duplicate</mk-menu-item>
+          <mk-menu-item>Move to…</mk-menu-item>
+        </mk-menu>
+      </div>
+      <pre class="tp-code"><code>{{ glassCode }}</code></pre>
+      <ul>
+        <li>
+          <strong>Legible over anything.</strong> At the default opacities, body,
+          muted and danger text on glass clear 4.5:1 over a pure black and a pure
+          white backdrop. Lower
+          <code class="docs-inline">--mk-glass-opacity</code> for a clearer
+          pane only when you control what scrolls underneath.
+        </li>
+        <li>
+          <strong>Steps aside.</strong> Panels turn solid for
+          <code class="docs-inline">prefers-reduced-transparency</code>, in
+          print and without <code class="docs-inline">backdrop-filter</code>;
+          the whole preset yields to high contrast and forced colours.
+        </li>
+        <li>
+          <strong>No refraction.</strong> Bending the backdrop at the rim needs
+          an SVG filter that only Chromium renders, so the rim is drawn with
+          light instead and looks the same in every browser.
+        </li>
+      </ul>
 
       <h3>Runtime accent</h3>
       <p>
@@ -428,6 +476,22 @@ this.theme.toggleContrast();   // flip normal <-> high
 
 <!-- or just one region -->
 <section data-mk-preset="momentum">…</section>`;
+
+  protected readonly glassCode = `/* styles.css */
+@import '@mk-kit/ui/styles.css';
+@import '@mk-kit/ui/presets/glass.css';
+
+<!-- index.html -->
+<html data-mk-preset="glass">
+
+/* optional tuning */
+:root[data-mk-preset='glass'] {
+  --mk-glass-opacity: 70%;       /* menus, pickers, header */
+  --mk-glass-opacity-thick: 80%; /* dialogs, sheets, drawers */
+  --mk-glass-blur: 28px;
+}`;
+
+  protected readonly docsStyle = inject(DocsStyleService);
 
   protected readonly primary = signal('#4f46e5');
   protected readonly primaryHover = signal('#4338ca');

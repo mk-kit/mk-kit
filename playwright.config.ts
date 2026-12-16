@@ -59,10 +59,11 @@ export default defineConfig({
 
   webServer: {
     /* The docs import `@mk-kit/ui` from dist/mk-kit (tsconfig paths), so the
-     * library must be built first — same order as verify.yml. Schematics are
-     * not needed for rendering, so only theme + ng build mk-kit run here. */
+     * library must be built first, and it imports `@mk-kit/core` and
+     * `@mk-kit/validators` from dist/ in turn — same order as `build:lib`.
+     * Schematics are not needed for rendering, so they are left out. */
     command:
-      'npm run build:theme && ng build mk-kit && npm run build && node visual-tests/serve.mjs',
+      'npm run build:core && npm run build:validators && npm run build:theme && ng build mk-kit && npm run build && node visual-tests/serve.mjs',
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env['CI'],
     timeout: 600_000,
