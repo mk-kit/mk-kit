@@ -1,0 +1,352 @@
+/* =========================================================================
+ * Glass — a "liquid glass" preset
+ * -------------------------------------------------------------------------
+ *   import '@mk-kit/ui/styles.css';
+ *   import '@mk-kit/ui/presets/glass.css';
+ *   <html data-mk-preset="glass">
+ *
+ * Two layers, after Apple's guidance for the material:
+ *   - CONTENT (cards, tables, inputs) stays on solid surfaces.
+ *   - What FLOATS or navigates (menus, pickers, popovers, dialogs, sheets,
+ *     drawers, toasts, the app-shell header) becomes glass: a tinted blur of
+ *     whatever is behind it, a specular rim and a deep, soft shadow.
+ *
+ * Put it on <html>: dialogs, sheets and toasts render under <body>, so a
+ * preset on a subtree does not reach them.
+ *
+ * Tuning — override on the same element:
+ *   --mk-glass-opacity        tint of small panels (menus, pickers, header)
+ *   --mk-glass-opacity-thick  tint of large ones (dialogs, sheets, drawers)
+ *   --mk-glass-blur, --mk-glass-saturate
+ *   --mk-glass-ambient-1/-2   the two colour pools behind the page
+ * The default opacities are the point where text on glass still clears WCAG
+ * AA over ANY backdrop, pure black and pure white included
+ * (`contrast-smoke.spec.ts` does the maths). Lower them only when you control
+ * what scrolls underneath.
+ *
+ * The glass turns solid for `prefers-reduced-transparency`, in print and where
+ * `backdrop-filter` is missing. The whole preset steps aside for
+ * `data-mk-contrast="high"`, `prefers-contrast: more` and forced colours.
+ *
+ * Real refraction (bending the backdrop at the rim) is not attempted: it needs
+ * an SVG filter inside `backdrop-filter`, which only Chromium renders.
+ * ========================================================================= */
+/* Theme-independent: geometry, type, motion, the material's optics. */
+/* Small floating panels. The inner surfaces listed in $clear go transparent. */
+/* Large panels that carry forms and prose: a thicker tint. */
+/* A solid strip or widget inside a panel would hide the glass. */
+/* A subtree that asks for high contrast keeps solid panels. */
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  /* Light (default) + the theme-independent tokens. */
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) {
+    color-scheme: light;
+    --mk-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mk-letter-spacing-tight: -0.018em;
+    --mk-radius-xs: 6px;
+    --mk-radius-sm: 10px;
+    --mk-radius-md: 14px;
+    --mk-radius-lg: 18px;
+    --mk-radius-xl: 24px;
+    --mk-radius-2xl: 32px;
+    --mk-duration-fast: 160ms;
+    --mk-duration-normal: 280ms;
+    --mk-duration-slow: 420ms;
+    --mk-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+    --mk-glass-blur: 22px;
+    --mk-glass-saturate: 180%;
+    --mk-bg: #eef1f7;
+    --mk-surface: #ffffff;
+    --mk-surface-2: #f4f6fa;
+    --mk-surface-3: #e8ecf3;
+    --mk-surface-inverse: #1b1d26;
+    --mk-overlay-scrim: rgba(20, 24, 40, 0.28);
+    --mk-text: #14161d;
+    --mk-text-muted: #3d4250;
+    --mk-text-subtle: #5a6070;
+    --mk-text-inverse: #ffffff;
+    --mk-text-disabled: #a3a9b8;
+    --mk-border: #dde2ec;
+    --mk-border-strong: #c3cad8;
+    --mk-border-subtle: #e8ecf3;
+    --mk-hover-overlay: rgba(20, 24, 40, 0.05);
+    --mk-active-overlay: rgba(20, 24, 40, 0.1);
+    --mk-selected-bg: #dfeaff;
+    --mk-selected-text: #0b4bb3;
+    --mk-primary: #0a64e0;
+    --mk-primary-hover: #0957c4;
+    --mk-primary-active: #084aa8;
+    --mk-primary-contrast: #ffffff;
+    --mk-primary-subtle: #e1ecff;
+    --mk-primary-subtle-hover: #cfe0ff;
+    --mk-primary-subtle-text: #0b4bb3;
+    --mk-success: #15803d;
+    --mk-success-hover: #166534;
+    --mk-success-contrast: #ffffff;
+    --mk-success-subtle: #e0f6e8;
+    --mk-success-subtle-text: #14622f;
+    --mk-warning: #b45309;
+    --mk-warning-hover: #92400e;
+    --mk-warning-contrast: #ffffff;
+    --mk-warning-subtle: #fdf0de;
+    --mk-warning-subtle-text: #8a3c0d;
+    --mk-danger: #d9252b;
+    --mk-danger-hover: #b91c22;
+    --mk-danger-contrast: #ffffff;
+    --mk-danger-text: #bf1d23;
+    --mk-danger-subtle: #fde8e8;
+    --mk-danger-subtle-text: #a51a1f;
+    --mk-info: #0369a1;
+    --mk-info-hover: #075985;
+    --mk-info-contrast: #ffffff;
+    --mk-info-subtle: #e0f2fc;
+    --mk-info-subtle-text: #075985;
+    --mk-neutral-subtle: #e8ecf3;
+    --mk-neutral-subtle-hover: #dde2ec;
+    --mk-neutral-subtle-text: #343947;
+    --mk-focus-ring: #0a64e0;
+    --mk-shadow-xs: 0 1px 2px rgba(20, 24, 40, 0.05);
+    --mk-shadow-sm: 0 2px 8px rgba(20, 24, 40, 0.06);
+    --mk-shadow-md: 0 8px 22px rgba(20, 24, 40, 0.1);
+    --mk-shadow-lg: 0 16px 40px rgba(20, 24, 40, 0.16), 0 2px 8px rgba(20, 24, 40, 0.06);
+    --mk-shadow-xl: 0 32px 80px rgba(20, 24, 40, 0.24), 0 4px 16px rgba(20, 24, 40, 0.08);
+    --mk-skeleton-base: #e4e8f0;
+    --mk-skeleton-shine: #f4f6fa;
+    --mk-scrollbar-thumb: #c3cad8;
+    --mk-scrollbar-thumb-hover: #a3a9b8;
+    --mk-code-bg: #f0f3f8;
+    --mk-glass-tint: #f9faff;
+    --mk-glass-opacity: 76%;
+    --mk-glass-opacity-thick: 84%;
+    --mk-glass-text-muted: #363b48;
+    --mk-glass-danger-text: #941016;
+    --mk-glass-divider: rgba(20, 24, 40, 0.1);
+    --mk-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0.5px rgba(20, 24, 40, 0.14);
+    --mk-glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 45%);
+    --mk-glass-ambient-1: #d3e2ff;
+    --mk-glass-ambient-2: #eadcfb;
+  }
+  /* Auto (OS) dark, unless explicitly overridden to light. */
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) and (prefers-color-scheme: dark) {
+  :root:not([data-mk-theme=light]) [data-mk-preset=glass]:not([data-mk-contrast=high]),
+  :root:not([data-mk-theme=light])[data-mk-preset=glass]:not([data-mk-contrast=high]) {
+    color-scheme: dark;
+    --mk-bg: #0b0d14;
+    --mk-surface: #171a24;
+    --mk-surface-2: #1e222e;
+    --mk-surface-3: #292e3c;
+    --mk-surface-inverse: #eef1f8;
+    --mk-overlay-scrim: rgba(0, 0, 0, 0.45);
+    --mk-text: #f2f4fa;
+    --mk-text-muted: #b9c0d0;
+    --mk-text-subtle: #98a0b3;
+    --mk-text-inverse: #10121a;
+    --mk-text-disabled: #565d70;
+    --mk-border: #2b303f;
+    --mk-border-strong: #3d4457;
+    --mk-border-subtle: #222734;
+    --mk-hover-overlay: rgba(255, 255, 255, 0.07);
+    --mk-active-overlay: rgba(255, 255, 255, 0.12);
+    --mk-selected-bg: #16305e;
+    --mk-selected-text: #c4dbff;
+    --mk-primary: #2470e8;
+    --mk-primary-hover: #3d83f2;
+    --mk-primary-active: #5c98f7;
+    --mk-primary-contrast: #ffffff;
+    --mk-primary-subtle: #14294f;
+    --mk-primary-subtle-hover: #1a3566;
+    --mk-primary-subtle-text: #b9d4ff;
+    --mk-success: #30d07a;
+    --mk-success-hover: #56de94;
+    --mk-success-contrast: #04260f;
+    --mk-success-subtle: #0f2c1d;
+    --mk-success-subtle-text: #7fe9ae;
+    --mk-warning: #ffab2e;
+    --mk-warning-hover: #ffbe5c;
+    --mk-warning-contrast: #2a1a02;
+    --mk-warning-subtle: #31230f;
+    --mk-warning-subtle-text: #ffd083;
+    --mk-danger: #dc3540;
+    --mk-danger-hover: #f4606a;
+    --mk-danger-contrast: #ffffff;
+    --mk-danger-text: #ff8188;
+    --mk-danger-subtle: #35161b;
+    --mk-danger-subtle-text: #ffacb0;
+    --mk-info: #45c1fa;
+    --mk-info-hover: #72d1fc;
+    --mk-info-contrast: #04222e;
+    --mk-info-subtle: #0d2a39;
+    --mk-info-subtle-text: #a5e2fd;
+    --mk-neutral-subtle: #252a37;
+    --mk-neutral-subtle-hover: #303647;
+    --mk-neutral-subtle-text: #ccd2e0;
+    --mk-focus-ring: #6aa6ff;
+    --mk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --mk-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --mk-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+    --mk-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --mk-shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.35);
+    --mk-skeleton-base: #222734;
+    --mk-skeleton-shine: #2f3545;
+    --mk-scrollbar-thumb: #3d4457;
+    --mk-scrollbar-thumb-hover: #565d70;
+    --mk-code-bg: #1e222e;
+    --mk-glass-tint: #12151f;
+    --mk-glass-opacity: 78%;
+    --mk-glass-opacity-thick: 86%;
+    --mk-glass-text-muted: #d5dae6;
+    --mk-glass-danger-text: #ffb9bd;
+    --mk-glass-divider: rgba(255, 255, 255, 0.12);
+    --mk-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 1px 0 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.6);
+    --mk-glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%);
+    --mk-glass-ambient-1: #14264d;
+    --mk-glass-ambient-2: #2b1a47;
+  }
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  /* Explicit dark. */
+  [data-mk-theme=dark] [data-mk-preset=glass]:not([data-mk-contrast=high]),
+  [data-mk-preset=glass]:not([data-mk-contrast=high])[data-mk-theme=dark] {
+    color-scheme: dark;
+    --mk-bg: #0b0d14;
+    --mk-surface: #171a24;
+    --mk-surface-2: #1e222e;
+    --mk-surface-3: #292e3c;
+    --mk-surface-inverse: #eef1f8;
+    --mk-overlay-scrim: rgba(0, 0, 0, 0.45);
+    --mk-text: #f2f4fa;
+    --mk-text-muted: #b9c0d0;
+    --mk-text-subtle: #98a0b3;
+    --mk-text-inverse: #10121a;
+    --mk-text-disabled: #565d70;
+    --mk-border: #2b303f;
+    --mk-border-strong: #3d4457;
+    --mk-border-subtle: #222734;
+    --mk-hover-overlay: rgba(255, 255, 255, 0.07);
+    --mk-active-overlay: rgba(255, 255, 255, 0.12);
+    --mk-selected-bg: #16305e;
+    --mk-selected-text: #c4dbff;
+    --mk-primary: #2470e8;
+    --mk-primary-hover: #3d83f2;
+    --mk-primary-active: #5c98f7;
+    --mk-primary-contrast: #ffffff;
+    --mk-primary-subtle: #14294f;
+    --mk-primary-subtle-hover: #1a3566;
+    --mk-primary-subtle-text: #b9d4ff;
+    --mk-success: #30d07a;
+    --mk-success-hover: #56de94;
+    --mk-success-contrast: #04260f;
+    --mk-success-subtle: #0f2c1d;
+    --mk-success-subtle-text: #7fe9ae;
+    --mk-warning: #ffab2e;
+    --mk-warning-hover: #ffbe5c;
+    --mk-warning-contrast: #2a1a02;
+    --mk-warning-subtle: #31230f;
+    --mk-warning-subtle-text: #ffd083;
+    --mk-danger: #dc3540;
+    --mk-danger-hover: #f4606a;
+    --mk-danger-contrast: #ffffff;
+    --mk-danger-text: #ff8188;
+    --mk-danger-subtle: #35161b;
+    --mk-danger-subtle-text: #ffacb0;
+    --mk-info: #45c1fa;
+    --mk-info-hover: #72d1fc;
+    --mk-info-contrast: #04222e;
+    --mk-info-subtle: #0d2a39;
+    --mk-info-subtle-text: #a5e2fd;
+    --mk-neutral-subtle: #252a37;
+    --mk-neutral-subtle-hover: #303647;
+    --mk-neutral-subtle-text: #ccd2e0;
+    --mk-focus-ring: #6aa6ff;
+    --mk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --mk-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --mk-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.5);
+    --mk-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --mk-shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.35);
+    --mk-skeleton-base: #222734;
+    --mk-skeleton-shine: #2f3545;
+    --mk-scrollbar-thumb: #3d4457;
+    --mk-scrollbar-thumb-hover: #565d70;
+    --mk-code-bg: #1e222e;
+    --mk-glass-tint: #12151f;
+    --mk-glass-opacity: 78%;
+    --mk-glass-opacity-thick: 86%;
+    --mk-glass-text-muted: #d5dae6;
+    --mk-glass-danger-text: #ffb9bd;
+    --mk-glass-divider: rgba(255, 255, 255, 0.12);
+    --mk-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 1px 0 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.6);
+    --mk-glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%);
+    --mk-glass-ambient-1: #14264d;
+    --mk-glass-ambient-2: #2b1a47;
+  }
+  /* Glass needs something to bend: two pale pools of colour behind the page. */
+  [data-mk-preset=glass]:not([data-mk-contrast=high]).mk-app,
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app,
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell {
+    background-image: radial-gradient(60rem 40rem at 12% -5%, var(--mk-glass-ambient-1), transparent 70%), radial-gradient(50rem 40rem at 95% 25%, var(--mk-glass-ambient-2), transparent 70%);
+    background-repeat: no-repeat;
+  }
+}
+@media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) and (not (prefers-reduced-transparency: reduce)) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast):not([data-mk-contrast=high] *) {
+      --mk-text-muted: var(--mk-glass-text-muted);
+      --mk-text-subtle: var(--mk-glass-text-muted);
+      --mk-danger-text: var(--mk-glass-danger-text);
+      --mk-border: var(--mk-glass-divider);
+      --mk-border-subtle: var(--mk-glass-divider);
+      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity), transparent);
+      background-image: var(--mk-glass-sheen);
+      -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      box-shadow: var(--mk-glass-rim), var(--mk-shadow-lg);
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not([data-mk-contrast=high] *) {
+      --mk-text-muted: var(--mk-glass-text-muted);
+      --mk-text-subtle: var(--mk-glass-text-muted);
+      --mk-danger-text: var(--mk-glass-danger-text);
+      --mk-border: var(--mk-glass-divider);
+      --mk-border-subtle: var(--mk-glass-divider);
+      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity-thick), transparent);
+      background-image: var(--mk-glass-sheen);
+      -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      box-shadow: var(--mk-glass-rim), var(--mk-shadow-xl);
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not([data-mk-contrast=high] *) :is(.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar) {
+      background-color: transparent;
+      box-shadow: none;
+    }
+    /* The header hosts menus and popovers of its own. A filter on the
+       header itself would become their backdrop root and their containing
+       block, so it goes on a pseudo-element behind the content. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not([data-mk-contrast=high] *) {
+      --mk-text-muted: var(--mk-glass-text-muted);
+      --mk-text-subtle: var(--mk-glass-text-muted);
+      --mk-danger-text: var(--mk-glass-danger-text);
+      --mk-border: var(--mk-glass-divider);
+      --mk-border-subtle: var(--mk-glass-divider);
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-bottom-color: transparent;
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not([data-mk-contrast=high] *)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity), transparent);
+      background-image: var(--mk-glass-sheen);
+      -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+      box-shadow: var(--mk-glass-rim);
+    }
+    /* Nothing scrolls under the docked sidebar: let the page colour
+       through and skip the cost of a filter. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not([data-mk-contrast=high] *) {
+      background: color-mix(in srgb, var(--mk-surface) 45%, transparent);
+    }
+  }
+}

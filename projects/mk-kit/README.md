@@ -181,6 +181,19 @@ be swapped at runtime. Presets hold the same text/surface pairs to WCAG AA as
 the base theme and step aside for `data-mk-contrast="high"`. Live demo and
 the accent-swap recipe at <https://mk-kit.dev/theming#presets>.
 
+`glass` is a "liquid glass" look: content stays on solid surfaces, while
+menus, pickers, popovers, dialogs, sheets, drawers, toasts and the app-shell
+header become a tinted blur with a specular rim. Put it on `<html>` (dialogs
+and toasts render under `<body>`):
+
+```css
+@import '@mk-kit/ui/presets/glass.css';
+```
+
+Text on glass clears WCAG AA over any backdrop at the default
+`--mk-glass-opacity` / `--mk-glass-opacity-thick`. Panels turn solid for
+`prefers-reduced-transparency`, in print and without `backdrop-filter`.
+
 ### Density & touch
 
 Three densities — `comfortable`, `compact`, `touch` — via `data-mk-density`

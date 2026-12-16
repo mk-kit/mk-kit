@@ -1,0 +1,355 @@
+// mk-kit preset "glass" — SCSS SOURCE.
+// The shipped `glass.css` next to it is GENERATED: run `npm run build:theme`
+// (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
+
+/* =========================================================================
+ * Glass — a "liquid glass" preset
+ * -------------------------------------------------------------------------
+ *   import '@mk-kit/ui/styles.css';
+ *   import '@mk-kit/ui/presets/glass.css';
+ *   <html data-mk-preset="glass">
+ *
+ * Two layers, after Apple's guidance for the material:
+ *   - CONTENT (cards, tables, inputs) stays on solid surfaces.
+ *   - What FLOATS or navigates (menus, pickers, popovers, dialogs, sheets,
+ *     drawers, toasts, the app-shell header) becomes glass: a tinted blur of
+ *     whatever is behind it, a specular rim and a deep, soft shadow.
+ *
+ * Put it on <html>: dialogs, sheets and toasts render under <body>, so a
+ * preset on a subtree does not reach them.
+ *
+ * Tuning — override on the same element:
+ *   --mk-glass-opacity        tint of small panels (menus, pickers, header)
+ *   --mk-glass-opacity-thick  tint of large ones (dialogs, sheets, drawers)
+ *   --mk-glass-blur, --mk-glass-saturate
+ *   --mk-glass-ambient-1/-2   the two colour pools behind the page
+ * The default opacities are the point where text on glass still clears WCAG
+ * AA over ANY backdrop, pure black and pure white included
+ * (`contrast-smoke.spec.ts` does the maths). Lower them only when you control
+ * what scrolls underneath.
+ *
+ * The glass turns solid for `prefers-reduced-transparency`, in print and where
+ * `backdrop-filter` is missing. The whole preset steps aside for
+ * `data-mk-contrast="high"`, `prefers-contrast: more` and forced colours.
+ *
+ * Real refraction (bending the backdrop at the rim) is not attempted: it needs
+ * an SVG filter inside `backdrop-filter`, which only Chromium renders.
+ * ========================================================================= */
+
+$preset: "[data-mk-preset='glass']:not([data-mk-contrast='high'])";
+
+/* Theme-independent: geometry, type, motion, the material's optics. */
+$glass-static: (
+  'font-sans': "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  'letter-spacing-tight': '-0.018em',
+
+  'radius-xs': 6px,
+  'radius-sm': 10px,
+  'radius-md': 14px,
+  'radius-lg': 18px,
+  'radius-xl': 24px,
+  'radius-2xl': 32px,
+
+  'duration-fast': 160ms,
+  'duration-normal': 280ms,
+  'duration-slow': 420ms,
+  'ease-emphasized': 'cubic-bezier(0.22, 1, 0.36, 1)',
+
+  'glass-blur': 22px,
+  'glass-saturate': 180%,
+);
+
+$glass-light: (
+  'bg': '#eef1f7',
+  'surface': '#ffffff',
+  'surface-2': '#f4f6fa',
+  'surface-3': '#e8ecf3',
+  'surface-inverse': '#1b1d26',
+  'overlay-scrim': 'rgba(20, 24, 40, 0.28)',
+
+  'text': '#14161d',
+  'text-muted': '#3d4250',
+  'text-subtle': '#5a6070',
+  'text-inverse': '#ffffff',
+  'text-disabled': '#a3a9b8',
+
+  'border': '#dde2ec',
+  'border-strong': '#c3cad8',
+  'border-subtle': '#e8ecf3',
+
+  'hover-overlay': 'rgba(20, 24, 40, 0.05)',
+  'active-overlay': 'rgba(20, 24, 40, 0.1)',
+  'selected-bg': '#dfeaff',
+  'selected-text': '#0b4bb3',
+
+  'primary': '#0a64e0',
+  'primary-hover': '#0957c4',
+  'primary-active': '#084aa8',
+  'primary-contrast': '#ffffff',
+  'primary-subtle': '#e1ecff',
+  'primary-subtle-hover': '#cfe0ff',
+  'primary-subtle-text': '#0b4bb3',
+
+  'success': '#15803d',
+  'success-hover': '#166534',
+  'success-contrast': '#ffffff',
+  'success-subtle': '#e0f6e8',
+  'success-subtle-text': '#14622f',
+
+  'warning': '#b45309',
+  'warning-hover': '#92400e',
+  'warning-contrast': '#ffffff',
+  'warning-subtle': '#fdf0de',
+  'warning-subtle-text': '#8a3c0d',
+
+  'danger': '#d9252b',
+  'danger-hover': '#b91c22',
+  'danger-contrast': '#ffffff',
+  'danger-text': '#bf1d23',
+  'danger-subtle': '#fde8e8',
+  'danger-subtle-text': '#a51a1f',
+
+  'info': '#0369a1',
+  'info-hover': '#075985',
+  'info-contrast': '#ffffff',
+  'info-subtle': '#e0f2fc',
+  'info-subtle-text': '#075985',
+
+  'neutral-subtle': '#e8ecf3',
+  'neutral-subtle-hover': '#dde2ec',
+  'neutral-subtle-text': '#343947',
+
+  'focus-ring': '#0a64e0',
+
+  'shadow-xs': '0 1px 2px rgba(20, 24, 40, 0.05)',
+  'shadow-sm': '0 2px 8px rgba(20, 24, 40, 0.06)',
+  'shadow-md': '0 8px 22px rgba(20, 24, 40, 0.1)',
+  'shadow-lg': '0 16px 40px rgba(20, 24, 40, 0.16), 0 2px 8px rgba(20, 24, 40, 0.06)',
+  'shadow-xl': '0 32px 80px rgba(20, 24, 40, 0.24), 0 4px 16px rgba(20, 24, 40, 0.08)',
+
+  'skeleton-base': '#e4e8f0',
+  'skeleton-shine': '#f4f6fa',
+  'scrollbar-thumb': '#c3cad8',
+  'scrollbar-thumb-hover': '#a3a9b8',
+  'code-bg': '#f0f3f8',
+
+  'glass-tint': '#f9faff',
+  'glass-opacity': 76%,
+  'glass-opacity-thick': 84%,
+  /* Text that sits on glass: darker than its solid-surface counterpart. */
+  'glass-text-muted': '#363b48',
+  'glass-danger-text': '#941016',
+  'glass-divider': 'rgba(20, 24, 40, 0.1)',
+  'glass-rim':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0.5px rgba(20, 24, 40, 0.14)',
+  'glass-sheen':
+    'linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 45%)',
+  'glass-ambient-1': '#d3e2ff',
+  'glass-ambient-2': '#eadcfb',
+);
+
+$glass-dark: (
+  'bg': '#0b0d14',
+  'surface': '#171a24',
+  'surface-2': '#1e222e',
+  'surface-3': '#292e3c',
+  'surface-inverse': '#eef1f8',
+  'overlay-scrim': 'rgba(0, 0, 0, 0.45)',
+
+  'text': '#f2f4fa',
+  'text-muted': '#b9c0d0',
+  'text-subtle': '#98a0b3',
+  'text-inverse': '#10121a',
+  'text-disabled': '#565d70',
+
+  'border': '#2b303f',
+  'border-strong': '#3d4457',
+  'border-subtle': '#222734',
+
+  'hover-overlay': 'rgba(255, 255, 255, 0.07)',
+  'active-overlay': 'rgba(255, 255, 255, 0.12)',
+  'selected-bg': '#16305e',
+  'selected-text': '#c4dbff',
+
+  'primary': '#2470e8',
+  'primary-hover': '#3d83f2',
+  'primary-active': '#5c98f7',
+  'primary-contrast': '#ffffff',
+  'primary-subtle': '#14294f',
+  'primary-subtle-hover': '#1a3566',
+  'primary-subtle-text': '#b9d4ff',
+
+  'success': '#30d07a',
+  'success-hover': '#56de94',
+  'success-contrast': '#04260f',
+  'success-subtle': '#0f2c1d',
+  'success-subtle-text': '#7fe9ae',
+
+  'warning': '#ffab2e',
+  'warning-hover': '#ffbe5c',
+  'warning-contrast': '#2a1a02',
+  'warning-subtle': '#31230f',
+  'warning-subtle-text': '#ffd083',
+
+  'danger': '#dc3540',
+  'danger-hover': '#f4606a',
+  'danger-contrast': '#ffffff',
+  'danger-text': '#ff8188',
+  'danger-subtle': '#35161b',
+  'danger-subtle-text': '#ffacb0',
+
+  'info': '#45c1fa',
+  'info-hover': '#72d1fc',
+  'info-contrast': '#04222e',
+  'info-subtle': '#0d2a39',
+  'info-subtle-text': '#a5e2fd',
+
+  'neutral-subtle': '#252a37',
+  'neutral-subtle-hover': '#303647',
+  'neutral-subtle-text': '#ccd2e0',
+
+  'focus-ring': '#6aa6ff',
+
+  'shadow-xs': '0 1px 2px rgba(0, 0, 0, 0.4)',
+  'shadow-sm': '0 2px 8px rgba(0, 0, 0, 0.4)',
+  'shadow-md': '0 8px 22px rgba(0, 0, 0, 0.5)',
+  'shadow-lg': '0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3)',
+  'shadow-xl': '0 32px 80px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.35)',
+
+  'skeleton-base': '#222734',
+  'skeleton-shine': '#2f3545',
+  'scrollbar-thumb': '#3d4457',
+  'scrollbar-thumb-hover': '#565d70',
+  'code-bg': '#1e222e',
+
+  'glass-tint': '#12151f',
+  'glass-opacity': 78%,
+  'glass-opacity-thick': 86%,
+  'glass-text-muted': '#d5dae6',
+  'glass-danger-text': '#ffb9bd',
+  'glass-divider': 'rgba(255, 255, 255, 0.12)',
+  'glass-rim':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 1px 0 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.6)',
+  /* Faint on purpose: it lightens the surface under light text. */
+  'glass-sheen':
+    'linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%)',
+  'glass-ambient-1': '#14264d',
+  'glass-ambient-2': '#2b1a47',
+);
+
+@mixin emit($tokens) {
+  @each $name, $value in $tokens {
+    --mk-#{$name}: #{$value};
+  }
+}
+
+/* Small floating panels. The inner surfaces listed in $clear go transparent. */
+$panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast';
+
+/* Large panels that carry forms and prose: a thicker tint. */
+$sheets: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar';
+
+/* A solid strip or widget inside a panel would hide the glass. */
+$clear: '.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar';
+
+/* A subtree that asks for high contrast keeps solid panels. */
+$plain: ":not([data-mk-contrast='high'] *)";
+
+@mixin on-glass {
+  --mk-text-muted: var(--mk-glass-text-muted);
+  --mk-text-subtle: var(--mk-glass-text-muted);
+  --mk-danger-text: var(--mk-glass-danger-text);
+  --mk-border: var(--mk-glass-divider);
+  --mk-border-subtle: var(--mk-glass-divider);
+}
+
+@mixin optics($opacity) {
+  background-color: color-mix(in srgb, var(--mk-glass-tint) var(#{$opacity}), transparent);
+  background-image: var(--mk-glass-sheen);
+  -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+  backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+}
+
+@media not (prefers-contrast: more) {
+  @media not (forced-colors: active) {
+    /* Light (default) + the theme-independent tokens. */
+    #{$preset} {
+      color-scheme: light;
+      @include emit($glass-static);
+      @include emit($glass-light);
+    }
+
+    /* Auto (OS) dark, unless explicitly overridden to light. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-mk-theme='light']) #{$preset},
+      :root:not([data-mk-theme='light'])#{$preset} {
+        color-scheme: dark;
+        @include emit($glass-dark);
+      }
+    }
+
+    /* Explicit dark. */
+    [data-mk-theme='dark'] #{$preset},
+    #{$preset}[data-mk-theme='dark'] {
+      color-scheme: dark;
+      @include emit($glass-dark);
+    }
+
+    /* Glass needs something to bend: two pale pools of colour behind the page. */
+    #{$preset}.mk-app,
+    #{$preset} .mk-app,
+    #{$preset} .mk-app-shell {
+      background-image:
+        radial-gradient(60rem 40rem at 12% -5%, var(--mk-glass-ambient-1), transparent 70%),
+        radial-gradient(50rem 40rem at 95% 25%, var(--mk-glass-ambient-2), transparent 70%);
+      background-repeat: no-repeat;
+    }
+
+    @media screen and (not (prefers-reduced-transparency: reduce)) {
+      @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        #{$preset} :is(#{$panels})#{$plain} {
+          @include on-glass;
+          @include optics(--mk-glass-opacity);
+          box-shadow: var(--mk-glass-rim), var(--mk-shadow-lg);
+        }
+
+        #{$preset} :is(#{$sheets})#{$plain} {
+          @include on-glass;
+          @include optics(--mk-glass-opacity-thick);
+          box-shadow: var(--mk-glass-rim), var(--mk-shadow-xl);
+        }
+
+        #{$preset} :is(#{$panels}, #{$sheets})#{$plain} :is(#{$clear}) {
+          background-color: transparent;
+          box-shadow: none;
+        }
+
+        /* The header hosts menus and popovers of its own. A filter on the
+           header itself would become their backdrop root and their containing
+           block, so it goes on a pseudo-element behind the content. */
+        #{$preset} .mk-app-shell__header#{$plain} {
+          @include on-glass;
+          background: none;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          border-bottom-color: transparent;
+        }
+        #{$preset} .mk-app-shell__header#{$plain}::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          @include optics(--mk-glass-opacity);
+          box-shadow: var(--mk-glass-rim);
+        }
+
+        /* Nothing scrolls under the docked sidebar: let the page colour
+           through and skip the cost of a filter. */
+        #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {
+          background: color-mix(in srgb, var(--mk-surface) 45%, transparent);
+        }
+      }
+    }
+  }
+}
