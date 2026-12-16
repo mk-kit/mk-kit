@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   computed,
   inject,
   signal,
@@ -23,6 +22,7 @@ import {
   mkAccentSwatch,
   type MkAccentKey,
 } from '@mk-kit/ui';
+import { DocsStyleService } from '../../shared/docs-style';
 
 interface TokenRow {
   name: string;
@@ -178,12 +178,12 @@ interface TokenGroup {
         tinted blur with a specular rim. It belongs on
         <code class="docs-inline">&lt;html&gt;</code>, because dialogs and
         toasts render under <code class="docs-inline">&lt;body&gt;</code>. Try it
-        on this whole site, then open the menu below, or scroll and watch the
-        header:
+        on this whole site (also under Appearance in the header; the choice is
+        remembered), then open the menu below, or scroll and watch the header:
       </p>
       <div class="tp-toggle">
-        <button mkButton variant="outline" tone="neutral" [attr.aria-pressed]="glass()" (click)="toggleGlass()">
-          {{ glass() ? 'Turn glass off' : 'Turn glass on' }}
+        <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.isGlass() ? 'default' : 'glass')">
+          {{ docsStyle.isGlass() ? 'Turn glass off' : 'Turn glass on' }}
         </button>
         <button mkButton variant="soft" tone="primary" [mkMenuTriggerFor]="glassMenu">Open a menu</button>
         <mk-menu #glassMenu>
@@ -491,16 +491,7 @@ this.theme.toggleContrast();   // flip normal <-> high
   --mk-glass-blur: 28px;
 }`;
 
-  private readonly doc = inject(DOCUMENT);
-  protected readonly glass = signal(this.doc.documentElement.getAttribute('data-mk-preset') === 'glass');
-
-  /** Demo only: puts the preset on the whole docs site until the next reload. */
-  protected toggleGlass(): void {
-    const on = !this.glass();
-    if (on) this.doc.documentElement.setAttribute('data-mk-preset', 'glass');
-    else this.doc.documentElement.removeAttribute('data-mk-preset');
-    this.glass.set(on);
-  }
+  protected readonly docsStyle = inject(DocsStyleService);
 
   protected readonly primary = signal('#4f46e5');
   protected readonly primaryHover = signal('#4338ca');

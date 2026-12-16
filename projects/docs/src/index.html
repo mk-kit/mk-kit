@@ -71,6 +71,10 @@
           if (t === 'light' || t === 'dark') {
             document.documentElement.setAttribute('data-mk-theme', t);
           }
+          // Keep in sync with shared/docs-style.ts.
+          if (localStorage.getItem('mk-kit-docs-style') === 'glass') {
+            document.documentElement.setAttribute('data-mk-preset', 'glass');
+          }
         } catch (e) {}
       })();
     </script>

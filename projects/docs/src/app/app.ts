@@ -23,6 +23,7 @@ import {
   MkThemeService,
   type MkThemePreference,
 } from '@mk-kit/ui';
+import { type DocsStyle, DocsStyleService } from './shared/docs-style';
 import { DocsToc } from './shared/docs-toc';
 import { version as uiVersion } from '../../../mk-kit/package.json';
 import { SITE } from './site.config';
@@ -74,6 +75,7 @@ export class App {
     { initialValue: this.router.url.split(/[?#]/)[0] === '/' },
   );
   protected readonly theme = inject(MkThemeService);
+  protected readonly docsStyle = inject(DocsStyleService);
 
   protected readonly sections: NavSection[] = [
     {
@@ -518,6 +520,9 @@ export class App {
   protected setTheme(value: unknown): void {
     this.theme.setTheme(value as MkThemePreference);
   }
+  protected setStyle(value: unknown): void {
+    this.docsStyle.set(value as DocsStyle);
+  }
   protected setContrast(value: unknown): void {
     this.theme.setContrast(value as MkContrastPreference);
   }
@@ -525,9 +530,9 @@ export class App {
     this.theme.setDensity(value as MkDensity);
   }
 
-  /** Read out on the trigger, e.g. "dark theme, high contrast, touch density". */
+  /** Read out on the trigger, e.g. "dark theme, glass style, high contrast, touch density". */
   protected appearanceSummary(): string {
     const density = this.theme.density() === 'comfortable' ? 'default' : this.theme.density();
-    return `${this.theme.preference()} theme, ${this.theme.contrast()} contrast, ${density} density`;
+    return `${this.theme.preference()} theme, ${this.docsStyle.style()} style, ${this.theme.contrast()} contrast, ${density} density`;
   }
 }

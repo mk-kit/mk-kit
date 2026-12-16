@@ -96,6 +96,19 @@
             </mk-button-toggle-group>
           </div>
           <div class="docs-appearance__row">
+            <span class="docs-appearance__label">Style</span>
+            <mk-button-toggle-group
+              size="sm"
+              tone="neutral"
+              aria-label="Style"
+              [value]="docsStyle.style()"
+              (valueChange)="setStyle($event)"
+            >
+              <mk-button-toggle value="default">Default</mk-button-toggle>
+              <mk-button-toggle value="glass">Glass</mk-button-toggle>
+            </mk-button-toggle-group>
+          </div>
+          <div class="docs-appearance__row">
             <span class="docs-appearance__label">Contrast</span>
             <mk-button-toggle-group
               size="sm"
@@ -125,6 +138,9 @@
           </div>
           <p class="docs-appearance__hint">
             "System" follows your OS setting. Choices are remembered in this browser.
+            @if (docsStyle.isGlass() && theme.isHighContrast()) {
+              Glass is paused while high contrast is on.
+            }
           </p>
         </div>
       </mk-popover>
