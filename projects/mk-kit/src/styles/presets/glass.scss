@@ -305,7 +305,10 @@ $plain: ":not([data-mk-contrast='high'] *)";
       background-repeat: no-repeat;
     }
 
-    @media screen and (not (prefers-reduced-transparency: reduce)) {
+    // Do not fold `not (prefers-reduced-transparency: reduce)` into this query:
+    // an engine that does not know the feature evaluates the negation to false
+    // too, and the glass would never show there. It is undone below instead.
+    @media screen {
       @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
         #{$preset} :is(#{$panels})#{$plain} {
           @include on-glass;
@@ -349,6 +352,16 @@ $plain: ":not([data-mk-contrast='high'] *)";
         #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {
           background: color-mix(in srgb, var(--mk-surface) 45%, transparent);
         }
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      #{$preset} :is(#{$panels}, #{$sheets})#{$plain},
+      #{$preset} .mk-app-shell__header#{$plain}::before,
+      #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {
+        background: var(--mk-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
     }
   }

@@ -128,6 +128,12 @@ describe('preset "glass" text on the material (WCAG AA over any backdrop)', () =
   const BLACK: MkRgb = [0, 0, 0];
   const WHITE: MkRgb = [255, 255, 255];
 
+  it('does not gate the material on a negated prefers-reduced-transparency', () => {
+    // Safari and Firefox do not know the feature, so `not (…)` is false there
+    // and the whole block would be dropped.
+    expect(glassCss).not.toMatch(/not \(prefers-reduced-transparency/);
+  });
+
   for (const theme of ['light', 'dark'] as const) {
     for (const opacity of ['glass-opacity', 'glass-opacity-thick']) {
       for (const text of ['text', 'glass-text-muted', 'glass-danger-text']) {

@@ -287,7 +287,7 @@
     background-repeat: no-repeat;
   }
 }
-@media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) and (not (prefers-reduced-transparency: reduce)) {
+@media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast):not([data-mk-contrast=high] *) {
       --mk-text-muted: var(--mk-glass-text-muted);
@@ -348,5 +348,14 @@
     [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not([data-mk-contrast=high] *) {
       background: color-mix(in srgb, var(--mk-surface) 45%, transparent);
     }
+  }
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) and (prefers-reduced-transparency: reduce) {
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not([data-mk-contrast=high] *),
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not([data-mk-contrast=high] *)::before,
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not([data-mk-contrast=high] *) {
+    background: var(--mk-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
