@@ -108,6 +108,21 @@
               <mk-button-toggle value="glass">Glass</mk-button-toggle>
             </mk-button-toggle-group>
           </div>
+          @if (docsStyle.isGlass()) {
+            <div class="docs-appearance__row">
+              <span class="docs-appearance__label">Backdrop</span>
+              <mk-button-toggle-group
+                size="sm"
+                tone="neutral"
+                aria-label="Backdrop"
+                [value]="docsStyle.ambient()"
+                (valueChange)="setAmbient($event)"
+              >
+                <mk-button-toggle value="drift">Moving</mk-button-toggle>
+                <mk-button-toggle value="still">Still</mk-button-toggle>
+              </mk-button-toggle-group>
+            </div>
+          }
           <div class="docs-appearance__row">
             <span class="docs-appearance__label">Contrast</span>
             <mk-button-toggle-group

@@ -75,6 +75,11 @@ export class MkButtonToggle {
     this.group?.onKeydown(event, this);
   }
 
+  /** @internal The rendered button, measured by the parent group. */
+  _button(): HTMLElement {
+    return this.btnRef().nativeElement;
+  }
+
   /** Move focus to this item's button. Called by the parent group. */
   focus(): void {
     this.btnRef().nativeElement.focus();

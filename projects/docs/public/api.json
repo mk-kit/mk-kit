@@ -1,6 +1,6 @@
 {
  "package": "@mk-kit/ui",
- "version": "0.61.0",
+ "version": "0.62.0",
  "site": "https://mk-kit.dev",
  "entries": [
   {
@@ -605,6 +605,15 @@
      ]
     },
     {
+     "name": "mkSelectionLens",
+     "description": "Publishes where the selected item of a track sits, so a theme can slide one\nindicator from choice to choice instead of repainting the items.\n\nSets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the\ntrack's padding box) and the `data-mk-lens` attribute on the track. The\nattribute is missing while nothing is selected or the track is not laid out,\nso a theme can fall back to a static fill. Re-measured when the selection\nchanges, when the track or anything in it resizes (a longer label pushes its\nneighbours along) and when the page flips between LTR and RTL.\n\nBoth callbacks run in a reactive context; the track has to be the item's\n`offsetParent` (give it `position: relative`). Call in an injection context.\n\nUsed by `mk-button-toggle-group` and `mk-tabs`; the `glass` preset draws the\nlens.",
+     "file": "projects/mk-kit/core/layout/selection-lens.ts",
+     "kind": "function",
+     "signatures": [
+      "(track: () => HTMLElement | null | undefined, selected: () => HTMLElement | null | undefined): void"
+     ]
+    },
+    {
      "name": "mkSignalErrorMessage",
      "description": "Resolves the message for the first Signal Forms error on a field, the way\n`mkFirstErrorMessage` does for reactive forms.\n\nLookup order: the field's `overrides` for that kind, then the `message` the\nschema attached to the error (`required(p.email, { message: '…' })`), then\nthe i18n `validation` table, then the generic fallback.",
      "file": "projects/mk-kit/core/forms/signal-forms.ts",
@@ -638,6 +647,15 @@
      "kind": "function",
      "signatures": [
       "(deps: () => void): MkValidatorChangeRef"
+     ]
+    },
+    {
+     "name": "provideMkGlassLight",
+     "description": "Pointer light for the `glass` preset: the rim of a button or a selectable\nchip brightens on the side the pointer is on. Purely decorative; without it\nthe light rests at the top edge.\n\nOne passive `pointermove` listener on the document, at most one style write\nper frame, and nothing at all while another preset (or none) is active, for\ntouch, or for people who prefer reduced motion. It writes `--mk-glass-x` and\n`--mk-glass-y` (px, from the control's top-left corner) on the control under\nthe pointer.\n\n```ts\nbootstrapApplication(App, { providers: [provideMkGlassLight()] });\n```",
+     "file": "projects/mk-kit/core/theme/glass-light.ts",
+     "kind": "function",
+     "signatures": [
+      "(): EnvironmentProviders"
      ]
     },
     {
@@ -24184,7 +24202,7 @@
       },
       {
        "name": "providers",
-       "type": "(Provider | EnvironmentProviders)[] | undefined",
+       "type": "(EnvironmentProviders | Provider)[] | undefined",
        "description": "Extra providers for the shared application — `provideMkI18n(…)`,\n`provideMkExtendedIcons()`, `provideHttpClient()`, your services.",
        "optional": true
       },

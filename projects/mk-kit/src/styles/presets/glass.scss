@@ -2,6 +2,8 @@
 // The shipped `glass.css` next to it is GENERATED: run `npm run build:theme`
 // (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
 
+@use 'glass-controls' as c;
+
 /* =========================================================================
  * Glass — a "liquid glass" preset
  * -------------------------------------------------------------------------
@@ -9,11 +11,22 @@
  *   import '@mk-kit/ui/presets/glass.css';
  *   <html data-mk-preset="glass">
  *
- * Two layers, after Apple's guidance for the material:
- *   - CONTENT (cards, tables, inputs) stays on solid surfaces.
+ * Three layers, after Apple's guidance for the material:
+ *   - CONTENT (cards, tables, the inside of inputs) stays on solid surfaces.
  *   - What FLOATS or navigates (menus, pickers, popovers, dialogs, sheets,
  *     drawers, toasts, the app-shell header) becomes glass: a tinted blur of
  *     whatever is behind it, a specular rim and a deep, soft shadow.
+ *   - What you PRESS or DRAG (buttons, switches, sliders, segmented controls)
+ *     becomes a lens: it gives under the pointer, springs back, and slides
+ *     from one choice to the next. See `_glass-controls.scss`.
+ *
+ * Extras:
+ *   <html data-mk-ambient="drift">   the page glow moves, slowly. Offer people
+ *                                    a way to stop it (WCAG 2.2.2).
+ *   provideMkGlassLight()            (@mk-kit/ui/core) rims light up where the
+ *                                    pointer is.
+ *   .mk-glass, .mk-glass--thick      the material, for your own floating bars
+ *                                    and panels.
  *
  * Put it on <html>: dialogs, sheets and toasts render under <body>, so a
  * preset on a subtree does not reach them.
@@ -22,7 +35,8 @@
  *   --mk-glass-opacity        tint of small panels (menus, pickers, header)
  *   --mk-glass-opacity-thick  tint of large ones (dialogs, sheets, drawers)
  *   --mk-glass-blur, --mk-glass-saturate
- *   --mk-glass-ambient-1/-2   the two colour pools behind the page
+ *   --mk-glass-ambient-1…-4   the colour pools behind the page
+ *   --mk-glass-control-radius capsules by default
  * The default opacities are the point where text on glass still clears WCAG
  * AA over ANY backdrop, pure black and pure white included
  * (`contrast-smoke.spec.ts` does the maths). Lower them only when you control
@@ -57,6 +71,21 @@ $glass-static: (
 
   'glass-blur': 22px,
   'glass-saturate': 180%,
+  'glass-control-radius': 999px,
+  'glass-control-opacity': 70%,
+  /* A light spring: one overshoot of about 8%, then rest. */
+  'glass-spring':
+    'linear(0, 0.31 8%, 0.74 18%, 1 27%, 1.08 36%, 1.07 44%, 1.01 60%, 0.99 72%, 1)',
+  /* Sheen in the outer bands only. The label, between 28% and 72% of the
+     height, keeps the plain tone underneath. */
+  'glass-gel':
+    'linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 27%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.08))',
+  'glass-gel-rim':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14)',
+  'glass-thumb-shadow':
+    'inset 0 1px 0 #ffffff, 0 1px 2px rgba(10, 14, 30, 0.22), 0 3px 8px rgba(10, 14, 30, 0.22)',
+  'glass-lens':
+    'inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(255, 255, 255, 0.45), inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 4px 14px rgba(10, 14, 30, 0.3)',
 );
 
 $glass-light: (
@@ -69,7 +98,7 @@ $glass-light: (
 
   'text': '#14161d',
   'text-muted': '#3d4250',
-  'text-subtle': '#5a6070',
+  'text-subtle': '#555b6b',
   'text-inverse': '#ffffff',
   'text-disabled': '#a3a9b8',
 
@@ -82,9 +111,9 @@ $glass-light: (
   'selected-bg': '#dfeaff',
   'selected-text': '#0b4bb3',
 
-  'primary': '#0a64e0',
-  'primary-hover': '#0957c4',
-  'primary-active': '#084aa8',
+  'primary': '#0b55c4',
+  'primary-hover': '#0a4bae',
+  'primary-active': '#083f94',
   'primary-contrast': '#ffffff',
   'primary-subtle': '#e1ecff',
   'primary-subtle-hover': '#cfe0ff',
@@ -105,7 +134,7 @@ $glass-light: (
   'danger': '#d9252b',
   'danger-hover': '#b91c22',
   'danger-contrast': '#ffffff',
-  'danger-text': '#bf1d23',
+  'danger-text': '#b3191f',
   'danger-subtle': '#fde8e8',
   'danger-subtle-text': '#a51a1f',
 
@@ -119,7 +148,7 @@ $glass-light: (
   'neutral-subtle-hover': '#dde2ec',
   'neutral-subtle-text': '#343947',
 
-  'focus-ring': '#0a64e0',
+  'focus-ring': '#0b55c4',
 
   'shadow-xs': '0 1px 2px rgba(20, 24, 40, 0.05)',
   'shadow-sm': '0 2px 8px rgba(20, 24, 40, 0.06)',
@@ -144,8 +173,15 @@ $glass-light: (
     'inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 0 0 0.5px rgba(20, 24, 40, 0.14)',
   'glass-sheen':
     'linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 45%)',
-  'glass-ambient-1': '#d3e2ff',
-  'glass-ambient-2': '#eadcfb',
+  'glass-ambient-1': '#c4d9ff',
+  'glass-ambient-2': '#e2d3fd',
+  'glass-ambient-3': '#c5ebf2',
+  'glass-ambient-4': '#fbd7e6',
+  'glass-control-rim':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(20, 24, 40, 0.1)',
+  'glass-well': 'rgba(20, 24, 40, 0.08)',
+  'glass-well-rim':
+    'inset 0 1px 2px rgba(20, 24, 40, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.6)',
 );
 
 $glass-dark: (
@@ -233,8 +269,15 @@ $glass-dark: (
   /* Faint on purpose: it lightens the surface under light text. */
   'glass-sheen':
     'linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 45%)',
-  'glass-ambient-1': '#14264d',
-  'glass-ambient-2': '#2b1a47',
+  'glass-ambient-1': '#16306b',
+  'glass-ambient-2': '#3a1d62',
+  'glass-ambient-3': '#0b3641',
+  'glass-ambient-4': '#3f1733',
+  'glass-control-rim':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4)',
+  'glass-well': 'rgba(255, 255, 255, 0.1)',
+  'glass-well-rim':
+    'inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08)',
 );
 
 @mixin emit($tokens) {
@@ -244,16 +287,19 @@ $glass-dark: (
 }
 
 /* Small floating panels. The inner surfaces listed in $clear go transparent. */
-$panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-toast';
+$panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-glass:not(.mk-glass--thick)';
+
+$strong: "[data-mk-preset='glass'][data-mk-preset='glass'][data-mk-preset='glass']:not([data-mk-contrast='high'])";
 
 /* Large panels that carry forms and prose: a thicker tint. */
-$sheets: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar';
+$sheets: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick';
 
 /* A solid strip or widget inside a panel would hide the glass. */
 $clear: '.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar';
 
-/* A subtree that asks for high contrast keeps solid panels. */
-$plain: ":not([data-mk-contrast='high'] *)";
+/* A subtree that asks for high contrast keeps solid panels, and one that wears
+   another preset keeps that preset's looks. */
+$plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-preset='glass'])) *)";
 
 @mixin on-glass {
   --mk-text-muted: var(--mk-glass-text-muted);
@@ -295,14 +341,17 @@ $plain: ":not([data-mk-contrast='high'] *)";
       @include emit($glass-dark);
     }
 
-    /* Glass needs something to bend: two pale pools of colour behind the page. */
-    #{$preset}.mk-app,
-    #{$preset} .mk-app,
-    #{$preset} .mk-app-shell {
+    /* A preset on a subtree has no root to hang the page glow on. */
+    #{$preset}:not(:root) :is(.mk-app, .mk-app-shell) {
       background-image:
         radial-gradient(60rem 40rem at 12% -5%, var(--mk-glass-ambient-1), transparent 70%),
         radial-gradient(50rem 40rem at 95% 25%, var(--mk-glass-ambient-2), transparent 70%);
       background-repeat: no-repeat;
+    }
+
+    @media screen {
+      @include c.ambient($preset);
+      @include c.controls($strong, $plain);
     }
 
     // Do not fold `not (prefers-reduced-transparency: reduce)` into this query:
@@ -320,6 +369,10 @@ $plain: ":not([data-mk-contrast='high'] *)";
           @include on-glass;
           @include optics(--mk-glass-opacity-thick);
           box-shadow: var(--mk-glass-rim), var(--mk-shadow-xl);
+        }
+
+        :where(#{$preset} .mk-glass) {
+          border-radius: var(--mk-radius-xl);
         }
 
         #{$preset} :is(#{$panels}, #{$sheets})#{$plain} :is(#{$clear}) {
@@ -344,18 +397,39 @@ $plain: ":not([data-mk-contrast='high'] *)";
           z-index: -1;
           pointer-events: none;
           @include optics(--mk-glass-opacity);
-          box-shadow: var(--mk-glass-rim);
+          box-shadow: inset 0 -1px 0 var(--mk-glass-divider);
+        }
+        /* At the top of the page the bar has nothing to cover, so it is not
+           there yet; it forms over the first few pixels of scroll. */
+        @supports (animation-timeline: scroll()) {
+          #{$preset} .mk-app-shell__header#{$plain}::before {
+            animation: mk-glass-header linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 3rem;
+          }
         }
 
-        /* Nothing scrolls under the docked sidebar: let the page colour
-           through and skip the cost of a filter. */
+        /* The docked sidebar floats as a pane of its own. Nothing scrolls
+           under it: let the page colour through and skip the cost of a filter. */
         #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {
-          background: color-mix(in srgb, var(--mk-surface) 45%, transparent);
+          top: calc(var(--mk-header-height) + var(--mk-space-2));
+          height: calc(100dvh - var(--mk-header-height) - 2 * var(--mk-space-2));
+          margin: var(--mk-space-2);
+          margin-inline-end: 0;
+          background: color-mix(in srgb, var(--mk-surface) 55%, transparent);
+          border: 0;
+          border-radius: var(--mk-radius-xl);
+          box-shadow: var(--mk-glass-rim), var(--mk-shadow-sm);
         }
       }
     }
 
+    @include c.keyframes;
+
     @media (prefers-reduced-transparency: reduce) {
+      #{$preset} {
+        --mk-glass-control-opacity: 100%;
+      }
       #{$preset} :is(#{$panels}, #{$sheets})#{$plain},
       #{$preset} .mk-app-shell__header#{$plain}::before,
       #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {

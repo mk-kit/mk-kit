@@ -7,8 +7,10 @@ import {
   input,
   model,
   signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
+import { mkSelectionLens } from '@mk-kit/ui/core';
 import { MkTab } from './tab';
 
 /** Visual style for the tablist. */
@@ -44,6 +46,8 @@ export class MkTabs {
   protected readonly tabButtons =
     viewChildren<ElementRef<HTMLButtonElement>>('tabBtn');
 
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+
   /** Zero-based index of the active tab (two-way). */
   readonly selectedIndex = model(0);
   /** `line` shows an underline indicator; `pill` uses filled pills. */
@@ -65,6 +69,13 @@ export class MkTabs {
       tabs.forEach((tab, i) => tab.active.set(i === index));
       queueMicrotask(() => this.measureIndicator(index));
     });
+    mkSelectionLens(
+      () => this.list().nativeElement,
+      () =>
+        this.variant() === 'pill'
+          ? this.tabButtons()[this.selectedIndex()]?.nativeElement
+          : null,
+    );
   }
 
   protected select(index: number): void {

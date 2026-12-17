@@ -23,7 +23,7 @@ import {
   MkThemeService,
   type MkThemePreference,
 } from '@mk-kit/ui';
-import { type DocsStyle, DocsStyleService } from './shared/docs-style';
+import { type DocsAmbient, type DocsStyle, DocsStyleService } from './shared/docs-style';
 import { DocsToc } from './shared/docs-toc';
 import { version as uiVersion } from '../../../mk-kit/package.json';
 import { SITE } from './site.config';
@@ -522,6 +522,9 @@ export class App {
   }
   protected setStyle(value: unknown): void {
     this.docsStyle.set(value as DocsStyle);
+  }
+  protected setAmbient(value: unknown): void {
+    this.docsStyle.setAmbient(value as DocsAmbient);
   }
   protected setContrast(value: unknown): void {
     this.theme.setContrast(value as MkContrastPreference);

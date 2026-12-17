@@ -1,0 +1,522 @@
+// Glass preset, part two: the controls.
+//
+// `glass.scss` turns what floats into glass. This partial does the same for
+// what you press and drag, and for the page behind it all. It is a partial, so
+// `build:theme` folds it into glass.css and never emits it on its own.
+//
+// Three rules hold throughout:
+//   - A highlight never runs under a label. Sheen stays on the rim and in the
+//     outer bands of a control, so token contrast is the contrast you get.
+//   - In-flow controls get no `backdrop-filter`: there is nothing to blur on a
+//     solid card, and a filter per button is what makes such themes stutter.
+//   - Motion is feedback. It answers a pointer, a key or a change of value and
+//     then stops. The one exception, the drifting page glow, is opt-in.
+
+/* Text fields and everything that looks like one. */
+$fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field';
+
+/// The drop shadow + inner rim of a filled, tone-coloured control.
+@mixin gel($tone: var(--_main)) {
+  background-image: var(--mk-glass-gel);
+  box-shadow:
+    var(--mk-glass-gel-rim),
+    0 1px 2px color-mix(in srgb, #{$tone} 40%, transparent),
+    0 6px 16px -6px color-mix(in srgb, #{$tone} 70%, transparent);
+}
+
+/// The recessed track a lens slides in.
+@mixin well {
+  background-color: var(--mk-glass-well);
+  box-shadow: var(--mk-glass-well-rim);
+}
+
+/// A clear, white lens: the thumb of a switch or a slider.
+@mixin thumb {
+  background-color: #fff;
+  background-image: linear-gradient(180deg, #fff, #eef1f7);
+  border-radius: var(--mk-radius-pill);
+}
+@mixin thumb-held {
+  background-color: rgba(255, 255, 255, 0.42);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.1) 60%);
+  box-shadow: var(--mk-glass-lens);
+}
+
+@mixin motion($props...) {
+  transition-property: $props;
+  transition-duration: var(--mk-duration-normal);
+  transition-timing-function: var(--mk-glass-spring);
+}
+
+/// Rim light: a ring that brightens where the pointer is. The position comes
+/// from `provideMkGlassLight()`; without it the light rests at the top edge.
+@mixin rim-light($light) {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--mk-border-width));
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: radial-gradient(
+      7rem circle at var(--mk-glass-x, 50%) var(--mk-glass-y, 0%),
+      #{$light},
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity var(--mk-duration-normal) var(--mk-ease-standard);
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+/// `$p`: the preset selector, already specific enough to beat component styles.
+@mixin controls($p, $plain) {
+  /* --- Buttons ---------------------------------------------------------- */
+  #{$p} .mk-button:not(.mk-button--link)#{$plain} {
+    &:not(.mk-split-button__main):not(.mk-split-button__toggle):not(.mk-submit-input__button) {
+      border-radius: var(--mk-glass-control-radius);
+    }
+    &.mk-split-button__main {
+      border-start-start-radius: var(--mk-glass-control-radius);
+      border-end-start-radius: var(--mk-glass-control-radius);
+    }
+    &.mk-split-button__toggle {
+      border-start-end-radius: var(--mk-glass-control-radius);
+      border-end-end-radius: var(--mk-glass-control-radius);
+    }
+
+    transition:
+      background-color var(--mk-duration-fast) var(--mk-ease-standard),
+      color var(--mk-duration-fast) var(--mk-ease-standard),
+      border-color var(--mk-duration-fast) var(--mk-ease-standard),
+      box-shadow var(--mk-duration-normal) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+
+    &:active {
+      scale: 0.955;
+      transition-duration: var(--mk-duration-instant);
+    }
+  }
+
+  #{$p} .mk-button--solid:not(:disabled):not(.mk-button--disabled)#{$plain} {
+    @include gel;
+    @include rim-light(#fff);
+    &:hover {
+      box-shadow:
+        var(--mk-glass-gel-rim),
+        0 2px 4px color-mix(in srgb, var(--_main) 35%, transparent),
+        0 10px 24px -6px color-mix(in srgb, var(--_main) 80%, transparent);
+    }
+    &:active {
+      box-shadow:
+        var(--mk-glass-gel-rim),
+        0 1px 3px color-mix(in srgb, var(--_main) 60%, transparent);
+    }
+  }
+
+  #{$p} .mk-button--soft:not(:disabled):not(.mk-button--disabled)#{$plain} {
+    background-color: color-mix(in srgb, var(--_subtle) var(--mk-glass-control-opacity), transparent);
+    box-shadow: var(--mk-glass-control-rim);
+    @include rim-light(var(--_main));
+  }
+  #{$p} .mk-button--outline:not(:disabled):not(.mk-button--disabled)#{$plain} {
+    box-shadow: var(--mk-glass-control-rim);
+    @include rim-light(var(--_main));
+  }
+  #{$p} .mk-button--ghost:not(:disabled):not(.mk-button--disabled)#{$plain}:hover {
+    background-color: color-mix(in srgb, var(--_subtle) var(--mk-glass-control-opacity), transparent);
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  /* --mk-primary is tuned as a fill; on the page glow its text twin reads. */
+  #{$p} .mk-button--link#{$plain} {
+    color: var(--_subtle-text);
+  }
+  /* The divider between the halves is the toggle's own shadow: keep it. */
+  #{$p} .mk-button.mk-split-button__toggle#{$plain} {
+    border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
+  }
+
+  /* --- Floating action button ------------------------------------------- */
+  #{$p} .mk-fab__button#{$plain} {
+    @include motion(scale, box-shadow, filter);
+    box-shadow: var(--mk-glass-gel-rim), var(--mk-shadow-lg);
+    &:hover:not(:disabled) {
+      scale: 1.05;
+    }
+    &:active:not(:disabled) {
+      scale: 0.93;
+      transform: none;
+    }
+  }
+  #{$p} .mk-fab__button:not([data-tone='neutral'])#{$plain} {
+    background-image: var(--mk-glass-gel);
+  }
+
+  /* --- Segmented control ------------------------------------------------ */
+  #{$p} .mk-button-toggle-group#{$plain} {
+    isolation: isolate;
+    padding: 3px;
+    border-radius: var(--mk-glass-control-radius);
+    @include well;
+  }
+  /* The track is visible now, so it should end where the segments end even as
+     a stretched grid item. Zero specificity: any width of yours wins. */
+  :where(#{$p} .mk-button-toggle-group) {
+    width: fit-content;
+  }
+  #{$p} .mk-button-toggle-group#{$plain} .mk-button-toggle .mk-button-toggle__btn {
+    position: relative;
+    z-index: 1;
+    height: calc(var(--_h) - 6px);
+    margin: 0;
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: var(--mk-glass-control-radius);
+    transition:
+      color var(--mk-duration-fast) var(--mk-ease-standard),
+      background-color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+    &:active:not(:disabled) {
+      scale: 0.95;
+    }
+  }
+  #{$p} .mk-button-toggle-group#{$plain} .mk-button-toggle--selected .mk-button-toggle__btn {
+    background-color: var(--_main);
+    @include gel;
+  }
+
+  /* --- Tabs -------------------------------------------------------------- */
+  #{$p} .mk-tabs--pill#{$plain} .mk-tabs__list {
+    isolation: isolate;
+    border-radius: var(--mk-glass-control-radius);
+    @include well;
+  }
+  #{$p} .mk-tabs--pill#{$plain} .mk-tabs__tab {
+    z-index: 1;
+    border-radius: var(--mk-glass-control-radius);
+  }
+  #{$p} .mk-tabs--pill#{$plain} .mk-tabs__tab--active {
+    @include gel(var(--mk-primary));
+  }
+  #{$p} .mk-tabs--line#{$plain} .mk-tabs__indicator {
+    height: 3px;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--mk-primary) 65%, transparent);
+  }
+
+  /* The selected segment is one lens that slides and resizes, not a fill that
+     jumps. The components publish where it belongs (`mkSelectionLens`); until
+     they have, on the server for one, the static fill above stands in. */
+  #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list)[data-mk-lens]#{$plain} {
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: var(--mk-lens-w);
+      height: var(--mk-lens-h);
+      translate: var(--mk-lens-x) var(--mk-lens-y);
+      border-radius: var(--mk-glass-control-radius);
+      background-color: var(--_main, var(--mk-primary));
+      @include gel(var(--_main, var(--mk-primary)));
+      pointer-events: none;
+      transition:
+        translate var(--mk-duration-slow) var(--mk-ease-emphasized),
+        width var(--mk-duration-slow) var(--mk-ease-emphasized),
+        height var(--mk-duration-slow) var(--mk-ease-emphasized),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+    }
+    &:active::before {
+      scale: 1.03 0.94;
+    }
+    .mk-button-toggle--selected .mk-button-toggle__btn,
+    .mk-tabs__tab--active {
+      background-color: transparent;
+      background-image: none;
+      box-shadow: none;
+    }
+  }
+
+  /* --- Switch ------------------------------------------------------------ */
+  #{$p} .mk-switch#{$plain} {
+    --_thumb-w: calc(var(--_track-w) * 0.58);
+  }
+  #{$p} .mk-switch__track#{$plain} {
+    box-shadow: var(--mk-glass-well-rim);
+  }
+  #{$p} .mk-switch__thumb#{$plain} {
+    @include thumb;
+    width: var(--_thumb-w);
+    box-shadow: var(--mk-glass-thumb-shadow);
+    transform: none;
+    @include motion(translate, scale, background-color, box-shadow);
+  }
+  /* `translate`, not `transform`: it is applied outside `scale`, so the thumb
+     does not drift while it is magnified. */
+  #{$p} .mk-switch--checked#{$plain} .mk-switch__thumb {
+    transform: none;
+    translate: calc(var(--_track-w) - var(--_thumb-w) - 2 * var(--_gap));
+  }
+  #{$p} .mk-switch--checked:dir(rtl)#{$plain} .mk-switch__thumb {
+    transform: none;
+    translate: calc(-1 * (var(--_track-w) - var(--_thumb-w) - 2 * var(--_gap)));
+  }
+  #{$p} .mk-switch__control:active:not(:disabled)#{$plain} .mk-switch__thumb {
+    scale: 1.22 1.3;
+    @include thumb-held;
+  }
+
+  /* --- Sliders ----------------------------------------------------------- */
+  #{$p} :is(.mk-slider__track, .mk-range-slider__track)#{$plain} {
+    @include well;
+  }
+  #{$p} :is(.mk-slider__fill, .mk-range-slider__fill)#{$plain} {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+  }
+  #{$p} :is(.mk-slider__thumb, .mk-range-slider__thumb)#{$plain} {
+    --_lens-w: calc(var(--_thumb, var(--_thumb-size)) * 1.5);
+    @include thumb;
+    width: var(--_lens-w);
+    /* A hairline in the tone colour: white on white is not a visible handle. */
+    border: 1px solid color-mix(in srgb, var(--_main) 75%, transparent);
+    box-shadow: var(--mk-glass-thumb-shadow);
+    transform: none;
+    @include motion(scale, background-color, box-shadow);
+  }
+  #{$p} .mk-slider__thumb#{$plain} {
+    margin-inline-start: calc(var(--_lens-w) / -2);
+    translate: 0 -50%;
+  }
+  #{$p} .mk-range-slider__thumb#{$plain} {
+    translate: -50% -50%;
+    &:dir(rtl) {
+      translate: 50% -50%;
+    }
+  }
+  #{$p} :is(.mk-slider:not(.mk-slider--disabled) .mk-slider__thumb, .mk-range-slider:not(.mk-range-slider--disabled) .mk-range-slider__thumb)#{$plain} {
+    @media (hover: hover) {
+      &:hover {
+        scale: 1.08;
+      }
+    }
+    &:active {
+      scale: 1.35;
+      @include thumb-held;
+    }
+  }
+
+  /* --- Checkbox and radio ------------------------------------------------ */
+  #{$p} .mk-checkbox__box#{$plain} {
+    border-radius: 34%;
+    transition:
+      background-color var(--mk-duration-fast) var(--mk-ease-standard),
+      border-color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+  }
+  #{$p} .mk-checkbox__root:active#{$plain} .mk-checkbox__native:not(:disabled) + .mk-checkbox__box,
+  #{$p} .mk-radio:active:not(.mk-radio--disabled)#{$plain} .mk-radio__control {
+    scale: 0.86;
+  }
+  #{$p} :is(.mk-checkbox__check, .mk-checkbox__dash)#{$plain} {
+    scale: 0.3;
+    @include motion(scale);
+  }
+  #{$p} .mk-checkbox--checked#{$plain} .mk-checkbox__check,
+  #{$p} .mk-checkbox--indeterminate#{$plain} .mk-checkbox__dash {
+    scale: 1;
+  }
+  #{$p} :is(.mk-checkbox--checked, .mk-checkbox--indeterminate)#{$plain} .mk-checkbox__box {
+    @include gel;
+  }
+  #{$p} .mk-radio__control#{$plain} {
+    transition:
+      border-color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+  }
+  #{$p} .mk-radio__dot#{$plain} {
+    @include motion(transform);
+  }
+
+  /* --- Chips, pages, days ------------------------------------------------ */
+  #{$p} .mk-chip--selectable:not(.mk-chip--disabled)#{$plain} {
+    position: relative;
+    box-shadow: var(--mk-glass-control-rim);
+    transition:
+      background-color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+    @include rim-light(var(--_main));
+    &:active {
+      scale: 0.94;
+    }
+    &.mk-chip--selected {
+      @include gel;
+    }
+  }
+  #{$p} .mk-pagination__btn#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+    transition:
+      background-color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+    &:active:not(:disabled):not(.mk-pagination__btn--active) {
+      scale: 0.92;
+    }
+  }
+  #{$p} :is(.mk-pagination__btn--active, .mk-calendar__day--selected)#{$plain} {
+    @include gel(var(--mk-primary));
+  }
+
+  /* --- Navigation -------------------------------------------------------- */
+  #{$p} .mk-nav-item--active#{$plain} > .mk-nav-item__link {
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  #{$p} .mk-toolbar--bordered#{$plain} {
+    background-color: color-mix(in srgb, var(--mk-surface) 70%, transparent);
+    border-color: transparent;
+    border-radius: var(--mk-radius-xl);
+    box-shadow: var(--mk-glass-control-rim), var(--mk-shadow-md);
+  }
+  /* Concentric with the panel: its radius minus its padding. */
+  #{$p} .mk-menu-item#{$plain} {
+    border-radius: calc(var(--mk-radius-lg) - var(--mk-space-1));
+  }
+
+  /* --- Fields: the content stays solid, the focus blooms ------------------ */
+  #{$p} :is(#{$fields})#{$plain} {
+    transition:
+      border-color var(--mk-duration-fast) var(--mk-ease-standard),
+      box-shadow var(--mk-duration-normal) var(--mk-ease-emphasized);
+    &:focus-within {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-focus-ring) 20%, transparent);
+    }
+  }
+
+  /* --- Panels grow out of what opened them -------------------------------- */
+  #{$p} :is(.mk-menu__panel:not(.mk-menu__panel--submenu), .mk-popover__panel, .mk-hovercard__panel, .mk-app-switcher__panel, .mk-notification-center__panel, .mk-select__list)#{$plain} {
+    transform-origin: top;
+    animation: mk-glass-in var(--mk-duration-normal) var(--mk-glass-spring);
+    &[data-placement^='top'] {
+      transform-origin: bottom;
+    }
+    &[data-placement^='left'],
+    &[data-placement^='right'] {
+      transform-origin: center;
+    }
+  }
+  #{$p} .mk-dialog-panel#{$plain} {
+    animation: mk-glass-in var(--mk-duration-slow) var(--mk-glass-spring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #{$p} :is(
+        .mk-button,
+        .mk-fab__button,
+        .mk-button-toggle__btn,
+        .mk-button-toggle-group,
+        .mk-tabs__list,
+        .mk-tabs__indicator,
+        .mk-switch__thumb,
+        .mk-slider__thumb,
+        .mk-range-slider__thumb,
+        .mk-checkbox__box,
+        .mk-checkbox__check,
+        .mk-checkbox__dash,
+        .mk-radio__control,
+        .mk-radio__dot,
+        .mk-chip,
+        .mk-pagination__btn,
+        .mk-menu__panel,
+        .mk-popover__panel,
+        .mk-hovercard__panel,
+        .mk-app-switcher__panel,
+        .mk-notification-center__panel,
+        .mk-select__list,
+        .mk-dialog-panel,
+        #{$fields}
+      ) {
+      &,
+      &::before,
+      &::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  }
+}
+
+@mixin keyframes {
+  @keyframes mk-glass-in {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+  @keyframes mk-glass-header {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes mk-glass-drift-1 {
+    from {
+      transform: translate3d(-4%, -3%, 0) rotate(-4deg);
+    }
+    to {
+      transform: translate3d(8%, 9%, 0) rotate(8deg);
+    }
+  }
+  @keyframes mk-glass-drift-2 {
+    from {
+      transform: translate3d(5%, 5%, 0) rotate(5deg);
+    }
+    to {
+      transform: translate3d(-9%, -7%, 0) rotate(-7deg);
+    }
+  }
+}
+
+/// The page glow: two fixed layers behind everything. They live on the root so
+/// they stay put while the page scrolls, and glass always has colour under it.
+@mixin ambient($preset) {
+  $root: ':root#{$preset}:has(.mk-app, .mk-app-shell)';
+
+  #{$root} {
+    background-color: var(--mk-bg);
+  }
+  #{$root} :is(.mk-app, .mk-app-shell) {
+    background: transparent;
+  }
+  #{$root}::before,
+  #{$root}::after {
+    content: '';
+    position: fixed;
+    inset: -14vmax;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+  }
+  #{$root}::before {
+    background-image:
+      radial-gradient(46vmax 36vmax at 20% 16%, var(--mk-glass-ambient-1), transparent 72%),
+      radial-gradient(44vmax 38vmax at 86% 76%, var(--mk-glass-ambient-2), transparent 72%);
+  }
+  #{$root}::after {
+    background-image:
+      radial-gradient(36vmax 28vmax at 80% 18%, var(--mk-glass-ambient-3), transparent 72%),
+      radial-gradient(38vmax 30vmax at 24% 84%, var(--mk-glass-ambient-4), transparent 72%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #{$root}[data-mk-ambient='drift']::before {
+      animation: mk-glass-drift-1 36s ease-in-out infinite alternate;
+    }
+    #{$root}[data-mk-ambient='drift']::after {
+      animation: mk-glass-drift-2 47s ease-in-out infinite alternate;
+    }
+  }
+}

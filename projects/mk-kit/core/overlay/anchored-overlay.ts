@@ -30,6 +30,20 @@ import { mkComputeAnchoredPosition } from '@mk-kit/core';
  */
 const MIN_SIZE_CAP = 120;
 
+/**
+ * The panel's layout size. A panel is placed while its entrance animation is
+ * still scaled down, and `getBoundingClientRect` reports that shrunken box: the
+ * panel landed a few pixels off and jumped on the next scroll. `offset*`
+ * ignores transforms. It is 0 where nothing is laid out (jsdom), hence the
+ * fallback.
+ */
+function measurePanel(el: HTMLElement): { width: number; height: number } {
+  if (el.offsetWidth > 0 && el.offsetHeight > 0) {
+    return { width: el.offsetWidth, height: el.offsetHeight };
+  }
+  return el.getBoundingClientRect();
+}
+
 /** The rect shape `mkComputeAnchoredPosition` reads (a `DOMRect` qualifies). */
 interface MkRectLike {
   top: number;
@@ -271,7 +285,7 @@ export class MkAnchoredPanel implements AfterViewInit, OnDestroy {
       el.style.removeProperty('max-height');
       this.sizeCapped = false;
     }
-    let rect = el.getBoundingClientRect();
+    let rect = measurePanel(el);
     if (!track && vw > 0 && vh > 0) {
       const capW = Math.max(MIN_SIZE_CAP, Math.floor(vw - 2 * gap));
       const capH = Math.max(MIN_SIZE_CAP, Math.floor(vh - 2 * gap));
@@ -281,7 +295,7 @@ export class MkAnchoredPanel implements AfterViewInit, OnDestroy {
       if (capHeight) el.style.maxHeight = `${capH}px`;
       if (capWidth || capHeight) {
         this.sizeCapped = true;
-        rect = el.getBoundingClientRect();
+        rect = measurePanel(el);
       }
     }
 

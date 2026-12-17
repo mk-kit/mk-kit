@@ -12,7 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import type { MkSize, MkTone } from '@mk-kit/ui/core';
+import { mkSelectionLens, type MkSize, type MkTone } from '@mk-kit/ui/core';
 import { mkInjectFieldTouched } from '@mk-kit/ui/core/signal-forms';
 import { MkFormField } from '../form-field/form-field';
 import { MkButtonToggle } from './button-toggle';
@@ -125,6 +125,13 @@ export class MkButtonToggleGroup implements ControlValueAccessor {
     const selected = list.find((t) => this.isSelected(t) && !t.disabled());
     return selected ?? list.find((t) => !t.disabled()) ?? null;
   });
+
+  constructor() {
+    mkSelectionLens(
+      () => this.host.nativeElement,
+      () => (this.multiple() ? null : this.toggles().find((t) => this.isSelected(t))?._button()),
+    );
+  }
 
   /** Whether a given item is part of the current selection. */
   isSelected(toggle: MkButtonToggle): boolean {

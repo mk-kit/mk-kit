@@ -74,6 +74,9 @@
           // Keep in sync with shared/docs-style.ts.
           if (localStorage.getItem('mk-kit-docs-style') === 'glass') {
             document.documentElement.setAttribute('data-mk-preset', 'glass');
+            if (localStorage.getItem('mk-kit-docs-ambient') !== 'still') {
+              document.documentElement.setAttribute('data-mk-ambient', 'drift');
+            }
           }
         } catch (e) {}
       })();

@@ -134,6 +134,14 @@ describe('preset "glass" text on the material (WCAG AA over any backdrop)', () =
     expect(glassCss).not.toMatch(/not \(prefers-reduced-transparency/);
   });
 
+  it('keeps the sheen of a filled control out of the band its label sits in', () => {
+    // White light over a tone lowers the contrast of a white label.
+    const lit = [...value('glass-gel', 'light').matchAll(/rgba\(255, 255, 255, 0\) (\d+)%/g)].map((m) => +m[1]);
+    expect(lit).toHaveLength(2);
+    expect(lit[0]).toBeLessThanOrEqual(28);
+    expect(lit[1]).toBeGreaterThanOrEqual(72);
+  });
+
   for (const theme of ['light', 'dark'] as const) {
     for (const opacity of ['glass-opacity', 'glass-opacity-thick']) {
       for (const text of ['text', 'glass-text-muted', 'glass-danger-text']) {
@@ -149,11 +157,26 @@ describe('preset "glass" text on the material (WCAG AA over any backdrop)', () =
         });
       }
     }
-    for (const pool of ['glass-ambient-1', 'glass-ambient-2']) {
-      it(`${theme}: --mk-text-subtle on the --mk-${pool} page glow`, () => {
-        expect(
-          mkContrastRatio(token('text-subtle', theme, glassCss), token(pool, theme, glassCss)),
-        ).toBeGreaterThanOrEqual(AA);
+    const POOLS = ['glass-ambient-1', 'glass-ambient-2', 'glass-ambient-3', 'glass-ambient-4'];
+    for (const pool of POOLS) {
+      for (const text of ['text-subtle', 'danger-text', 'primary-subtle-text']) {
+        it(`${theme}: --mk-${text} on the --mk-${pool} page glow`, () => {
+          expect(
+            mkContrastRatio(token(text, theme, glassCss), token(pool, theme, glassCss)),
+          ).toBeGreaterThanOrEqual(AA);
+        });
+      }
+    }
+    for (const tone of ['primary', 'success', 'warning', 'danger', 'info', 'neutral']) {
+      it(`${theme}: a soft ${tone} button, translucent over the page, its glow and a card`, () => {
+        const alpha = parseFloat(value('glass-control-opacity', theme)) / 100;
+        for (const under of ['bg', 'surface', ...POOLS]) {
+          const fill = over(token(`${tone}-subtle`, theme, glassCss), alpha, token(under, theme, glassCss));
+          expect(
+            mkContrastRatio(token(`${tone}-subtle-text`, theme, glassCss), fill),
+            `over --mk-${under}`,
+          ).toBeGreaterThanOrEqual(AA);
+        }
       });
     }
   }

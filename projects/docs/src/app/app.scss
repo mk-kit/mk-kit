@@ -155,8 +155,8 @@
     display: none;
   }
   /* Search and appearance collapse to square icon buttons */
-  .docs-search-btn,
-  .docs-appearance-btn {
+  .docs-header .docs-search-btn,
+  .docs-header .docs-appearance-btn {
     width: var(--mk-control-height-sm);
     padding-inline: 0;
     justify-content: center;

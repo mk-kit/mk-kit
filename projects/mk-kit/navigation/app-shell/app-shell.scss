@@ -98,12 +98,14 @@
   color: var(--mk-text);
   border: var(--mk-border-width) solid var(--mk-border);
   border-radius: var(--mk-radius-md);
-  box-shadow: var(--mk-shadow-md);
   transform: translateY(-150%);
   transition: transform var(--mk-duration-fast) var(--mk-ease-out);
 }
 
 .mk-app-shell__skip:focus {
+  /* Only while shown: parked above the viewport, its shadow reached back down
+     and smudged the corner of the header. */
+  box-shadow: var(--mk-shadow-md);
   transform: translateY(0);
 }
 

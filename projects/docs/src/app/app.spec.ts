@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { DOCS_STYLE_STORAGE_KEY } from './shared/docs-style';
+import { DOCS_AMBIENT_STORAGE_KEY, DOCS_STYLE_STORAGE_KEY } from './shared/docs-style';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -86,7 +86,9 @@ describe('App', () => {
     const root = document.documentElement;
     const reset = () => {
       localStorage.removeItem(DOCS_STYLE_STORAGE_KEY);
+      localStorage.removeItem(DOCS_AMBIENT_STORAGE_KEY);
       root.removeAttribute('data-mk-preset');
+      root.removeAttribute('data-mk-ambient');
     };
     beforeEach(reset);
     afterEach(reset);
@@ -110,6 +112,23 @@ describe('App', () => {
       await pick('Default');
       expect(root.hasAttribute('data-mk-preset')).toBe(false);
       expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('default');
+    });
+
+    it('offers a moving or still backdrop only with glass, and remembers it', async () => {
+      localStorage.setItem(DOCS_STYLE_STORAGE_KEY, 'glass');
+      const fixture = TestBed.createComponent(App);
+      await fixture.whenStable();
+      expect(root.getAttribute('data-mk-ambient')).toBe('drift');
+
+      (fixture.nativeElement.querySelector('.docs-appearance-btn') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      const still = [...document.querySelectorAll('mk-button-toggle-group[aria-label="Backdrop"] button')].find(
+        (b) => b.textContent?.trim() === 'Still',
+      ) as HTMLButtonElement;
+      still.click();
+      await fixture.whenStable();
+      expect(root.hasAttribute('data-mk-ambient')).toBe(false);
+      expect(localStorage.getItem(DOCS_AMBIENT_STORAGE_KEY)).toBe('still');
     });
 
     it('restores the remembered style on load', async () => {
