@@ -2,9 +2,12 @@ import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 
 /** Keep in sync with the pre-paint script in index.html. */
 export const DOCS_STYLE_STORAGE_KEY = 'mk-kit-docs-style';
+export const DOCS_AMBIENT_STORAGE_KEY = 'mk-kit-docs-ambient';
 const PRESET_ATTR = 'data-mk-preset';
+const AMBIENT_ATTR = 'data-mk-ambient';
 
 export type DocsStyle = 'default' | 'glass';
+export type DocsAmbient = 'drift' | 'still';
 
 /**
  * Which theme preset the docs site itself wears. Docs-only: an app normally
@@ -15,26 +18,51 @@ export class DocsStyleService {
   private readonly root = inject(DOCUMENT).documentElement;
   private readonly _style = signal<DocsStyle>(this.read());
 
+  private readonly _ambient = signal<DocsAmbient>(this.readAmbient());
+
   readonly style = this._style.asReadonly();
+  /** Whether the page glow behind the glass moves. */
+  readonly ambient = this._ambient.asReadonly();
   readonly isGlass = computed(() => this._style() === 'glass');
 
   constructor() {
-    this.apply(this._style());
+    this.apply();
   }
 
   set(style: DocsStyle): void {
     this._style.set(style);
-    this.apply(style);
+    this.apply();
+    this.store(DOCS_STYLE_STORAGE_KEY, style);
+  }
+
+  setAmbient(ambient: DocsAmbient): void {
+    this._ambient.set(ambient);
+    this.apply();
+    this.store(DOCS_AMBIENT_STORAGE_KEY, ambient);
+  }
+
+  private store(key: string, value: string): void {
     try {
-      localStorage.setItem(DOCS_STYLE_STORAGE_KEY, style);
+      localStorage.setItem(key, value);
     } catch {
       /* storage may be unavailable (private mode) */
     }
   }
 
-  private apply(style: DocsStyle): void {
-    if (style === 'glass') this.root.setAttribute(PRESET_ATTR, style);
+  private apply(): void {
+    const glass = this._style() === 'glass';
+    if (glass) this.root.setAttribute(PRESET_ATTR, 'glass');
     else this.root.removeAttribute(PRESET_ATTR);
+    if (glass && this._ambient() === 'drift') this.root.setAttribute(AMBIENT_ATTR, 'drift');
+    else this.root.removeAttribute(AMBIENT_ATTR);
+  }
+
+  private readAmbient(): DocsAmbient {
+    try {
+      return localStorage.getItem(DOCS_AMBIENT_STORAGE_KEY) === 'still' ? 'still' : 'drift';
+    } catch {
+      return 'drift';
+    }
   }
 
   private read(): DocsStyle {

@@ -3,6 +3,7 @@
 /* The group sets tone + size vars; each mk-button-toggle inherits them via the
  * cascade (custom properties cross component encapsulation boundaries). */
 :host {
+  position: relative; /* mkSelectionLens measures from here */
   --_main: var(--mk-primary);
   --_contrast: var(--mk-primary-contrast);
   --_subtle: var(--mk-primary-subtle);

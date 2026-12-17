@@ -13,9 +13,6 @@ import {
   MkBadge,
   MkButton,
   MkCard,
-  MkMenu,
-  MkMenuItem,
-  MkMenuTrigger,
   MkProgressBar,
   MkSwitch,
   MkThemeService,
@@ -23,6 +20,7 @@ import {
   type MkAccentKey,
 } from '@mk-kit/ui';
 import { DocsStyleService } from '../../shared/docs-style';
+import { GlassDemo } from './glass-demo';
 
 interface TokenRow {
   name: string;
@@ -35,7 +33,7 @@ interface TokenGroup {
 
 @Component({
   selector: 'docs-theming-page',
-  imports: [MkButton, MkCard, MkBadge, MkAlert, MkMenu, MkMenuItem, MkMenuTrigger, MkSwitch, MkProgressBar],
+  imports: [MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, GlassDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -172,25 +170,30 @@ interface TokenGroup {
 
       <h3>glass</h3>
       <p>
-        A "liquid glass" look. Content — cards, tables, inputs — stays on solid
-        surfaces; whatever floats or navigates (menus, pickers, popovers,
-        dialogs, sheets, drawers, toasts, the app-shell header) turns into a
-        tinted blur with a specular rim. It belongs on
-        <code class="docs-inline">&lt;html&gt;</code>, because dialogs and
-        toasts render under <code class="docs-inline">&lt;body&gt;</code>. Try it
-        on this whole site (also under Appearance in the header; the choice is
-        remembered), then open the menu below, or scroll and watch the header:
+        A "liquid glass" look in three layers. <strong>Content</strong> — cards,
+        tables, the inside of inputs — stays solid. What
+        <strong>floats or navigates</strong> (menus, pickers, dialogs, sheets,
+        toasts, the app-shell header) is a tinted blur with a specular rim. What
+        you <strong>press or drag</strong> is a lens: buttons give and spring
+        back, the selection slides between segments and tabs, and a switch or
+        slider thumb turns clear while you hold it.
+      </p>
+      <docs-glass-demo />
+      <p>
+        Put it on <code class="docs-inline">&lt;html&gt;</code>, because dialogs
+        and toasts render under <code class="docs-inline">&lt;body&gt;</code>.
+        Try it on this whole site (also under Appearance in the header; the
+        choice is remembered):
       </p>
       <div class="tp-toggle">
         <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.isGlass() ? 'default' : 'glass')">
           {{ docsStyle.isGlass() ? 'Turn glass off' : 'Turn glass on' }}
         </button>
-        <button mkButton variant="soft" tone="primary" [mkMenuTriggerFor]="glassMenu">Open a menu</button>
-        <mk-menu #glassMenu>
-          <mk-menu-item>Rename</mk-menu-item>
-          <mk-menu-item>Duplicate</mk-menu-item>
-          <mk-menu-item>Move to…</mk-menu-item>
-        </mk-menu>
+        @if (docsStyle.isGlass()) {
+          <mk-switch [checked]="docsStyle.ambient() === 'drift'" (checkedChange)="docsStyle.setAmbient($event ? 'drift' : 'still')">
+            Moving backdrop
+          </mk-switch>
+        }
       </div>
       <pre class="tp-code"><code>{{ glassCode }}</code></pre>
       <ul>
@@ -205,7 +208,28 @@ interface TokenGroup {
           <strong>Steps aside.</strong> Panels turn solid for
           <code class="docs-inline">prefers-reduced-transparency</code>, in
           print and without <code class="docs-inline">backdrop-filter</code>;
-          the whole preset yields to high contrast and forced colours.
+          the whole preset yields to high contrast and forced colours. With
+          reduced motion nothing springs, slides or drifts.
+        </li>
+        <li>
+          <strong>Moving backdrop, opt-in.</strong>
+          <code class="docs-inline">data-mk-ambient="drift"</code> next to the
+          preset sets the page glow in slow motion. It never ends by itself, so
+          offer a way to stop it, as the switch above does (WCAG 2.2.2). It also
+          costs GPU time: every pane on screen re-blurs while it moves.
+        </li>
+        <li>
+          <strong>Light that follows the pointer.</strong>
+          <code class="docs-inline">provideMkGlassLight()</code> brightens the
+          rim of the button or chip under the mouse on the side the pointer is
+          on. Without it the light rests at the top edge.
+        </li>
+        <li>
+          <strong>Your own panes.</strong>
+          <code class="docs-inline">class="mk-glass"</code> puts a floating bar or
+          panel of yours on the same material;
+          <code class="docs-inline">mk-glass mk-glass--thick</code> for one that
+          carries a form.
         </li>
         <li>
           <strong>No refraction.</strong> Bending the backdrop at the rim needs
@@ -482,7 +506,11 @@ this.theme.toggleContrast();   // flip normal <-> high
 @import '@mk-kit/ui/presets/glass.css';
 
 <!-- index.html -->
-<html data-mk-preset="glass">
+<html data-mk-preset="glass" data-mk-ambient="drift">
+
+/* app.config.ts, optional */
+import { provideMkGlassLight } from '@mk-kit/ui/core';
+providers: [provideMkGlassLight()]
 
 /* optional tuning */
 :root[data-mk-preset='glass'] {

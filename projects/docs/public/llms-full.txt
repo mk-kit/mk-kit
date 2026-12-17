@@ -1,4 +1,4 @@
-# @mk-kit/ui 0.61.0 — full API reference
+# @mk-kit/ui 0.62.0 — full API reference
 
 Generated from the library sources. Browsable version: https://mk-kit.dev/api · JSON: https://mk-kit.dev/api.json · Guides: https://mk-kit.dev/llms.txt
 
@@ -12,7 +12,7 @@ Every component and directive below is standalone — import the class from its 
 
 ## @mk-kit/ui/core
 
-87 exports. `import { … } from '@mk-kit/ui/core';`
+89 exports. `import { … } from '@mk-kit/ui/core';`
 
 ### MkAnchoredPanel (directive)
 
@@ -527,6 +527,30 @@ Human-readable sentence for a query, e.g.
 function mkQueryToText(group: MkQueryGroup, fields?: readonly MkQueryField[], i18n?: MkQueryTextStrings): string
 ```
 
+### mkSelectionLens (function)
+
+Import: `import { mkSelectionLens } from '@mk-kit/ui/core';`
+
+Publishes where the selected item of a track sits, so a theme can slide one
+indicator from choice to choice instead of repainting the items.
+
+Sets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the
+track's padding box) and the `data-mk-lens` attribute on the track. The
+attribute is missing while nothing is selected or the track is not laid out,
+so a theme can fall back to a static fill. Re-measured when the selection
+changes, when the track or anything in it resizes (a longer label pushes its
+neighbours along) and when the page flips between LTR and RTL.
+
+Both callbacks run in a reactive context; the track has to be the item's
+`offsetParent` (give it `position: relative`). Call in an injection context.
+
+Used by `mk-button-toggle-group` and `mk-tabs`; the `glass` preset draws the
+lens.
+
+```ts
+function mkSelectionLens(track: () => HTMLElement | null | undefined, selected: () => HTMLElement | null | undefined): void
+```
+
 ### mkSignalErrorMessage (function)
 
 Import: `import { mkSignalErrorMessage } from '@mk-kit/ui/core';`
@@ -595,6 +619,28 @@ registerOnValidatorChange(fn: () => void): void {
 
 ```ts
 function mkValidatorChange(deps: () => void): MkValidatorChangeRef
+```
+
+### provideMkGlassLight (function)
+
+Import: `import { provideMkGlassLight } from '@mk-kit/ui/core';`
+
+Pointer light for the `glass` preset: the rim of a button or a selectable
+chip brightens on the side the pointer is on. Purely decorative; without it
+the light rests at the top edge.
+
+One passive `pointermove` listener on the document, at most one style write
+per frame, and nothing at all while another preset (or none) is active, for
+touch, or for people who prefer reduced motion. It writes `--mk-glass-x` and
+`--mk-glass-y` (px, from the control's top-left corner) on the control under
+the pointer.
+
+```ts
+bootstrapApplication(App, { providers: [provideMkGlassLight()] });
+```
+
+```ts
+function provideMkGlassLight(): EnvironmentProviders
 ```
 
 ### provideMkI18n (function)
@@ -16295,7 +16341,7 @@ Members:
 | `styles`? | `string \| readonly string[] \| undefined` | CSS text adopted into every element's shadow root (and the overlay host). Pass the mk-kit theme through `mkShadowCss` so its `:root` token blocks target `:host`; append your own widget CSS after it. Shared as constructable stylesheets when the browser supports them (one parse for any number of instances), `<style>` elements otherwise. |
 | `styleUrls`? | `readonly string[] \| undefined` | Stylesheet URLs loaded as `<link rel="stylesheet">` into every shadow root (and the overlay host) — an alternative to inlining `styles` when the theme lives on a CDN. Loaded per shadow root by the browser's cache, so the network cost is paid once. |
 | `nonce`? | `string \| undefined` | CSP nonce applied to every style and link element this app creates — including Angular's own component styles (provided as `CSP_NONCE`) and the `<style>` fallback when constructable stylesheets are unavailable. For host pages with a `style-src` policy that forbids `'unsafe-inline'`. |
-| `providers`? | `(Provider \| EnvironmentProviders)[] \| undefined` | Extra providers for the shared application — `provideMkI18n(…)`, `provideMkExtendedIcons()`, `provideHttpClient()`, your services. |
+| `providers`? | `(EnvironmentProviders \| Provider)[] \| undefined` | Extra providers for the shared application — `provideMkI18n(…)`, `provideMkExtendedIcons()`, `provideHttpClient()`, your services. |
 | `overlays`? | `boolean \| undefined` | Mount mk-kit overlays (dialogs, anchored panels, toasts, tours) inside a page-level shadow host that carries the same `styles`, instead of bare `document.body`. Default `true`; set `false` to keep the application default (overlays styled by the page's own stylesheets). |
 
 ## @mk-kit/ui/locales/de

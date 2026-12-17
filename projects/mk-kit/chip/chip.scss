@@ -81,6 +81,8 @@
 
 .mk-chip__content {
   min-width: 0;
+  /* Room for descenders: at the host's line-height of 1 the clip cut them. */
+  line-height: var(--mk-line-height-snug);
   overflow: hidden;
   text-overflow: ellipsis;
 }

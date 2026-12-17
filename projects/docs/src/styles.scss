@@ -178,3 +178,35 @@ code.docs-inline {
   font-family: var(--mk-font-mono);
   color: var(--mk-primary-subtle-text);
 }
+
+/* Glass style of the docs themselves ------------------------------------- */
+:root[data-mk-preset='glass']:not([data-mk-contrast='high']) {
+  /* Full-bleed bands become panes, so the page glow reaches the edges. */
+  .home :is(.wall, .band) {
+    background: color-mix(in srgb, var(--mk-surface) 60%, transparent);
+    border: 0;
+    border-radius: var(--mk-radius-2xl);
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  .home .tile {
+    background: color-mix(in srgb, var(--mk-surface) 70%, transparent);
+    border-color: transparent;
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  .docs-example {
+    background: transparent;
+  }
+  .docs-example__preview {
+    background: color-mix(in srgb, var(--mk-surface) 50%, transparent);
+  }
+  .docs-nav__link--active {
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  .docs-nav__link--active::before {
+    content: none;
+  }
+  /* --mk-primary is tuned as a fill; its text twin also reads on the glow. */
+  .docs-page a:not([class*='mk-']) {
+    color: var(--mk-primary-subtle-text);
+  }
+}

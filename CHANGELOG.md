@@ -4,6 +4,48 @@ All notable changes to **`@mk-kit/ui`** (published as `@mkornas/ui` up to
 0.33.0). The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions are published to npm on `v*` tags. Dates are ISO-8601.
 
+## [0.62.0] — 2026-12-17
+
+### Added
+
+- **`glass` preset: the controls are glass too.** 0.61.0 covered what floats;
+  now what you press and drag answers back, in light and dark:
+  - buttons, chips and pages are capsules that give under the pointer and
+    spring back;
+  - the selection of `mk-button-toggle-group` and pill `mk-tabs` is one lens
+    that slides from choice to choice;
+  - switch and slider thumbs swell and turn clear while held;
+  - menus, popovers and dialogs grow out of their trigger; the app-shell header
+    forms as the page scrolls under it, and the docked sidebar floats as a pane;
+  - the page glow has four colour pools and stays behind the glass while you
+    scroll. `data-mk-ambient="drift"` next to the preset sets it in slow motion
+    (opt-in; give people a way to stop it).
+
+  Sheen never runs under a label, and the new colours are in the contrast suite.
+  With `prefers-reduced-motion` nothing springs, slides or drifts.
+- **`provideMkGlassLight()`** (`@mk-kit/ui/core`) — the rim of the button or
+  chip under the mouse brightens on the pointer's side. Idle without the preset.
+- **`.mk-glass` / `.mk-glass--thick`** — the material for your own floating bars
+  and panels, while the `glass` preset is on.
+- **`mkSelectionLens()`** (`@mk-kit/ui/core`) — publishes the box of a track's
+  selected item as `--mk-lens-x/-y/-w/-h`, for a sliding indicator in any theme.
+  `mk-button-toggle-group` and pill `mk-tabs` use it.
+
+### Changed
+
+- `glass` light: `--mk-primary` is a deeper blue (`#0b55c4`, was `#0a64e0`), and
+  `--mk-text-subtle` and `--mk-danger-text` are darker, so links, captions and
+  errors hold 4.5:1 on the richer page glow.
+- `glass`: a subtree that wears another preset keeps that preset's looks.
+
+### Fixed
+
+- **Anchored panels opened a few pixels off and jumped on the first scroll.**
+  They were measured while their entrance animation was still scaled down.
+- **Letters with descenders were cut off in `mk-chip`.**
+- A faint smudge in the top corner of `mk-app-shell`: the shadow of the hidden
+  skip link.
+
 ## [0.61.0] — 2026-12-16
 
 ### Added

@@ -194,6 +194,13 @@ Text on glass clears WCAG AA over any backdrop at the default
 `--mk-glass-opacity` / `--mk-glass-opacity-thick`. Panels turn solid for
 `prefers-reduced-transparency`, in print and without `backdrop-filter`.
 
+What you press or drag answers back: buttons spring, the selection slides
+between segments and tabs, switch and slider thumbs turn clear while held. Two
+extras are opt-in: `data-mk-ambient="drift"` on `<html>` moves the page glow
+(offer a way to stop it), and `provideMkGlassLight()` from `@mk-kit/ui/core`
+lights a button's rim where the pointer is. `class="mk-glass"` puts a floating
+bar of your own on the same material.
+
 ### Density & touch
 
 Three densities — `comfortable`, `compact`, `touch` — via `data-mk-density`
