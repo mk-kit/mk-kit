@@ -1,6 +1,6 @@
 ---
 kanban-plugin: board
-updated: 2026-09-26
+updated: 2026-12-17
 ---
 
 # mk-kit
@@ -19,8 +19,8 @@ One card per line, ranked top-down inside each column. `#p0`..`#p3` = priority, 
 - [ ] **@mk-kit/server — docs + release** page on mk-kit.dev like /auth, release-server.yml, publish 0.1.0 [[plan-server-kit]] #p3 #server
 - [ ] **@mk-kit/auth/angular — the sign-in frame** one `mk-auth-card` (provider name, optional password form, reason, provider-down state), an identity service (`me` signal, `signIn(next)`, `signOut()` that follows the server's redirect) and the 401 interceptor; mk-drive and mk-dashboard drop their copies. Not a portal, not a shared session: every app keeps its own cookie and door. After the server kit's first phase. #p2 #auth
 - [ ] **Built with mk-kit** a showcase section on mk-kit.dev: mk-drive, mk-nas, mk-dashboard, mk-board, Momentum, mk-invoice — a screenshot, one line and a link each (to mkapps.dev or the repo); mirrors mk-apps card 1887efe2 #p2
-- [ ] **PUBLISHING.md nieaktualny** opisuje stare @mkornas/ui na GitHub Packages zamiast publikacji @mk-kit/* na npm z provenance #z-kursu #p3
 
 ## Later
 
 ## Done
+- [x] **PUBLISHING.md nieaktualny** opisuje stare @mkornas/ui na GitHub Packages zamiast publikacji @mk-kit/* na npm z provenance #z-kursu #p3 [[publishing-md-nieaktualny]]
