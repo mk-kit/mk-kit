@@ -6,10 +6,10 @@
  *   projects/docs/public/cost.json
  *
  * How it measures. The built package in dist/mk-kit/fesm2022 is what npm
- * ships, so that is what gets measured — after the same steps an Angular CLI
- * production build applies to it: the Angular linker turns the partial
- * declarations into real component definitions, Angular's babel plugins mark
- * classes and top-level calls pure so they can be dropped, then esbuild
+ * ships, so that is what gets measured — after the same step an Angular CLI
+ * production build applies to it: one pass of the CLI's own transform links the
+ * partial declarations into real component definitions and marks classes and
+ * top-level calls pure so they can be dropped, then esbuild
  * bundles, tree-shakes and minifies with `ngDevMode` off. Sizes are the
  * brotli-compressed bytes of that output. Angular itself, rxjs and tslib are
  * externals (every Angular app already pays for them); nothing else is,
@@ -32,9 +32,12 @@
  *   node scripts/gen-cost.mjs          # write cost.json
  *   node scripts/gen-cost.mjs --check  # exit 1 when it is stale
  *
- * Without esbuild and the Angular linker on hand (they come with the Angular
- * CLI) the script falls back to `method: "entry-share"`: whole-entry sizes
- * only, per-export numbers null.
+ *   node scripts/gen-cost.mjs --entry-share  # whole-entry sizes only
+ *
+ * esbuild and the transform come with the Angular CLI. The transform is an
+ * internal file of `@angular/build`, so a CLI update can move it; the script
+ * then fails. `--entry-share` is the way round that: unlinked, unminified
+ * whole-entry sizes, per-export numbers null, not comparable with the rest.
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -95,25 +98,27 @@ const homeOf = (file) => {
 };
 
 // ---------------------------------------------------------------------------
-// Toolchain: esbuild + the Angular linker + the CLI's optimisation plugins.
+// Toolchain: esbuild + the CLI's transform (Angular linker + optimisations).
 // ---------------------------------------------------------------------------
 
 function loadToolchain() {
+  if (process.argv.includes('--entry-share')) return null;
   try {
     const esbuild = require('esbuild');
-    const babel = require('@babel/core');
-    const { createEs2015LinkerPlugin } = require('@angular/compiler-cli/linker/babel');
-    const { NodeJSFileSystem } = require('@angular/compiler-cli');
-    // Same plugins `@angular/build` runs on node_modules code in a production
-    // build (see its javascript-transformer-worker); not part of the public
-    // exports map, hence the path.
-    const plugins = require(
-      join(require.resolve('@angular/build/package.json'), '../src/tools/babel/plugins/index.js'),
+    // What `@angular/build` runs on node_modules code in a production build
+    // (see its javascript-transformer-worker); not part of the public exports
+    // map, hence the path.
+    const { transform } = require(
+      join(require.resolve('@angular/build/package.json'), '../src/tools/oxc/oxc-transform.js'),
     );
-    return { esbuild, babel, createEs2015LinkerPlugin, NodeJSFileSystem, ...plugins };
+    if (typeof transform !== 'function') throw new Error('oxc-transform.js has no transform()');
+    return { esbuild, transform };
   } catch (err) {
-    console.warn(`gen-cost: per-export measurement unavailable (${err.message}); falling back to entry sizes.`);
-    return null;
+    console.error(
+      `gen-cost: cannot load the Angular CLI's transform (${err.message.split('\n')[0]}).\n` +
+        'An @angular/build update probably moved it: find the new path and fix loadToolchain().',
+    );
+    process.exit(1);
   }
 }
 
@@ -122,30 +127,16 @@ const method = tc ? 'esbuild' : 'entry-share';
 
 /** FESM file → linked + optimised source (memoised; the same file is loaded by many builds). */
 const linked = new Map();
-async function link(file) {
+function link(file) {
   if (!linked.has(file)) {
-    const src = readFileSync(file, 'utf8');
-    const quiet = { level: 3, debug() {}, info() {}, warn() {}, error() {} };
-    const linker = tc.createEs2015LinkerPlugin({
-      fileSystem: new tc.NodeJSFileSystem(),
-      logger: quiet,
-      sourceMapping: false,
-      linkerJitMode: false,
+    const out = tc.transform(file, readFileSync(file, 'utf8'), {
+      link: true,
+      jit: false,
+      advancedOptimizations: true,
+      sideEffects: pkg.sideEffects === false ? false : undefined,
+      topLevelSafeMode: true,
     });
-    const out = await tc.babel.transformAsync(src, {
-      filename: file,
-      plugins: [
-        linker,
-        [tc.markTopLevelPure, { topLevelSafeMode: true }],
-        tc.elideAngularMetadata,
-        tc.adjustTypeScriptEnums,
-        [tc.adjustStaticMembers, { wrapDecorators: true }],
-      ],
-      compact: false,
-      babelrc: false,
-      configFile: false,
-      sourceMaps: false,
-    });
+    if (out.code.includes('ɵɵngDeclare')) throw new Error(`${file}: partial declarations left after linking`);
     linked.set(file, out.code);
   }
   return linked.get(file);
@@ -182,9 +173,9 @@ function mkPlugin(mode, entry) {
       b.onResolve({ filter: /^(@angular\/|rxjs(\/|$)|tslib$|@mk-kit\/validators(\/|$))/ }, (args) => ({ path: args.path, external: true }));
       // Optional peer dependencies (html5-qrcode for the scanner, …) are the app's to install and pay for — never part of an entry's cost.
       if (PEER_EXTERNALS.length) b.onResolve({ filter: new RegExp(`^(${PEER_EXTERNALS.map((n) => n.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')})(/|$)`) }, (args) => ({ path: args.path, external: true }));
-      b.onLoad({ filter: /fesm2022[\\/][\w-]+\.mjs$/ }, async (args) => {
-        let contents = await link(args.path);
-        if (mode === 'own') contents = contents.replace(/^export \* from '@mk-kit\/ui\/[\w/-]+';$/gm, '');
+      b.onLoad({ filter: /fesm2022[\\/][\w-]+\.mjs$/ }, (args) => {
+        let contents = link(args.path);
+        if (mode === 'own') contents = contents.replace(/^export \* from ['"]@mk-kit\/ui\/[\w/-]+['"];$/gm, '');
         return { contents, loader: 'js', resolveDir: FESM };
       });
       b.onResolve({ filter: /^cost:/ }, (args) => ({ path: args.path, namespace: 'cost' }));
@@ -271,6 +262,10 @@ for (const { name, file: fileName } of ENTRIES) {
       own: own[x.name].brotli,
       size: alone[x.name].brotli,
     }));
+    // An export cannot weigh more on its own than with its siblings bundled in;
+    // if it does, the `own` build is dragging in code it should have dropped.
+    const off = items.find((i) => i.own > i.size * 1.1);
+    if (off) throw new Error(`${name}: ${off.name} measures ${off.own} B alone but ${off.size} B with its dependencies`);
   } else {
     br = brotli(readFileSync(file, 'utf8'));
     items = wanted.map((x) => ({
