@@ -1,17 +1,17 @@
 {
  "package": "@mk-kit/ui",
- "version": "0.58.0",
+ "version": "0.62.0",
  "method": "esbuild",
  "externals": [
   "@angular/*",
   "rxjs",
   "tslib"
  ],
- "esbuild": "0.28.1",
+ "esbuild": "0.28.2",
  "total": {
-  "raw": 3828359,
-  "min": 1730515,
-  "brotli": 328807,
+  "raw": 3173593,
+  "min": 1787161,
+  "brotli": 339084,
   "budgetKiB": 3856
  },
  "entries": [
@@ -19,81 +19,81 @@
    "name": "attention",
    "import": "@mk-kit/ui/attention",
    "file": "mk-kit-ui-attention.mjs",
-   "raw": 23134,
-   "min": 9506,
-   "brotli": 3150,
+   "raw": 16328,
+   "min": 9446,
+   "brotli": 3169,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkSessionExpiry",
      "kind": "function",
-     "own": 1554,
-     "size": 23133
+     "own": 1546,
+     "size": 23342
     },
     {
      "name": "MkSessionExpiry",
      "kind": "service",
      "docs": "/components/attention",
-     "own": 1516,
-     "size": 23089
+     "own": 1510,
+     "size": 23303
     },
     {
      "name": "MkNotificationSound",
      "kind": "service",
      "docs": "/components/attention",
-     "own": 1220,
-     "size": 1752
+     "own": 1211,
+     "size": 1757
     },
     {
      "name": "MkSessionExpiryDialog",
      "kind": "component",
      "selector": "mk-session-expiry-dialog",
      "docs": "/components/attention",
-     "own": 1109,
-     "size": 15866
+     "own": 1108,
+     "size": 15940
     },
     {
      "name": "MkTabAttention",
      "kind": "service",
      "docs": "/components/attention",
-     "own": 963,
-     "size": 1490
+     "own": 953,
+     "size": 1477
     },
     {
      "name": "provideMkTabAttention",
      "kind": "function",
-     "own": 230,
-     "size": 748
+     "own": 247,
+     "size": 746
     },
     {
      "name": "provideMkNotificationSound",
      "kind": "function",
-     "own": 229,
-     "size": 752
+     "own": 232,
+     "size": 750
     },
     {
      "name": "MK_CHIME_PRESET",
      "kind": "const",
-     "own": 207,
-     "size": 725
+     "own": 210,
+     "size": 733
     },
     {
      "name": "MK_SESSION_EXPIRY_CONFIG",
      "kind": "token",
-     "own": 203,
-     "size": 718
+     "own": 205,
+     "size": 725
     },
     {
      "name": "MK_NOTIFICATION_SOUND_CONFIG",
      "kind": "token",
-     "own": 199,
-     "size": 714
+     "own": 204,
+     "size": 722
     },
     {
      "name": "MK_TAB_ATTENTION_CONFIG",
      "kind": "token",
-     "own": 195,
-     "size": 714
+     "own": 200,
+     "size": 727
     }
    ]
   },
@@ -101,9 +101,9 @@
    "name": "block-editor",
    "import": "@mk-kit/ui/block-editor",
    "file": "mk-kit-ui-block-editor.mjs",
-   "raw": 210343,
-   "min": 116707,
-   "brotli": 18664,
+   "raw": 188758,
+   "min": 118918,
+   "brotli": 19236,
    "budgetKiB": 300,
    "items": [
     {
@@ -111,115 +111,115 @@
      "kind": "component",
      "selector": "mk-block-editor",
      "docs": "/components/content-editor",
-     "own": 16928,
-     "size": 24530
+     "own": 17378,
+     "size": 25060
     },
     {
      "name": "MkBlockRenderer",
      "kind": "component",
      "selector": "mk-block-renderer",
      "docs": "/components/content-editor",
-     "own": 3545,
-     "size": 8793
+     "own": 3555,
+     "size": 8865
     },
     {
      "name": "mkBlocksToHtml",
      "kind": "function",
      "docs": "/components/content-editor",
-     "own": 1710,
-     "size": 2233
+     "own": 1662,
+     "size": 2193
     },
     {
      "name": "mkHtmlToBlocks",
      "kind": "function",
      "docs": "/components/content-editor",
      "own": 1564,
-     "size": 2134
+     "size": 2144
     },
     {
      "name": "MK_DEFAULT_BLOCKS",
      "kind": "const",
-     "own": 1158,
-     "size": 1446
+     "own": 1164,
+     "size": 1467
     },
     {
      "name": "mkBlocksToText",
      "kind": "function",
-     "own": 672,
-     "size": 957
+     "own": 671,
+     "size": 1012
     },
     {
      "name": "mkCloneBlock",
      "kind": "function",
-     "own": 522,
-     "size": 807
+     "own": 524,
+     "size": 827
     },
     {
      "name": "mkIsSafeUrl",
      "kind": "function",
-     "own": 468,
-     "size": 751
+     "own": 470,
+     "size": 773
     },
     {
      "name": "mkMergeBlockDefinitions",
      "kind": "function",
-     "own": 465,
-     "size": 745
-    },
-    {
-     "name": "mkEscapeAttr",
-     "kind": "function",
-     "own": 441,
-     "size": 719
-    },
-    {
-     "name": "MK_BLOCK_EMBED_PROVIDERS",
-     "kind": "token",
-     "own": 436,
-     "size": 687
-    },
-    {
-     "name": "mkBlockId",
-     "kind": "function",
-     "own": 433,
-     "size": 710
-    },
-    {
-     "name": "MK_BLOCK_UPLOAD_HANDLER",
-     "kind": "token",
-     "own": 429,
-     "size": 687
+     "own": 461,
+     "size": 757
     },
     {
      "name": "mkEscapeHtml",
      "kind": "function",
-     "own": 429,
-     "size": 705
+     "own": 451,
+     "size": 728
+    },
+    {
+     "name": "mkEscapeAttr",
+     "kind": "function",
+     "own": 442,
+     "size": 737
+    },
+    {
+     "name": "mkBlockId",
+     "kind": "function",
+     "own": 438,
+     "size": 737
+    },
+    {
+     "name": "mkEmptyDocument",
+     "kind": "function",
+     "own": 431,
+     "size": 706
+    },
+    {
+     "name": "MK_BLOCK_UPLOAD_HANDLER",
+     "kind": "token",
+     "own": 430,
+     "size": 702
     },
     {
      "name": "MK_BLOCK_DEFINITIONS",
      "kind": "token",
      "docs": "/components/content-editor",
-     "own": 420,
-     "size": 680
+     "own": 411,
+     "size": 699
     },
     {
-     "name": "mkEmptyDocument",
-     "kind": "function",
-     "own": 417,
-     "size": 687
-    },
-    {
-     "name": "MK_DEFAULT_EMBED_PROVIDERS",
-     "kind": "const",
-     "own": 412,
-     "size": 672
+     "name": "MK_BLOCK_EMBED_PROVIDERS",
+     "kind": "token",
+     "own": 410,
+     "size": 701
     },
     {
      "name": "MK_BLOCK_DOCUMENT_VERSION",
      "kind": "const",
-     "own": 409,
-     "size": 680
+     "own": 408,
+     "size": 703
+    },
+    {
+     "name": "MK_DEFAULT_EMBED_PROVIDERS",
+     "kind": "const",
+     "own": 397,
+     "size": 696
     }
    ]
   },
@@ -227,9 +227,9 @@
    "name": "button",
    "import": "@mk-kit/ui/button",
    "file": "mk-kit-ui-button.mjs",
-   "raw": 17771,
-   "min": 7676,
-   "brotli": 1760,
+   "raw": 16855,
+   "min": 8261,
+   "brotli": 1789,
    "budgetKiB": null,
    "items": [
     {
@@ -237,8 +237,8 @@
      "kind": "component",
      "selector": "button[mkButton], a[mkButton]",
      "docs": "/components/buttons",
-     "own": 1762,
-     "size": 1762
+     "own": 1784,
+     "size": 1784
     }
    ]
   },
@@ -246,9 +246,9 @@
    "name": "chat",
    "import": "@mk-kit/ui/chat",
    "file": "mk-kit-ui-chat.mjs",
-   "raw": 72519,
-   "min": 37273,
-   "brotli": 7701,
+   "raw": 68297,
+   "min": 37788,
+   "brotli": 7861,
    "budgetKiB": 96,
    "items": [
     {
@@ -256,31 +256,31 @@
      "kind": "component",
      "selector": "mk-chat",
      "docs": "/components/chat",
-     "own": 7681,
-     "size": 25023
+     "own": 7857,
+     "size": 25428
     },
     {
      "name": "MkChatMessageComponent",
      "kind": "component",
      "selector": "mk-chat-message",
      "docs": "/components/chat",
-     "own": 3421,
-     "size": 20067
+     "own": 3414,
+     "size": 20166
     },
     {
      "name": "MkPromptBox",
      "kind": "component",
      "selector": "mk-prompt-box",
      "docs": "/components/chat",
-     "own": 3412,
-     "size": 16553
+     "own": 3402,
+     "size": 16638
     },
     {
      "name": "MkChatMessageDef",
      "kind": "directive",
      "selector": "ng-template[mkChatMessageDef]",
-     "own": 312,
-     "size": 1470
+     "own": 296,
+     "size": 1444
     }
    ]
   },
@@ -288,9 +288,9 @@
    "name": "checkbox",
    "import": "@mk-kit/ui/checkbox",
    "file": "mk-kit-ui-checkbox.mjs",
-   "raw": 17079,
-   "min": 7009,
-   "brotli": 1906,
+   "raw": 15195,
+   "min": 7262,
+   "brotli": 1922,
    "budgetKiB": 40,
    "items": [
     {
@@ -298,8 +298,8 @@
      "kind": "component",
      "selector": "mk-checkbox",
      "docs": "/components/toggles",
-     "own": 1905,
-     "size": 2284
+     "own": 1921,
+     "size": 2337
     }
    ]
   },
@@ -307,9 +307,9 @@
    "name": "chip",
    "import": "@mk-kit/ui/chip",
    "file": "mk-kit-ui-chip.mjs",
-   "raw": 18000,
-   "min": 7747,
-   "brotli": 1995,
+   "raw": 16319,
+   "min": 8271,
+   "brotli": 2022,
    "budgetKiB": null,
    "items": [
     {
@@ -317,8 +317,8 @@
      "kind": "component",
      "selector": "mk-chip",
      "docs": "/components/badges-avatars",
-     "own": 1996,
-     "size": 6951
+     "own": 2022,
+     "size": 7067
     }
    ]
   },
@@ -326,9 +326,9 @@
    "name": "context-menu",
    "import": "@mk-kit/ui/context-menu",
    "file": "mk-kit-ui-context-menu.mjs",
-   "raw": 7169,
-   "min": 2093,
-   "brotli": 750,
+   "raw": 3960,
+   "min": 2075,
+   "brotli": 744,
    "budgetKiB": null,
    "items": [
     {
@@ -336,8 +336,8 @@
      "kind": "directive",
      "selector": "[mkContextMenuTriggerFor]",
      "docs": "/components/context-menu",
-     "own": 749,
-     "size": 749
+     "own": 744,
+     "size": 744
     }
    ]
   },
@@ -345,198 +345,210 @@
    "name": "core",
    "import": "@mk-kit/ui/core",
    "file": "mk-kit-ui-core.mjs",
-   "raw": 90274,
-   "min": 43042,
-   "brotli": 13399,
+   "raw": 59573,
+   "min": 45052,
+   "brotli": 14094,
    "budgetKiB": 100,
    "items": [
     {
      "name": "provideMkI18n",
      "kind": "function",
      "docs": "/core-services",
-     "own": 5060,
-     "size": 5060
+     "own": 5114,
+     "size": 5114
     },
     {
      "name": "MK_I18N",
      "kind": "token",
-     "own": 4977,
-     "size": 4977
+     "own": 5032,
+     "size": 5032
     },
     {
      "name": "MK_DEFAULT_I18N",
      "kind": "const",
-     "own": 4950,
-     "size": 4950
+     "own": 5003,
+     "size": 5003
     },
     {
      "name": "MkOverlayService",
      "kind": "service",
      "docs": "/core-services",
-     "own": 2379,
-     "size": 2379
+     "own": 2446,
+     "size": 2446
     },
     {
      "name": "MkAnchoredPanel",
      "kind": "directive",
      "selector": "[mkAnchoredPanel]",
      "docs": "/core-services",
-     "own": 2090,
-     "size": 2090
+     "own": 2235,
+     "size": 2235
     },
     {
      "name": "MkAccentService",
      "kind": "service",
-     "own": 1724,
-     "size": 1724
+     "own": 1750,
+     "size": 1750
     },
     {
      "name": "MkThemeService",
      "kind": "service",
      "docs": "/core-services",
-     "own": 1073,
-     "size": 1073
+     "own": 1101,
+     "size": 1101
     },
     {
      "name": "MkBreakpointService",
      "kind": "service",
      "docs": "/core-services",
-     "own": 969,
-     "size": 969
-    },
-    {
-     "name": "mkSignalErrorMessage",
-     "kind": "function",
-     "own": 774,
-     "size": 774
+     "own": 996,
+     "size": 996
     },
     {
      "name": "MkFocusTrap",
      "kind": "class",
      "docs": "/core-services",
-     "own": 724,
-     "size": 724
+     "own": 821,
+     "size": 821
+    },
+    {
+     "name": "mkSignalErrorMessage",
+     "kind": "function",
+     "own": 787,
+     "size": 787
     },
     {
      "name": "MK_DEFAULT_VALIDATION",
      "kind": "const",
-     "own": 684,
-     "size": 684
+     "own": 711,
+     "size": 711
     },
     {
      "name": "MkLiveAnnouncer",
      "kind": "service",
      "docs": "/core-services",
-     "own": 667,
-     "size": 667
+     "own": 693,
+     "size": 693
     },
     {
      "name": "mkSignalErrorsToValidationErrors",
      "kind": "function",
-     "own": 653,
-     "size": 653
+     "own": 687,
+     "size": 687
+    },
+    {
+     "name": "mkSelectionLens",
+     "kind": "function",
+     "own": 683,
+     "size": 683
+    },
+    {
+     "name": "provideMkGlassLight",
+     "kind": "function",
+     "own": 676,
+     "size": 676
     },
     {
      "name": "mkAccentSwatch",
      "kind": "function",
-     "own": 542,
-     "size": 542
+     "own": 579,
+     "size": 579
     },
     {
      "name": "MkOverlayRef",
      "kind": "class",
-     "own": 491,
-     "size": 491
+     "own": 527,
+     "size": 527
     },
     {
      "name": "MK_ACCENTS",
      "kind": "const",
-     "own": 486,
-     "size": 486
+     "own": 517,
+     "size": 517
     },
     {
      "name": "MK_DEFAULT_DATE_NAMES",
      "kind": "const",
-     "own": 453,
-     "size": 453
+     "own": 481,
+     "size": 481
     },
     {
      "name": "mkGetFocusable",
      "kind": "function",
-     "own": 438,
-     "size": 438
+     "own": 461,
+     "size": 461
     },
     {
      "name": "mkFirstErrorMessage",
      "kind": "function",
-     "own": 420,
-     "size": 420
-    },
-    {
-     "name": "mkBodyLevelAncestor",
-     "kind": "function",
-     "own": 397,
-     "size": 397
-    },
-    {
-     "name": "mkIsResponsive",
-     "kind": "function",
-     "own": 384,
-     "size": 384
+     "own": 459,
+     "size": 459
     },
     {
      "name": "MK_BREAKPOINTS",
      "kind": "token",
-     "own": 380,
-     "size": 380
+     "own": 431,
+     "size": 431
+    },
+    {
+     "name": "mkBodyLevelAncestor",
+     "kind": "function",
+     "own": 426,
+     "size": 426
+    },
+    {
+     "name": "mkIsResponsive",
+     "kind": "function",
+     "own": 417,
+     "size": 417
     },
     {
      "name": "mkValidatorChange",
      "kind": "function",
-     "own": 375,
-     "size": 375
+     "own": 406,
+     "size": 406
     },
     {
      "name": "mkMergeI18n",
      "kind": "function",
-     "own": 364,
-     "size": 364
+     "own": 396,
+     "size": 396
     },
     {
      "name": "MK_OVERLAY_ROOT",
      "kind": "token",
-     "own": 363,
-     "size": 363
+     "own": 394,
+     "size": 394
     },
     {
      "name": "mkHexAlpha",
      "kind": "function",
-     "own": 353,
-     "size": 353
+     "own": 389,
+     "size": 389
     },
     {
      "name": "MK_ACCENT_ORDER",
      "kind": "const",
-     "own": 346,
-     "size": 346
+     "own": 382,
+     "size": 382
     },
     {
      "name": "MK_DEFAULT_BREAKPOINTS",
      "kind": "const",
-     "own": 345,
-     "size": 345
-    },
-    {
-     "name": "MkFieldContext",
-     "kind": "class",
-     "own": 327,
-     "size": 327
+     "own": 376,
+     "size": 376
     },
     {
      "name": "MK_OVERLAY_DATA",
      "kind": "token",
-     "own": 320,
-     "size": 320
+     "own": 342,
+     "size": 342
+    },
+    {
+     "name": "MkFieldContext",
+     "kind": "class",
+     "own": 337,
+     "size": 337
     }
    ]
   },
@@ -544,16 +556,16 @@
    "name": "core/signal-forms",
    "import": "@mk-kit/ui/core/signal-forms",
    "file": "mk-kit-ui-core-signal-forms.mjs",
-   "raw": 2341,
+   "raw": 588,
    "min": 324,
-   "brotli": 205,
+   "brotli": 208,
    "budgetKiB": null,
    "items": [
     {
      "name": "mkInjectFieldTouched",
      "kind": "function",
-     "own": 205,
-     "size": 205
+     "own": 208,
+     "size": 208
     }
    ]
   },
@@ -561,9 +573,9 @@
    "name": "data",
    "import": "@mk-kit/ui/data",
    "file": "mk-kit-ui-data.mjs",
-   "raw": 612683,
-   "min": 273641,
-   "brotli": 45941,
+   "raw": 527914,
+   "min": 295577,
+   "brotli": 47608,
    "budgetKiB": 680,
    "items": [
     {
@@ -571,230 +583,238 @@
      "kind": "component",
      "selector": "mk-org-chart",
      "docs": "/components/org-chart",
-     "own": 5944,
-     "size": 11210
+     "own": 5996,
+     "size": 11352
     },
     {
      "name": "MkLineChart",
      "kind": "component",
      "selector": "mk-line-chart",
      "docs": "/components/charts",
-     "own": 5525,
-     "size": 10807
+     "own": 5532,
+     "size": 10843
     },
     {
      "name": "MkBarChart",
      "kind": "component",
      "selector": "mk-bar-chart",
      "docs": "/components/charts",
-     "own": 5520,
-     "size": 10806
+     "own": 5486,
+     "size": 10822
     },
     {
      "name": "MkLogViewer",
      "kind": "component",
      "selector": "mk-log-viewer",
      "docs": "/components/markdown",
-     "own": 4684,
-     "size": 10461
+     "own": 4677,
+     "size": 10444
     },
     {
      "name": "MkScatterChart",
      "kind": "component",
      "selector": "mk-scatter-chart",
      "docs": "/components/charts",
-     "own": 4626,
-     "size": 9915
+     "own": 4616,
+     "size": 9948
     },
     {
      "name": "MkDonutChart",
      "kind": "component",
      "selector": "mk-donut-chart",
      "docs": "/components/proportion-charts",
-     "own": 4380,
-     "size": 9667
+     "own": 4401,
+     "size": 9721
     },
     {
      "name": "MkMarkdown",
      "kind": "component",
      "selector": "mk-markdown",
      "docs": "/components/markdown",
-     "own": 4147,
-     "size": 4775
+     "own": 4154,
+     "size": 4746
     },
     {
      "name": "MkRadarChart",
      "kind": "component",
      "selector": "mk-radar-chart",
      "docs": "/components/proportion-charts",
-     "own": 3881,
-     "size": 9168
+     "own": 3871,
+     "size": 9170
     },
     {
      "name": "MkDiff",
      "kind": "component",
      "selector": "mk-diff",
      "docs": "/components/data",
-     "own": 3754,
-     "size": 9092
+     "own": 3788,
+     "size": 9116
     },
     {
      "name": "MkCarousel",
      "kind": "component",
      "selector": "mk-carousel",
      "docs": "/components/data",
-     "own": 3701,
-     "size": 8961
+     "own": 3706,
+     "size": 9038
     },
     {
      "name": "MkHeatmap",
      "kind": "component",
      "selector": "mk-heatmap",
      "docs": "/components/charts",
-     "own": 3517,
-     "size": 4085
+     "own": 3515,
+     "size": 4105
     },
     {
      "name": "MkTreemap",
      "kind": "component",
      "selector": "mk-treemap",
      "docs": "/components/proportion-charts",
-     "own": 3448,
-     "size": 8735
+     "own": 3420,
+     "size": 8748
     },
     {
      "name": "MkQrCode",
      "kind": "component",
      "selector": "mk-qr-code",
      "docs": "/components/data",
-     "own": 3388,
-     "size": 8679
+     "own": 3403,
+     "size": 8754
     },
     {
      "name": "MkCalendarHeatmap",
      "kind": "component",
      "selector": "mk-calendar-heatmap",
      "docs": "/components/charts",
-     "own": 3308,
-     "size": 8582
+     "own": 3344,
+     "size": 8629
     },
     {
      "name": "MkInlineEdit",
      "kind": "component",
      "selector": "mk-inline-edit",
      "docs": "/components/table",
-     "own": 3049,
-     "size": 8435
+     "own": 3055,
+     "size": 8490
     },
     {
      "name": "MkJsonViewer",
      "kind": "component",
      "selector": "mk-json-viewer",
      "docs": "/components/data",
-     "own": 2995,
-     "size": 8271
+     "own": 2987,
+     "size": 8313
     },
     {
      "name": "MkProfileCard",
      "kind": "component",
      "selector": "mk-profile-card",
      "docs": "/components/cards-lists",
-     "own": 2841,
-     "size": 3443
+     "own": 2863,
+     "size": 3432
     },
     {
      "name": "MkFunnelChart",
      "kind": "component",
      "selector": "mk-funnel-chart",
      "docs": "/components/proportion-charts",
-     "own": 2517,
-     "size": 7820
+     "own": 2518,
+     "size": 7838
     },
     {
      "name": "mkEncodeQr",
      "kind": "function",
-     "own": 2483,
-     "size": 3090
+     "own": 2466,
+     "size": 3096
     },
     {
      "name": "MkAvatarGroup",
      "kind": "component",
      "selector": "mk-avatar-group",
      "docs": "/components/badges-avatars",
-     "own": 2355,
-     "size": 2959
+     "own": 2384,
+     "size": 2998
     },
     {
      "name": "MkSkeletonPreset",
      "kind": "component",
      "selector": "mk-skeleton-preset",
      "docs": "/components/loading",
-     "own": 2327,
-     "size": 7608
+     "own": 2359,
+     "size": 7696
     },
     {
      "name": "MkSparkline",
      "kind": "component",
      "selector": "mk-sparkline",
      "docs": "/components/charts",
-     "own": 2203,
-     "size": 2820
+     "own": 2230,
+     "size": 2807
     },
     {
      "name": "MkCode",
      "kind": "component",
      "selector": "mk-code",
      "docs": "/components/data",
-     "own": 2183,
-     "size": 3445
+     "own": 2204,
+     "size": 3483
     },
     {
      "name": "MkCountdown",
      "kind": "component",
      "selector": "mk-countdown",
      "docs": "/components/data",
-     "own": 2176,
-     "size": 7453
+     "own": 2181,
+     "size": 7511
     },
     {
      "name": "MkGauge",
      "kind": "component",
      "selector": "mk-gauge",
      "docs": "/components/proportion-charts",
-     "own": 2103,
-     "size": 2715
+     "own": 2112,
+     "size": 2713
     },
     {
      "name": "MkProgressRing",
      "kind": "component",
      "selector": "mk-progress-ring",
      "docs": "/components/proportion-charts",
-     "own": 1934,
-     "size": 2539
+     "own": 1942,
+     "size": 2555
     },
     {
      "name": "MkProgressBar",
      "kind": "component",
      "selector": "mk-progress-bar",
      "docs": "/components/loading",
-     "own": 1921,
-     "size": 2518
+     "own": 1926,
+     "size": 2521
     },
     {
      "name": "MkAvatar",
      "kind": "component",
      "selector": "mk-avatar",
      "docs": "/components/badges-avatars",
-     "own": 1911,
-     "size": 2507
+     "own": 1896,
+     "size": 2495
     },
     {
      "name": "MkStatCard",
      "kind": "component",
      "selector": "mk-stat-card",
      "docs": "/components/cards-lists",
-     "own": 1845,
-     "size": 2413
+     "own": 1843,
+     "size": 2431
+    },
+    {
+     "name": "MkTimelineItem",
+     "kind": "component",
+     "selector": "mk-timeline-item",
+     "docs": "/components/empty-timeline",
+     "own": 1781,
+     "size": 7472
     },
     {
      "name": "MkVirtualScroll",
@@ -802,244 +822,236 @@
      "selector": "mk-virtual-scroll",
      "docs": "/components/data",
      "own": 1767,
-     "size": 2364
-    },
-    {
-     "name": "MkTimelineItem",
-     "kind": "component",
-     "selector": "mk-timeline-item",
-     "docs": "/components/empty-timeline",
-     "own": 1764,
-     "size": 7422
+     "size": 2366
     },
     {
      "name": "MkListItem",
      "kind": "component",
      "selector": "mk-list-item",
      "docs": "/components/cards-lists",
-     "own": 1570,
-     "size": 2168
+     "own": 1583,
+     "size": 2162
     },
     {
      "name": "MkSkeleton",
      "kind": "component",
      "selector": "mk-skeleton",
      "docs": "/components/loading",
-     "own": 1562,
-     "size": 2153
+     "own": 1573,
+     "size": 2162
     },
     {
      "name": "MkDescriptionList",
      "kind": "component",
      "selector": "mk-description-list",
      "docs": "/components/cards-lists",
-     "own": 1542,
-     "size": 2123
+     "own": 1551,
+     "size": 2155
     },
     {
      "name": "MkTag",
      "kind": "component",
      "selector": "mk-tag",
      "docs": "/components/badges-avatars",
-     "own": 1357,
-     "size": 1962
+     "own": 1372,
+     "size": 2008
     },
     {
      "name": "MkCard",
      "kind": "component",
      "selector": "mk-card",
      "docs": "/components/cards-lists",
-     "own": 1190,
-     "size": 1793
+     "own": 1188,
+     "size": 1772
     },
     {
      "name": "MkDivider",
      "kind": "component",
      "selector": "mk-divider",
      "docs": "/components/cards-lists",
-     "own": 1134,
-     "size": 1707
+     "own": 1129,
+     "size": 1727
     },
     {
      "name": "mkSquarify",
      "kind": "function",
-     "own": 1038,
-     "size": 1644
+     "own": 1041,
+     "size": 1639
     },
     {
      "name": "mkHeatmapCellColors",
      "kind": "function",
-     "own": 985,
-     "size": 1599
+     "own": 986,
+     "size": 1596
     },
     {
      "name": "MkProfileMeta",
      "kind": "component",
      "selector": "[mkProfileMeta]",
-     "own": 931,
-     "size": 1518
+     "own": 943,
+     "size": 1547
     },
     {
      "name": "MkList",
      "kind": "component",
      "selector": "mk-list",
      "docs": "/components/cards-lists",
-     "own": 928,
-     "size": 1537
+     "own": 930,
+     "size": 1548
     },
     {
      "name": "MkDescItem",
      "kind": "component",
      "selector": "mk-desc-item",
-     "own": 921,
-     "size": 1519
+     "own": 923,
+     "size": 1526
     },
     {
      "name": "mkBuildJsonTree",
      "kind": "function",
-     "own": 902,
-     "size": 1498
+     "own": 906,
+     "size": 1499
     },
     {
      "name": "MkCardFooter",
      "kind": "component",
      "selector": "mk-card-footer, [mkCardFooter]",
-     "own": 866,
-     "size": 1456
+     "own": 891,
+     "size": 1483
     },
     {
      "name": "MkCardHeader",
      "kind": "component",
      "selector": "mk-card-header, [mkCardHeader]",
      "docs": "/components/cards-lists",
-     "own": 862,
-     "size": 1462
+     "own": 886,
+     "size": 1469
     },
     {
      "name": "MkProfileActions",
      "kind": "component",
      "selector": "[mkProfileActions]",
-     "own": 857,
-     "size": 1448
+     "own": 884,
+     "size": 1462
     },
     {
      "name": "MkCardTitle",
      "kind": "component",
      "selector": "mk-card-title",
-     "own": 856,
-     "size": 1451
+     "own": 882,
+     "size": 1472
     },
     {
      "name": "MkTimeline",
      "kind": "component",
      "selector": "mk-timeline",
      "docs": "/components/empty-timeline",
-     "own": 822,
-     "size": 1422
+     "own": 826,
+     "size": 1415
     },
     {
      "name": "mkParseRgb",
      "kind": "function",
-     "own": 810,
-     "size": 1403
-    },
-    {
-     "name": "mkOrgChartFromFlat",
-     "kind": "function",
-     "own": 789,
-     "size": 1382
+     "own": 804,
+     "size": 1400
     },
     {
      "name": "mkArcPath",
      "kind": "function",
-     "own": 778,
-     "size": 1398
+     "own": 786,
+     "size": 1381
+    },
+    {
+     "name": "mkOrgChartFromFlat",
+     "kind": "function",
+     "own": 779,
+     "size": 1376
     },
     {
      "name": "MkOrgChartNodeDef",
      "kind": "directive",
      "selector": "ng-template[mkOrgChartNodeDef]",
-     "own": 769,
-     "size": 1363
+     "own": 771,
+     "size": 1390
     },
     {
      "name": "mkNiceTicks",
      "kind": "function",
-     "own": 765,
-     "size": 1393
+     "own": 768,
+     "size": 1371
     },
     {
      "name": "MkCarouselSlide",
      "kind": "directive",
      "selector": "[mkCarouselSlide]",
-     "own": 758,
-     "size": 1341
+     "own": 752,
+     "size": 1365
     },
     {
      "name": "mkContrastRatio",
      "kind": "function",
-     "own": 744,
-     "size": 1346
+     "own": 742,
+     "size": 1337
     },
     {
      "name": "mkAreaPath",
      "kind": "function",
-     "own": 721,
-     "size": 1308
-    },
-    {
-     "name": "mkFormatCompact",
-     "kind": "function",
-     "own": 703,
-     "size": 1291
+     "own": 719,
+     "size": 1309
     },
     {
      "name": "mkRelativeLuminance",
      "kind": "function",
-     "own": 700,
-     "size": 1305
+     "own": 705,
+     "size": 1329
     },
     {
      "name": "mkSplitDuration",
      "kind": "function",
-     "own": 696,
-     "size": 1288
+     "own": 699,
+     "size": 1304
+    },
+    {
+     "name": "mkFormatCompact",
+     "kind": "function",
+     "own": 694,
+     "size": 1298
     },
     {
      "name": "mkLinePath",
      "kind": "function",
-     "own": 680,
-     "size": 1292
+     "own": 690,
+     "size": 1283
     },
     {
      "name": "mkMixRgb",
      "kind": "function",
-     "own": 673,
-     "size": 1282
+     "own": 681,
+     "size": 1270
     },
     {
      "name": "mkLinearScale",
      "kind": "function",
-     "own": 662,
-     "size": 1263
+     "own": 664,
+     "size": 1270
     },
     {
      "name": "mkChartColor",
      "kind": "function",
-     "own": 648,
-     "size": 1280
-    },
-    {
-     "name": "MK_HEATMAP_MIN_CONTRAST",
-     "kind": "const",
-     "own": 632,
-     "size": 1232
+     "own": 653,
+     "size": 1268
     },
     {
      "name": "MK_CHART_PALETTE_SIZE",
      "kind": "const",
-     "own": 628,
-     "size": 1237
+     "own": 646,
+     "size": 1228
+    },
+    {
+     "name": "MK_HEATMAP_MIN_CONTRAST",
+     "kind": "const",
+     "own": 642,
+     "size": 1231
     }
    ]
   },
@@ -1047,9 +1059,9 @@
    "name": "datetime",
    "import": "@mk-kit/ui/datetime",
    "file": "mk-kit-ui-datetime.mjs",
-   "raw": 323755,
-   "min": 142300,
-   "brotli": 20270,
+   "raw": 269497,
+   "min": 145608,
+   "brotli": 21317,
    "budgetKiB": 330,
    "items": [
     {
@@ -1057,72 +1069,84 @@
      "kind": "component",
      "selector": "mk-datetime-picker",
      "docs": "/components/date-time",
-     "own": 8053,
-     "size": 17747
+     "own": 8428,
+     "size": 18350
     },
     {
      "name": "MkEventCalendar",
      "kind": "component",
      "selector": "mk-event-calendar",
      "docs": "/components/date-time",
-     "own": 7739,
-     "size": 13712
+     "own": 7771,
+     "size": 13723
     },
     {
      "name": "MkDatePicker",
      "kind": "component",
      "selector": "mk-date-picker",
      "docs": "/components/date-time",
-     "own": 6478,
-     "size": 16218
+     "own": 6764,
+     "size": 16667
     },
     {
      "name": "MkDateRangePicker",
      "kind": "component",
      "selector": "mk-date-range-picker",
      "docs": "/components/date-time",
-     "own": 6466,
-     "size": 16185
+     "own": 6522,
+     "size": 16417
     },
     {
      "name": "MkWeekPicker",
      "kind": "component",
      "selector": "mk-week-picker",
      "docs": "/components/date-time",
-     "own": 6407,
-     "size": 16131
+     "own": 6487,
+     "size": 16406
     },
     {
      "name": "MkCalendar",
      "kind": "component",
      "selector": "mk-calendar",
      "docs": "/components/date-time",
-     "own": 4471,
-     "size": 10608
+     "own": 4501,
+     "size": 10594
     },
     {
      "name": "MkTimePicker",
      "kind": "component",
      "selector": "mk-time-picker",
      "docs": "/components/date-time",
-     "own": 4338,
-     "size": 14013
+     "own": 4321,
+     "size": 14094
     },
     {
      "name": "MkMonthPicker",
      "kind": "component",
      "selector": "mk-month-picker",
      "docs": "/components/date-time",
-     "own": 4211,
-     "size": 13771
+     "own": 4204,
+     "size": 13956
     },
     {
      "name": "MkMiniDate",
      "kind": "component",
      "selector": "mk-mini-date",
      "docs": "/components/date-time",
-     "own": 3168,
-     "size": 11239
+     "own": 3196,
+     "size": 11276
+    },
+    {
+     "name": "parseDateByPattern",
+     "kind": "function",
+     "own": 532,
+     "size": 1551
+    },
+    {
+     "name": "isNumericDatePattern",
+     "kind": "function",
+     "own": 366,
+     "size": 1390
     }
    ]
   },
@@ -1130,9 +1154,9 @@
    "name": "directives",
    "import": "@mk-kit/ui/directives",
    "file": "mk-kit-ui-directives.mjs",
-   "raw": 102753,
-   "min": 26913,
-   "brotli": 7536,
+   "raw": 62339,
+   "min": 26681,
+   "brotli": 7673,
    "budgetKiB": 112,
    "items": [
     {
@@ -1140,215 +1164,215 @@
      "kind": "directive",
      "selector": "[mkHotkey]",
      "docs": "/components/utilities",
-     "own": 2038,
-     "size": 2221
+     "own": 2094,
+     "size": 2302
     },
     {
      "name": "registerHistoryHotkeys",
      "kind": "function",
-     "own": 2028,
-     "size": 2222
+     "own": 2088,
+     "size": 2322
     },
     {
      "name": "MkHotkeysService",
      "kind": "service",
      "docs": "/components/utilities",
-     "own": 1457,
-     "size": 1639
+     "own": 1511,
+     "size": 1721
     },
     {
      "name": "MkRipple",
      "kind": "directive",
      "selector": "[mkRipple]",
      "docs": "/components/utilities",
-     "own": 1077,
-     "size": 1263
-    },
-    {
-     "name": "MkMask",
-     "kind": "directive",
-     "selector": "[mkMask]",
-     "docs": "/components/utilities",
-     "own": 1069,
-     "size": 1261
+     "own": 1071,
+     "size": 1292
     },
     {
      "name": "MkScrollspy",
      "kind": "directive",
      "selector": "[mkScrollspy]",
      "docs": "/components/utilities",
-     "own": 1066,
-     "size": 1257
+     "own": 1057,
+     "size": 1277
+    },
+    {
+     "name": "MkMask",
+     "kind": "directive",
+     "selector": "[mkMask]",
+     "docs": "/components/utilities",
+     "own": 1050,
+     "size": 1271
     },
     {
      "name": "MkField",
      "kind": "directive",
      "selector": "[mkField]",
      "docs": "/components/text-inputs",
-     "own": 1025,
-     "size": 1208
+     "own": 1016,
+     "size": 1231
     },
     {
      "name": "MkCopyToClipboard",
      "kind": "directive",
      "selector": "[mkCopyToClipboard]",
      "docs": "/components/utilities",
-     "own": 984,
-     "size": 1170
-    },
-    {
-     "name": "MkRelativeTimePipe",
-     "kind": "pipe",
-     "own": 982,
-     "size": 5858
+     "own": 974,
+     "size": 1191
     },
     {
      "name": "MkHistoryService",
      "kind": "service",
      "docs": "/core-services",
-     "own": 974,
-     "size": 1156
+     "own": 970,
+     "size": 1183
+    },
+    {
+     "name": "MkRelativeTimePipe",
+     "kind": "pipe",
+     "own": 969,
+     "size": 5892
     },
     {
      "name": "MkAutosize",
      "kind": "directive",
      "selector": "textarea[mkAutosize]",
      "docs": "/components/text-inputs",
-     "own": 897,
-     "size": 1075
+     "own": 876,
+     "size": 1095
     },
     {
      "name": "MkHistoryStack",
      "kind": "class",
-     "own": 868,
-     "size": 1055
+     "own": 865,
+     "size": 1083
     },
     {
      "name": "MkFileSizePipe",
      "kind": "pipe",
-     "own": 845,
-     "size": 5715
+     "own": 833,
+     "size": 5765
     },
     {
      "name": "MkIntersect",
      "kind": "directive",
      "selector": "[mkIntersect]",
      "docs": "/components/utilities",
-     "own": 837,
-     "size": 1016
+     "own": 823,
+     "size": 1035
     },
     {
      "name": "mkMatchesHotkey",
      "kind": "function",
-     "own": 824,
-     "size": 1019
+     "own": 823,
+     "size": 1048
     },
     {
      "name": "MkInfiniteScroll",
      "kind": "directive",
      "selector": "[mkInfiniteScroll]",
      "docs": "/components/utilities",
-     "own": 762,
-     "size": 916
-    },
-    {
-     "name": "MkTruncatePipe",
-     "kind": "pipe",
-     "own": 744,
-     "size": 930
-    },
-    {
-     "name": "MkCurrencyPipe",
-     "kind": "pipe",
-     "own": 732,
-     "size": 5585
+     "own": 749,
+     "size": 940
     },
     {
      "name": "MkPluralizePipe",
      "kind": "pipe",
-     "own": 725,
-     "size": 5600
+     "own": 741,
+     "size": 5651
     },
     {
-     "name": "MkCan",
-     "kind": "directive",
-     "selector": "[mkCan]",
-     "own": 724,
-     "size": 905
-    },
-    {
-     "name": "MkCannot",
-     "kind": "directive",
-     "selector": "[mkCannot]",
-     "own": 715,
-     "size": 907
-    },
-    {
-     "name": "MkInitialsPipe",
+     "name": "MkTruncatePipe",
      "kind": "pipe",
-     "own": 710,
-     "size": 900
+     "own": 737,
+     "size": 949
     },
     {
      "name": "MkCanDisable",
      "kind": "directive",
      "selector": "[mkCanDisable]",
      "docs": "/components/utilities",
+     "own": 717,
+     "size": 910
+    },
+    {
+     "name": "MkCannot",
+     "kind": "directive",
+     "selector": "[mkCannot]",
+     "own": 710,
+     "size": 929
+    },
+    {
+     "name": "MkCan",
+     "kind": "directive",
+     "selector": "[mkCan]",
      "own": 708,
-     "size": 890
+     "size": 926
+    },
+    {
+     "name": "MkCurrencyPipe",
+     "kind": "pipe",
+     "own": 708,
+     "size": 5638
+    },
+    {
+     "name": "MkInitialsPipe",
+     "kind": "pipe",
+     "own": 704,
+     "size": 927
     },
     {
      "name": "MkClickOutside",
      "kind": "directive",
      "selector": "[mkClickOutside]",
      "docs": "/components/utilities",
-     "own": 699,
-     "size": 895
+     "own": 697,
+     "size": 908
     },
     {
      "name": "MkAutofocus",
      "kind": "directive",
      "selector": "[mkAutofocus]",
      "docs": "/components/utilities",
-     "own": 695,
-     "size": 881
+     "own": 685,
+     "size": 903
     },
     {
      "name": "MK_FIELD_PRESETS",
      "kind": "const",
-     "own": 685,
-     "size": 866
+     "own": 682,
+     "size": 887
     },
     {
      "name": "mkParseHotkey",
      "kind": "function",
-     "own": 650,
-     "size": 849
+     "own": 647,
+     "size": 862
     },
     {
      "name": "mkApplyMask",
      "kind": "function",
-     "own": 551,
-     "size": 744
+     "own": 550,
+     "size": 776
     },
     {
      "name": "mkMaskCaret",
      "kind": "function",
      "own": 506,
-     "size": 689
+     "size": 734
     },
     {
      "name": "mkPermissionGranted",
      "kind": "function",
-     "own": 450,
-     "size": 628
+     "own": 444,
+     "size": 661
     },
     {
      "name": "MkPermissionPolicy",
      "kind": "class",
      "docs": "/components/utilities",
-     "own": 412,
-     "size": 592
+     "own": 409,
+     "size": 616
     }
    ]
   },
@@ -1356,9 +1380,9 @@
    "name": "dnd",
    "import": "@mk-kit/ui/dnd",
    "file": "mk-kit-ui-dnd.mjs",
-   "raw": 87557,
-   "min": 27513,
-   "brotli": 6844,
+   "raw": 53832,
+   "min": 27570,
+   "brotli": 6887,
    "budgetKiB": null,
    "items": [
     {
@@ -1366,57 +1390,57 @@
      "kind": "component",
      "selector": "mk-sortable-list",
      "docs": "/components/drag-drop",
-     "own": 6527,
-     "size": 11683
-    },
-    {
-     "name": "MkDropList",
-     "kind": "component",
-     "selector": "[mkDropList]",
-     "docs": "/components/drag-drop",
-     "own": 5847,
-     "size": 11001
+     "own": 6556,
+     "size": 11789
     },
     {
      "name": "MkDrag",
      "kind": "component",
      "selector": "[mkDrag]",
      "docs": "/components/drag-drop",
-     "own": 5845,
-     "size": 11018
+     "own": 5859,
+     "size": 11079
+    },
+    {
+     "name": "MkDropList",
+     "kind": "component",
+     "selector": "[mkDropList]",
+     "docs": "/components/drag-drop",
+     "own": 5856,
+     "size": 11070
     },
     {
      "name": "MkDropZone",
      "kind": "component",
      "selector": "[mkDropZone]",
-     "own": 1278,
-     "size": 1470
+     "own": 1277,
+     "size": 1504
     },
     {
      "name": "MkDragDropRegistry",
      "kind": "service",
-     "own": 532,
-     "size": 737
+     "own": 519,
+     "size": 760
     },
     {
      "name": "MkDragHandle",
      "kind": "directive",
      "selector": "[mkDragHandle]",
      "docs": "/components/drag-drop",
-     "own": 386,
-     "size": 598
+     "own": 406,
+     "size": 623
     },
     {
      "name": "mkMoveItemInArray",
      "kind": "function",
-     "own": 309,
-     "size": 510
+     "own": 311,
+     "size": 546
     },
     {
      "name": "mkTransferArrayItem",
      "kind": "function",
-     "own": 273,
-     "size": 482
+     "own": 274,
+     "size": 516
     }
    ]
   },
@@ -1424,9 +1448,9 @@
    "name": "dynamic-form",
    "import": "@mk-kit/ui/dynamic-form",
    "file": "mk-kit-ui-dynamic-form.mjs",
-   "raw": 64144,
-   "min": 31005,
-   "brotli": 6781,
+   "raw": 55636,
+   "min": 31549,
+   "brotli": 6872,
    "budgetKiB": 64,
    "items": [
     {
@@ -1434,107 +1458,107 @@
      "kind": "component",
      "selector": "mk-dynamic-form",
      "docs": "/components/dynamic-form",
-     "own": 6130,
-     "size": 49202
+     "own": 6217,
+     "size": 51334
     },
     {
      "name": "MkDynamicFields",
      "kind": "component",
      "selector": "mk-dynamic-fields",
-     "own": 6126,
-     "size": 49193
+     "own": 6205,
+     "size": 51407
     },
     {
      "name": "mkDynamicFormToSignalSchema",
      "kind": "function",
      "docs": "/components/signal-forms",
-     "own": 1109,
-     "size": 2252
-    },
-    {
-     "name": "mkDynamicControl",
-     "kind": "function",
-     "own": 831,
-     "size": 1949
+     "own": 1111,
+     "size": 2204
     },
     {
      "name": "mkDynamicForm",
      "kind": "function",
-     "own": 831,
-     "size": 1953
+     "own": 829,
+     "size": 1902
+    },
+    {
+     "name": "mkDynamicControl",
+     "kind": "function",
+     "own": 823,
+     "size": 1893
     },
     {
      "name": "mkDynamicGroup",
      "kind": "function",
-     "own": 827,
-     "size": 1947
+     "own": 822,
+     "size": 1895
     },
     {
      "name": "mkDynamicCondition",
      "kind": "function",
-     "own": 576,
-     "size": 1729
+     "own": 572,
+     "size": 1663
     },
     {
      "name": "mkDynamicDefaults",
      "kind": "function",
-     "own": 562,
-     "size": 1703
+     "own": 558,
+     "size": 1653
     },
     {
      "name": "mkDynamicValidators",
      "kind": "function",
-     "own": 484,
-     "size": 1603
+     "own": 485,
+     "size": 1553
     },
     {
      "name": "MkDynamicFieldDef",
      "kind": "directive",
      "selector": "ng-template[mkDynamicField]",
-     "own": 476,
-     "size": 1613
+     "own": 477,
+     "size": 1555
     },
     {
      "name": "mkDynamicFlatten",
      "kind": "function",
-     "own": 470,
-     "size": 1589
+     "own": 464,
+     "size": 1539
     },
     {
      "name": "mkDynamicEmptyValue",
      "kind": "function",
-     "own": 440,
-     "size": 1587
+     "own": 438,
+     "size": 1533
     },
     {
      "name": "mkDynamicSpan",
      "kind": "function",
-     "own": 436,
-     "size": 1567
+     "own": 431,
+     "size": 1509
     },
     {
      "name": "mkIsValueField",
      "kind": "function",
-     "own": 367,
-     "size": 1496
+     "own": 358,
+     "size": 1453
     },
     {
      "name": "mkIsSection",
      "kind": "function",
-     "own": 348,
-     "size": 1485
+     "own": 344,
+     "size": 1435
     },
     {
      "name": "mkIsArray",
      "kind": "function",
-     "own": 347,
-     "size": 1484
+     "own": 338,
+     "size": 1433
     },
     {
      "name": "mkIsGroup",
      "kind": "function",
-     "own": 347,
-     "size": 1484
+     "own": 338,
+     "size": 1435
     }
    ]
   },
@@ -1542,28 +1566,28 @@
    "name": "embed",
    "import": "@mk-kit/ui/embed",
    "file": "mk-kit-ui-embed.mjs",
-   "raw": 15268,
-   "min": 4946,
-   "brotli": 1800,
+   "raw": 7988,
+   "min": 4928,
+   "brotli": 1792,
    "budgetKiB": 24,
    "items": [
     {
      "name": "mkEmbed",
      "kind": "function",
-     "own": 1769,
-     "size": 2015
+     "own": 1760,
+     "size": 2033
     },
     {
      "name": "MkEmbedApp",
      "kind": "class",
-     "own": 1762,
-     "size": 2011
+     "own": 1752,
+     "size": 2031
     },
     {
      "name": "mkShadowCss",
      "kind": "function",
-     "own": 170,
-     "size": 384
+     "own": 168,
+     "size": 431
     }
    ]
   },
@@ -1571,256 +1595,256 @@
    "name": "feedback",
    "import": "@mk-kit/ui/feedback",
    "file": "mk-kit-ui-feedback.mjs",
-   "raw": 234020,
-   "min": 106603,
-   "brotli": 18080,
+   "raw": 191984,
+   "min": 108746,
+   "brotli": 18699,
    "budgetKiB": 260,
    "items": [
     {
      "name": "MkDialogService",
      "kind": "service",
      "docs": "/components/dialogs",
-     "own": 4887,
-     "size": 22215
+     "own": 4920,
+     "size": 22406
     },
     {
      "name": "MkConfirmDialog",
      "kind": "component",
      "selector": "mk-confirm-dialog",
      "docs": "/components/dialogs",
-     "own": 3946,
-     "size": 15655
+     "own": 3968,
+     "size": 15774
     },
     {
      "name": "MkDialog",
      "kind": "component",
      "selector": "mk-dialog",
      "docs": "/components/dialogs",
-     "own": 3403,
-     "size": 8803
+     "own": 3390,
+     "size": 8802
     },
     {
      "name": "MkTourService",
      "kind": "service",
      "docs": "/components/status",
-     "own": 3185,
-     "size": 10057
+     "own": 3200,
+     "size": 10217
     },
     {
      "name": "MkNotificationCenter",
      "kind": "component",
      "selector": "mk-notification-center",
      "docs": "/components/status",
-     "own": 3123,
-     "size": 16228
-    },
-    {
-     "name": "MkToastService",
-     "kind": "service",
-     "docs": "/components/snackbar",
-     "own": 2627,
-     "size": 8912
-    },
-    {
-     "name": "MkToastContainer",
-     "kind": "component",
-     "selector": "mk-toast-container",
-     "own": 2619,
-     "size": 8895
+     "own": 3121,
+     "size": 16452
     },
     {
      "name": "MkToast",
      "kind": "component",
      "selector": "mk-toast",
-     "own": 2616,
-     "size": 8905
+     "own": 2646,
+     "size": 9018
     },
     {
-     "name": "MkSnackbar",
+     "name": "MkToastContainer",
      "kind": "component",
-     "selector": "mk-snackbar",
-     "own": 2571,
-     "size": 7597
+     "selector": "mk-toast-container",
+     "own": 2646,
+     "size": 9033
+    },
+    {
+     "name": "MkToastService",
+     "kind": "service",
+     "docs": "/components/snackbar",
+     "own": 2639,
+     "size": 9025
     },
     {
      "name": "MkSnackbarService",
      "kind": "service",
      "docs": "/components/snackbar",
-     "own": 2571,
-     "size": 7595
+     "own": 2594,
+     "size": 7661
     },
     {
      "name": "MkSnackbarContainer",
      "kind": "component",
      "selector": "mk-snackbar-container",
-     "own": 2568,
-     "size": 7588
+     "own": 2593,
+     "size": 7651
+    },
+    {
+     "name": "MkSnackbar",
+     "kind": "component",
+     "selector": "mk-snackbar",
+     "own": 2589,
+     "size": 7646
     },
     {
      "name": "MkPopconfirm",
      "kind": "component",
      "selector": "mk-popconfirm",
      "docs": "/components/popovers",
-     "own": 2239,
-     "size": 10514
+     "own": 2263,
+     "size": 10714
     },
     {
      "name": "MkBottomSheet",
      "kind": "component",
      "selector": "mk-bottom-sheet",
      "docs": "/components/bottom-sheet",
-     "own": 2192,
-     "size": 7570
+     "own": 2191,
+     "size": 7622
     },
     {
      "name": "MkTooltip",
      "kind": "directive",
      "selector": "[mkTooltip]",
      "docs": "/components/popovers",
-     "own": 2036,
-     "size": 2913
+     "own": 2045,
+     "size": 2933
     },
     {
      "name": "MkTourPopup",
      "kind": "component",
      "selector": "mk-tour-popup",
-     "own": 2006,
-     "size": 8963
+     "own": 2012,
+     "size": 9092
     },
     {
      "name": "MkAlert",
      "kind": "component",
      "selector": "mk-alert",
      "docs": "/components/feedback",
-     "own": 1911,
-     "size": 6909
+     "own": 1922,
+     "size": 6984
     },
     {
      "name": "MkBanner",
      "kind": "component",
      "selector": "mk-banner",
      "docs": "/components/feedback",
-     "own": 1829,
-     "size": 6811
-    },
-    {
-     "name": "MkHovercard",
-     "kind": "component",
-     "selector": "mk-hovercard",
-     "docs": "/components/popovers",
-     "own": 1757,
-     "size": 3833
+     "own": 1843,
+     "size": 6878
     },
     {
      "name": "MkBlockUi",
      "kind": "directive",
      "selector": "[mkBlockUi]",
      "docs": "/components/loading",
-     "own": 1751,
-     "size": 7221
+     "own": 1776,
+     "size": 7284
+    },
+    {
+     "name": "MkHovercard",
+     "kind": "component",
+     "selector": "mk-hovercard",
+     "docs": "/components/popovers",
+     "own": 1768,
+     "size": 3957
     },
     {
      "name": "MkResult",
      "kind": "component",
      "selector": "mk-result",
      "docs": "/components/status",
-     "own": 1717,
+     "own": 1715,
      "size": 2057
     },
     {
      "name": "MkBlockUiService",
      "kind": "service",
      "docs": "/components/loading",
-     "own": 1658,
-     "size": 7143
+     "own": 1660,
+     "size": 7219
     },
     {
      "name": "MkPopover",
      "kind": "component",
      "selector": "mk-popover",
      "docs": "/components/popovers",
-     "own": 1576,
-     "size": 3761
+     "own": 1580,
+     "size": 3880
     },
     {
      "name": "MkLoadingBar",
      "kind": "component",
      "selector": "mk-loading-bar",
      "docs": "/components/feedback",
-     "own": 1483,
-     "size": 6442
+     "own": 1486,
+     "size": 6489
     },
     {
      "name": "MkBlockUiOverlay",
      "kind": "component",
      "selector": "mk-block-ui-overlay",
-     "own": 1151,
-     "size": 6617
+     "own": 1162,
+     "size": 6686
     },
     {
      "name": "MkTooltipPanel",
      "kind": "component",
      "selector": "mk-tooltip",
-     "own": 868,
-     "size": 1193
+     "own": 871,
+     "size": 1228
     },
     {
      "name": "MkLoadingBarService",
      "kind": "service",
      "docs": "/components/feedback",
-     "own": 775,
-     "size": 1105
+     "own": 772,
+     "size": 1136
     },
     {
      "name": "MkHovercardTrigger",
      "kind": "directive",
      "selector": "[mkHovercardFor]",
      "docs": "/components/popovers",
-     "own": 768,
-     "size": 1104
+     "own": 767,
+     "size": 1122
     },
     {
      "name": "MkDialogTitle",
      "kind": "component",
      "selector": "mk-dialog-title",
      "docs": "/components/dialogs",
-     "own": 656,
-     "size": 1060
+     "own": 646,
+     "size": 1078
     },
     {
      "name": "MkPopoverTrigger",
      "kind": "directive",
      "selector": "[mkPopoverTriggerFor]",
      "docs": "/components/popovers",
-     "own": 630,
-     "size": 954
+     "own": 623,
+     "size": 972
     },
     {
      "name": "MkPopconfirmTrigger",
      "kind": "directive",
      "selector": "[mkPopconfirmFor]",
      "docs": "/components/popovers",
-     "own": 628,
-     "size": 955
+     "own": 619,
+     "size": 969
     },
     {
      "name": "MkBottomSheetService",
      "kind": "service",
      "docs": "/components/bottom-sheet",
-     "own": 612,
-     "size": 2831
+     "own": 598,
+     "size": 2881
     },
     {
      "name": "MkSnackbarRef",
      "kind": "class",
-     "own": 442,
-     "size": 770
+     "own": 439,
+     "size": 792
     },
     {
      "name": "MK_TOUR_DATA",
      "kind": "token",
-     "own": 331,
-     "size": 652
+     "own": 329,
+     "size": 672
     }
    ]
   },
@@ -1828,9 +1852,9 @@
    "name": "forms",
    "import": "@mk-kit/ui/forms",
    "file": "mk-kit-ui-forms.mjs",
-   "raw": 874950,
-   "min": 357922,
-   "brotli": 49157,
+   "raw": 720799,
+   "min": 364830,
+   "brotli": 51197,
    "budgetKiB": 870,
    "items": [
     {
@@ -1838,303 +1862,303 @@
      "kind": "component",
      "selector": "mk-phone-input",
      "docs": "/components/phone-postal",
-     "own": 6881,
-     "size": 14941
+     "own": 6908,
+     "size": 15073
     },
     {
      "name": "MkI18nInput",
      "kind": "component",
      "selector": "mk-i18n-input",
      "docs": "/components/text-inputs",
-     "own": 6489,
-     "size": 12438
-    },
-    {
-     "name": "MkMultiSelect",
-     "kind": "component",
-     "selector": "mk-multi-select",
-     "docs": "/components/selection",
-     "own": 6441,
-     "size": 15504
+     "own": 6688,
+     "size": 12933
     },
     {
      "name": "MkCascader",
      "kind": "component",
      "selector": "mk-cascader",
      "docs": "/components/selection",
-     "own": 6436,
-     "size": 14077
+     "own": 6515,
+     "size": 14241
+    },
+    {
+     "name": "MkMultiSelect",
+     "kind": "component",
+     "selector": "mk-multi-select",
+     "docs": "/components/selection",
+     "own": 6491,
+     "size": 15772
     },
     {
      "name": "MkListbox",
      "kind": "component",
      "selector": "mk-listbox",
      "docs": "/components/selection",
-     "own": 6189,
-     "size": 12127
+     "own": 6265,
+     "size": 12227
     },
     {
      "name": "MkTransferList",
      "kind": "component",
      "selector": "mk-transfer-list",
      "docs": "/components/selection",
-     "own": 5855,
-     "size": 13261
+     "own": 5943,
+     "size": 13395
     },
     {
      "name": "MkAutocomplete",
      "kind": "component",
      "selector": "mk-autocomplete",
      "docs": "/components/selection",
-     "own": 5844,
-     "size": 13728
+     "own": 5893,
+     "size": 13882
     },
     {
      "name": "MkCodeEditor",
      "kind": "component",
      "selector": "mk-code-editor",
      "docs": "/components/forms",
-     "own": 5235,
-     "size": 11366
+     "own": 5257,
+     "size": 11450
     },
     {
      "name": "MkSelect",
      "kind": "component",
      "selector": "mk-select",
      "docs": "/components/forms",
-     "own": 5173,
-     "size": 12806
+     "own": 5176,
+     "size": 12899
     },
     {
      "name": "MkPasswordInput",
      "kind": "component",
      "selector": "mk-password-input",
      "docs": "/components/text-inputs",
-     "own": 5094,
-     "size": 11093
-    },
-    {
-     "name": "MkFileUpload",
-     "kind": "component",
-     "selector": "mk-file-upload",
-     "docs": "/components/forms",
-     "own": 5068,
-     "size": 10506
+     "own": 5148,
+     "size": 11119
     },
     {
      "name": "MkSignaturePad",
      "kind": "component",
      "selector": "mk-signature-pad",
      "docs": "/components/signature",
-     "own": 5049,
-     "size": 11009
+     "own": 5107,
+     "size": 11059
     },
     {
-     "name": "MkRangeSlider",
+     "name": "MkFileUpload",
      "kind": "component",
-     "selector": "mk-range-slider",
-     "docs": "/components/sliders",
-     "own": 4963,
-     "size": 10935
+     "selector": "mk-file-upload",
+     "docs": "/components/forms",
+     "own": 5051,
+     "size": 10553
     },
     {
      "name": "MkCurrencyInput",
      "kind": "component",
      "selector": "mk-currency-input",
      "docs": "/components/payment",
-     "own": 4950,
-     "size": 10975
+     "own": 5012,
+     "size": 11056
     },
     {
-     "name": "MkTreeSelect",
+     "name": "MkRangeSlider",
      "kind": "component",
-     "selector": "mk-tree-select",
-     "docs": "/components/selection",
-     "own": 4795,
-     "size": 14020
+     "selector": "mk-range-slider",
+     "docs": "/components/sliders",
+     "own": 5008,
+     "size": 11011
     },
     {
      "name": "MkSubmitInput",
      "kind": "component",
      "selector": "mk-submit-input",
      "docs": "/components/forms",
-     "own": 4794,
-     "size": 16922
+     "own": 4873,
+     "size": 17056
     },
     {
-     "name": "MkSlider",
+     "name": "MkTreeSelect",
      "kind": "component",
-     "selector": "mk-slider",
-     "docs": "/components/sliders",
-     "own": 4708,
-     "size": 10704
-    },
-    {
-     "name": "MkTagInput",
-     "kind": "component",
-     "selector": "mk-tag-input",
+     "selector": "mk-tree-select",
      "docs": "/components/selection",
-     "own": 4708,
-     "size": 12258
+     "own": 4847,
+     "size": 19346
     },
     {
      "name": "MkButtonToggle",
      "kind": "component",
      "selector": "mk-button-toggle",
-     "own": 4685,
-     "size": 10629
+     "own": 4835,
+     "size": 11073
     },
     {
      "name": "MkButtonToggleGroup",
      "kind": "component",
      "selector": "mk-button-toggle-group",
      "docs": "/components/selection",
-     "own": 4680,
-     "size": 10654
+     "own": 4823,
+     "size": 11082
+    },
+    {
+     "name": "MkTagInput",
+     "kind": "component",
+     "selector": "mk-tag-input",
+     "docs": "/components/selection",
+     "own": 4780,
+     "size": 12317
+    },
+    {
+     "name": "MkSlider",
+     "kind": "component",
+     "selector": "mk-slider",
+     "docs": "/components/sliders",
+     "own": 4757,
+     "size": 10775
     },
     {
      "name": "MkPostalCodeInput",
      "kind": "component",
      "selector": "mk-postal-code-input",
      "docs": "/components/phone-postal",
-     "own": 4631,
-     "size": 10802
+     "own": 4676,
+     "size": 10871
     },
     {
      "name": "MkOtp",
      "kind": "component",
      "selector": "mk-otp",
      "docs": "/components/text-inputs",
-     "own": 4471,
-     "size": 10443
+     "own": 4516,
+     "size": 10487
     },
     {
      "name": "MkColorPicker",
      "kind": "component",
      "selector": "mk-color-picker",
      "docs": "/components/sliders",
-     "own": 4417,
-     "size": 10351
+     "own": 4484,
+     "size": 10447
     },
     {
      "name": "MkNumberInput",
      "kind": "component",
      "selector": "mk-number-input",
      "docs": "/components/text-inputs",
-     "own": 4374,
-     "size": 10378
+     "own": 4428,
+     "size": 10431
     },
     {
      "name": "MkTaxIdInput",
      "kind": "component",
      "selector": "mk-tax-id-input",
      "docs": "/components/payment",
-     "own": 4330,
-     "size": 10504
+     "own": 4398,
+     "size": 10589
     },
     {
      "name": "MkCardNumberInput",
      "kind": "component",
      "selector": "mk-card-number-input",
      "docs": "/components/payment",
-     "own": 4290,
-     "size": 10707
+     "own": 4358,
+     "size": 10824
     },
     {
      "name": "MkRadio",
      "kind": "component",
      "selector": "mk-radio",
      "docs": "/components/toggles",
-     "own": 4259,
-     "size": 10274
+     "own": 4339,
+     "size": 10357
     },
     {
      "name": "MkRating",
      "kind": "component",
      "selector": "mk-rating",
      "docs": "/components/sliders",
-     "own": 4240,
-     "size": 10204
+     "own": 4291,
+     "size": 10262
     },
     {
      "name": "MkIbanInput",
      "kind": "component",
      "selector": "mk-iban-input",
      "docs": "/components/payment",
-     "own": 4067,
-     "size": 10072
+     "own": 4125,
+     "size": 10134
     },
     {
      "name": "MkInput",
      "kind": "component",
      "selector": "input[mkInput], textarea[mkInput]",
      "docs": "/components/text-inputs",
-     "own": 3936,
-     "size": 9902
+     "own": 4014,
+     "size": 10002
     },
     {
      "name": "MkSwitch",
      "kind": "component",
      "selector": "mk-switch",
      "docs": "/components/toggles",
-     "own": 3888,
-     "size": 9844
+     "own": 3936,
+     "size": 9923
     },
     {
      "name": "MkMention",
      "kind": "directive",
      "selector": "textarea[mkMention], input[mkMention]",
      "docs": "/components/selection#mention",
-     "own": 3778,
-     "size": 10730
+     "own": 3799,
+     "size": 10911
     },
     {
      "name": "MkRadioGroup",
      "kind": "component",
      "selector": "mk-radio-group",
      "docs": "/components/toggles",
-     "own": 3598,
-     "size": 9588
+     "own": 3652,
+     "size": 9635
     },
     {
      "name": "MkNumericKeypad",
      "kind": "component",
      "selector": "mk-numeric-keypad",
      "docs": "/components/touch-keys",
-     "own": 3518,
-     "size": 14414
+     "own": 3528,
+     "size": 14432
     },
     {
      "name": "MkInputGroup",
      "kind": "component",
      "selector": "mk-input-group",
      "docs": "/components/text-inputs",
-     "own": 3258,
-     "size": 9162
+     "own": 3295,
+     "size": 9217
     },
     {
      "name": "MkOnScreenKeyboard",
      "kind": "component",
      "selector": "mk-on-screen-keyboard",
      "docs": "/components/touch-keys",
-     "own": 3026,
-     "size": 15191
+     "own": 3017,
+     "size": 15350
     },
     {
      "name": "MkRepeater",
      "kind": "component",
      "selector": "mk-repeater",
      "docs": "/components/forms#repeater",
-     "own": 2818,
-     "size": 15061
+     "own": 2855,
+     "size": 15222
     },
     {
      "name": "MkFormField",
      "kind": "component",
      "selector": "mk-form-field",
      "docs": "/components/forms",
-     "own": 2780,
-     "size": 8674
+     "own": 2799,
+     "size": 8723
     },
     {
      "name": "MkFormErrorSummary",
@@ -2142,146 +2166,146 @@
      "selector": "mk-form-error-summary",
      "docs": "/components/forms",
      "own": 2655,
-     "size": 8489
+     "size": 8488
     },
     {
      "name": "MkMentionPanel",
      "kind": "component",
      "selector": "mk-mention-panel",
-     "own": 1927,
-     "size": 9035
+     "own": 1929,
+     "size": 9160
     },
     {
      "name": "mkPostalCodeValidator",
      "kind": "function",
-     "own": 964,
-     "size": 1750
+     "own": 966,
+     "size": 1726
     },
     {
      "name": "mkPostalFormat",
      "kind": "function",
-     "own": 903,
-     "size": 1666
+     "own": 896,
+     "size": 1652
     },
     {
      "name": "MK_PHONE_COUNTRIES",
      "kind": "const",
-     "own": 876,
-     "size": 1636
+     "own": 863,
+     "size": 1624
     },
     {
      "name": "MK_POSTAL_FORMATS",
      "kind": "const",
-     "own": 853,
-     "size": 1627
+     "own": 854,
+     "size": 1623
     },
     {
      "name": "mkTaxIdValidator",
      "kind": "function",
-     "own": 814,
-     "size": 1583
+     "own": 820,
+     "size": 1586
     },
     {
      "name": "MkOnScreenKeyboardTrigger",
      "kind": "directive",
      "selector": "input[mkOnScreenKeyboardFor], textarea[mkOnScreenKeyboardFor]",
      "docs": "/components/touch-keys",
-     "own": 782,
-     "size": 1563
+     "own": 769,
+     "size": 1535
     },
     {
      "name": "mkTaxIdIsValid",
      "kind": "function",
-     "own": 752,
+     "own": 746,
      "size": 1530
     },
     {
      "name": "mkTaxIdFormat",
      "kind": "function",
-     "own": 672,
-     "size": 1454
+     "own": 664,
+     "size": 1451
     },
     {
      "name": "MK_KEYBOARD_LAYOUT_QWERTY_PL",
      "kind": "const",
      "own": 663,
-     "size": 1465
+     "size": 1461
     },
     {
      "name": "MK_TAX_ID_FORMATS",
      "kind": "const",
-     "own": 635,
-     "size": 1425
+     "own": 639,
+     "size": 1417
     },
     {
      "name": "mkIbanValidator",
      "kind": "function",
-     "own": 570,
-     "size": 1337
+     "own": 571,
+     "size": 1329
+    },
+    {
+     "name": "mkCountryFlag",
+     "kind": "function",
+     "own": 548,
+     "size": 1295
     },
     {
      "name": "MkRepeaterRow",
      "kind": "directive",
      "selector": "[mkRepeaterRow]",
      "docs": "/components/forms#repeater",
-     "own": 557,
-     "size": 1329
-    },
-    {
-     "name": "mkCountryFlag",
-     "kind": "function",
      "own": 547,
-     "size": 1297
+     "size": 1304
     },
     {
      "name": "MkRepeaterEmpty",
      "kind": "directive",
      "selector": "[mkRepeaterEmpty]",
      "docs": "/components/forms#repeater",
-     "own": 538,
-     "size": 1308
+     "own": 525,
+     "size": 1292
     },
     {
      "name": "MK_CARD_BRAND_NAMES",
      "kind": "const",
-     "own": 511,
-     "size": 1280
+     "own": 501,
+     "size": 1276
     },
     {
      "name": "mkIbanIsValid",
      "kind": "function",
-     "own": 493,
-     "size": 1248
+     "own": 488,
+     "size": 1244
     },
     {
      "name": "mkIbanChecksum",
      "kind": "function",
-     "own": 482,
-     "size": 1260
+     "own": 486,
+     "size": 1252
     },
     {
      "name": "mkNipChecksum",
      "kind": "function",
-     "own": 472,
-     "size": 1244
+     "own": 467,
+     "size": 1246
     },
     {
      "name": "mkLuhnCheck",
      "kind": "function",
-     "own": 456,
-     "size": 1238
-    },
-    {
-     "name": "MK_IBAN_LENGTHS",
-     "kind": "const",
-     "own": 443,
-     "size": 1217
+     "own": 458,
+     "size": 1233
     },
     {
      "name": "mkDetectCardBrand",
      "kind": "function",
-     "own": 439,
-     "size": 1222
+     "own": 442,
+     "size": 1208
+    },
+    {
+     "name": "MK_IBAN_LENGTHS",
+     "kind": "const",
+     "own": 437,
+     "size": 1204
     }
    ]
   },
@@ -2289,49 +2313,49 @@
    "name": "icon",
    "import": "@mk-kit/ui/icon",
    "file": "mk-kit-ui-icon.mjs",
-   "raw": 39206,
-   "min": 23951,
-   "brotli": 6834,
+   "raw": 30978,
+   "min": 23938,
+   "brotli": 6828,
    "budgetKiB": 40,
    "items": [
     {
      "name": "provideMkMaterialIcons",
      "kind": "function",
-     "own": 6146,
-     "size": 6146
+     "own": 6158,
+     "size": 6158
     },
     {
      "name": "MkIcon",
      "kind": "component",
      "selector": "mk-icon",
      "docs": "/components/icon",
-     "own": 5448,
-     "size": 5448
+     "own": 5462,
+     "size": 5462
     },
     {
      "name": "provideMkIcons",
      "kind": "function",
-     "own": 4897,
-     "size": 4897
+     "own": 4882,
+     "size": 4882
     },
     {
      "name": "MkIconRegistry",
      "kind": "service",
      "docs": "/components/icon",
-     "own": 4865,
-     "size": 4865
+     "own": 4849,
+     "size": 4849
     },
     {
      "name": "MK_DEFAULT_ICONS",
      "kind": "const",
-     "own": 4459,
-     "size": 4459
+     "own": 4453,
+     "size": 4453
     },
     {
      "name": "MK_MATERIAL_ICON_ALIASES",
      "kind": "const",
-     "own": 1409,
-     "size": 1409
+     "own": 1407,
+     "size": 1407
     }
    ]
   },
@@ -2339,7 +2363,7 @@
    "name": "icon/extended",
    "import": "@mk-kit/ui/icon/extended",
    "file": "mk-kit-ui-icon-extended.mjs",
-   "raw": 63513,
+   "raw": 63495,
    "min": 57341,
    "brotli": 13136,
    "budgetKiB": 80,
@@ -2348,115 +2372,115 @@
      "name": "MK_EXTENDED_ICON_GROUPS",
      "kind": "const",
      "own": 12945,
-     "size": 13048
+     "size": 13037
     },
     {
      "name": "provideMkExtendedIcons",
      "kind": "function",
      "own": 12937,
-     "size": 17196
+     "size": 17197
     },
     {
      "name": "MK_EXTENDED_ICONS",
      "kind": "const",
      "own": 12899,
-     "size": 13002
+     "size": 12985
     },
     {
      "name": "MK_EXTENDED_ICONS_LIFESTYLE",
      "kind": "const",
      "own": 2845,
-     "size": 2937
+     "size": 2927
     },
     {
      "name": "MK_EXTENDED_ICONS_EDITING",
      "kind": "const",
      "own": 1715,
-     "size": 1807
+     "size": 1798
     },
     {
      "name": "MK_EXTENDED_ICONS_COMMERCE",
      "kind": "const",
      "own": 1621,
-     "size": 1707
+     "size": 1709
     },
     {
      "name": "MK_EXTENDED_ICONS_DEVELOPER",
      "kind": "const",
      "own": 1560,
-     "size": 1644
+     "size": 1643
     },
     {
      "name": "MK_EXTENDED_ICONS_COMMUNICATION",
      "kind": "const",
      "own": 1190,
-     "size": 1282
+     "size": 1290
     },
     {
      "name": "MK_EXTENDED_ICONS_STATUS",
      "kind": "const",
      "own": 1177,
-     "size": 1284
+     "size": 1269
     },
     {
      "name": "MK_EXTENDED_ICONS_NAVIGATION",
      "kind": "const",
      "own": 1169,
-     "size": 1269
+     "size": 1266
     },
     {
      "name": "MK_EXTENDED_ICONS_FILES",
      "kind": "const",
      "own": 1014,
-     "size": 1105
+     "size": 1102
     },
     {
      "name": "MK_EXTENDED_ICONS_MEDIA",
      "kind": "const",
      "own": 866,
-     "size": 956
+     "size": 954
     },
     {
      "name": "MK_EXTENDED_ICONS_DATA",
      "kind": "const",
      "own": 853,
-     "size": 952
+     "size": 953
     },
     {
      "name": "MK_EXTENDED_ICONS_TRAVEL",
      "kind": "const",
      "own": 849,
-     "size": 956
+     "size": 948
     },
     {
      "name": "MK_EXTENDED_ICONS_PEOPLE",
      "kind": "const",
      "own": 813,
-     "size": 898
+     "size": 908
     },
     {
      "name": "MK_EXTENDED_ICONS_DEVICES",
      "kind": "const",
      "own": 811,
-     "size": 901
+     "size": 899
     },
     {
      "name": "MK_EXTENDED_ICONS_SECURITY",
      "kind": "const",
      "own": 716,
-     "size": 803
+     "size": 811
     },
     {
      "name": "MK_EXTENDED_ICONS_LAYOUT",
      "kind": "const",
      "own": 574,
-     "size": 661
+     "size": 665
     },
     {
      "name": "MK_EXTENDED_ICONS_TIME",
      "kind": "const",
      "own": 543,
-     "size": 630
+     "size": 634
     }
    ]
   },
@@ -2464,9 +2488,9 @@
    "name": "kanban",
    "import": "@mk-kit/ui/kanban",
    "file": "mk-kit-ui-kanban.mjs",
-   "raw": 20919,
-   "min": 7959,
-   "brotli": 2260,
+   "raw": 16965,
+   "min": 8046,
+   "brotli": 2279,
    "budgetKiB": null,
    "items": [
     {
@@ -2474,29 +2498,29 @@
      "kind": "component",
      "selector": "mk-kanban",
      "docs": "/components/data",
-     "own": 2242,
-     "size": 12812
+     "own": 2274,
+     "size": 12941
     },
     {
      "name": "MkKanbanColumnFooterDef",
      "kind": "directive",
      "selector": "ng-template[mkKanbanColumnFooter]",
-     "own": 268,
-     "size": 542
+     "own": 261,
+     "size": 568
     },
     {
      "name": "MkKanbanColumnHeaderDef",
      "kind": "directive",
      "selector": "ng-template[mkKanbanColumnHeader]",
-     "own": 268,
-     "size": 541
+     "own": 261,
+     "size": 572
     },
     {
      "name": "MkKanbanCardDef",
      "kind": "directive",
      "selector": "ng-template[mkKanbanCard]",
-     "own": 266,
-     "size": 537
+     "own": 257,
+     "size": 569
     }
    ]
   },
@@ -2504,9 +2528,9 @@
    "name": "layout",
    "import": "@mk-kit/ui/layout",
    "file": "mk-kit-ui-layout.mjs",
-   "raw": 29523,
-   "min": 6439,
-   "brotli": 1688,
+   "raw": 23430,
+   "min": 6400,
+   "brotli": 1728,
    "budgetKiB": 32,
    "items": [
     {
@@ -2514,68 +2538,68 @@
      "kind": "component",
      "selector": "mk-grid",
      "docs": "/components/layout",
-     "own": 909,
-     "size": 1710
-    },
-    {
-     "name": "MkStack",
-     "kind": "component",
-     "selector": "mk-stack",
-     "docs": "/components/layout",
-     "own": 843,
-     "size": 1644
+     "own": 900,
+     "size": 1747
     },
     {
      "name": "MkFlex",
      "kind": "component",
      "selector": "mk-flex",
      "docs": "/components/layout",
-     "own": 836,
-     "size": 1645
+     "own": 852,
+     "size": 1695
+    },
+    {
+     "name": "MkStack",
+     "kind": "component",
+     "selector": "mk-stack",
+     "docs": "/components/layout",
+     "own": 852,
+     "size": 1691
     },
     {
      "name": "MkFlexBase",
      "kind": "directive",
-     "own": 657,
-     "size": 1494
+     "own": 650,
+     "size": 1493
     },
     {
      "name": "MkGridItem",
      "kind": "directive",
      "selector": "[mkGridItem]",
-     "own": 613,
-     "size": 1404
+     "own": 611,
+     "size": 1454
     },
     {
      "name": "MkFlexItem",
      "kind": "directive",
      "selector": "[mkFlexItem]",
-     "own": 585,
-     "size": 1391
+     "own": 577,
+     "size": 1434
     },
     {
      "name": "mkSpaceToCss",
      "kind": "function",
-     "own": 217,
-     "size": 446
+     "own": 216,
+     "size": 476
     },
     {
      "name": "mkJustifyToCss",
      "kind": "function",
-     "own": 191,
-     "size": 408
+     "own": 200,
+     "size": 442
     },
     {
      "name": "mkAlignToCss",
      "kind": "function",
-     "own": 178,
-     "size": 393
+     "own": 194,
+     "size": 428
     },
     {
      "name": "mkNumeric",
      "kind": "function",
-     "own": 154,
-     "size": 380
+     "own": 152,
+     "size": 412
     }
    ]
   },
@@ -2583,46 +2607,46 @@
    "name": "locales/de",
    "import": "@mk-kit/ui/locales/de",
    "file": "mk-kit-ui-locales-de.mjs",
-   "raw": 21747,
-   "min": 16136,
-   "brotli": 5838,
+   "raw": 19277,
+   "min": 16222,
+   "brotli": 5859,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkI18nDe",
      "kind": "function",
-     "own": 5777,
-     "size": 9010
+     "own": 5800,
+     "size": 9067
     },
     {
      "name": "MK_DE_I18N",
      "kind": "const",
-     "own": 5736,
-     "size": 5990
+     "own": 5760,
+     "size": 6048
     },
     {
      "name": "MK_DE_BLOCK_EDITOR",
      "kind": "const",
      "own": 1595,
-     "size": 1860
+     "size": 1885
     },
     {
      "name": "MK_DE_VALIDATION",
      "kind": "const",
      "own": 628,
-     "size": 877
+     "size": 919
     },
     {
      "name": "MK_DE_DATE_NAMES",
      "kind": "const",
      "own": 243,
-     "size": 486
+     "size": 518
     },
     {
      "name": "mkPluralDe",
      "kind": "function",
      "own": 86,
-     "size": 335
+     "size": 368
     }
    ]
   },
@@ -2630,46 +2654,46 @@
    "name": "locales/es",
    "import": "@mk-kit/ui/locales/es",
    "file": "mk-kit-ui-locales-es.mjs",
-   "raw": 21748,
-   "min": 16126,
-   "brotli": 5612,
+   "raw": 19265,
+   "min": 16221,
+   "brotli": 5644,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkI18nEs",
      "kind": "function",
-     "own": 5565,
-     "size": 8842
+     "own": 5592,
+     "size": 8913
     },
     {
      "name": "MK_ES_I18N",
      "kind": "const",
-     "own": 5514,
-     "size": 5773
+     "own": 5539,
+     "size": 5841
     },
     {
      "name": "MK_ES_BLOCK_EDITOR",
      "kind": "const",
      "own": 1546,
-     "size": 1814
+     "size": 1843
     },
     {
      "name": "MK_ES_VALIDATION",
      "kind": "const",
      "own": 574,
-     "size": 823
+     "size": 856
     },
     {
      "name": "MK_ES_DATE_NAMES",
      "kind": "const",
      "own": 229,
-     "size": 477
+     "size": 511
     },
     {
      "name": "mkPluralEs",
      "kind": "function",
      "own": 86,
-     "size": 335
+     "size": 367
     }
    ]
   },
@@ -2677,46 +2701,46 @@
    "name": "locales/fr",
    "import": "@mk-kit/ui/locales/fr",
    "file": "mk-kit-ui-locales-fr.mjs",
-   "raw": 22409,
-   "min": 16712,
-   "brotli": 5882,
+   "raw": 19875,
+   "min": 16818,
+   "brotli": 5919,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkI18nFr",
      "kind": "function",
-     "own": 5830,
-     "size": 9052
+     "own": 5868,
+     "size": 9131
     },
     {
      "name": "MK_FR_I18N",
      "kind": "const",
-     "own": 5787,
-     "size": 6048
+     "own": 5819,
+     "size": 6114
     },
     {
      "name": "MK_FR_BLOCK_EDITOR",
      "kind": "const",
      "own": 1604,
-     "size": 1879
+     "size": 1909
     },
     {
      "name": "MK_FR_VALIDATION",
      "kind": "const",
      "own": 596,
-     "size": 852
+     "size": 877
     },
     {
      "name": "MK_FR_DATE_NAMES",
      "kind": "const",
      "own": 243,
-     "size": 495
+     "size": 523
     },
     {
      "name": "mkPluralFr",
      "kind": "function",
      "own": 82,
-     "size": 335
+     "size": 367
     }
    ]
   },
@@ -2724,46 +2748,46 @@
    "name": "locales/pl",
    "import": "@mk-kit/ui/locales/pl",
    "file": "mk-kit-ui-locales-pl.mjs",
-   "raw": 22010,
-   "min": 16126,
-   "brotli": 6097,
+   "raw": 19365,
+   "min": 16215,
+   "brotli": 6137,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkI18nPl",
      "kind": "function",
-     "own": 6052,
-     "size": 9320
+     "own": 6089,
+     "size": 9396
     },
     {
      "name": "MK_PL_I18N",
      "kind": "const",
-     "own": 6011,
-     "size": 6267
+     "own": 6035,
+     "size": 6322
     },
     {
      "name": "MK_PL_BLOCK_EDITOR",
      "kind": "const",
      "own": 1697,
-     "size": 1961
+     "size": 1995
     },
     {
      "name": "MK_PL_VALIDATION",
      "kind": "const",
      "own": 659,
-     "size": 911
+     "size": 948
     },
     {
      "name": "MK_PL_DATE_NAMES",
      "kind": "const",
      "own": 274,
-     "size": 521
+     "size": 556
     },
     {
      "name": "mkPluralPl",
      "kind": "function",
      "own": 127,
-     "size": 384
+     "size": 416
     }
    ]
   },
@@ -2771,46 +2795,46 @@
    "name": "locales/uk",
    "import": "@mk-kit/ui/locales/uk",
    "file": "mk-kit-ui-locales-uk.mjs",
-   "raw": 28296,
-   "min": 22181,
-   "brotli": 6525,
+   "raw": 25497,
+   "min": 22320,
+   "brotli": 6557,
    "budgetKiB": 32,
    "items": [
     {
      "name": "provideMkI18nUk",
      "kind": "function",
-     "own": 6450,
-     "size": 10075
+     "own": 6496,
+     "size": 10161
     },
     {
      "name": "MK_UK_I18N",
      "kind": "const",
-     "own": 6411,
-     "size": 6668
+     "own": 6451,
+     "size": 6737
     },
     {
      "name": "MK_UK_BLOCK_EDITOR",
      "kind": "const",
      "own": 1848,
-     "size": 2103
+     "size": 2149
     },
     {
      "name": "MK_UK_VALIDATION",
      "kind": "const",
      "own": 721,
-     "size": 982
+     "size": 1010
     },
     {
      "name": "MK_UK_DATE_NAMES",
      "kind": "const",
      "own": 292,
-     "size": 554
+     "size": 572
     },
     {
      "name": "mkPluralUk",
      "kind": "function",
      "own": 142,
-     "size": 382
+     "size": 419
     }
    ]
   },
@@ -2818,9 +2842,9 @@
    "name": "media",
    "import": "@mk-kit/ui/media",
    "file": "mk-kit-ui-media.mjs",
-   "raw": 102590,
-   "min": 45943,
-   "brotli": 9088,
+   "raw": 85400,
+   "min": 46872,
+   "brotli": 9307,
    "budgetKiB": 140,
    "items": [
     {
@@ -2828,73 +2852,73 @@
      "kind": "component",
      "selector": "mk-image-gallery",
      "docs": "/components/images",
-     "own": 4501,
-     "size": 11421
+     "own": 4596,
+     "size": 11618
     },
     {
      "name": "MkImageCropper",
      "kind": "component",
      "selector": "mk-image-cropper",
      "docs": "/components/media-manager",
-     "own": 3875,
-     "size": 8835
+     "own": 3856,
+     "size": 8878
     },
     {
      "name": "MkMediaGallery",
      "kind": "component",
      "selector": "mk-media-gallery",
      "docs": "/components/media-manager",
-     "own": 2862,
-     "size": 13307
+     "own": 2872,
+     "size": 13444
     },
     {
      "name": "MkLightboxService",
      "kind": "service",
      "docs": "/components/images",
-     "own": 2470,
-     "size": 9355
+     "own": 2474,
+     "size": 9482
     },
     {
      "name": "MkLightbox",
      "kind": "component",
      "selector": "mk-lightbox",
      "docs": "/components/images",
-     "own": 2289,
-     "size": 7459
+     "own": 2282,
+     "size": 7508
     },
     {
      "name": "MkImage",
      "kind": "component",
      "selector": "mk-image",
      "docs": "/components/images",
-     "own": 1982,
-     "size": 6915
+     "own": 1974,
+     "size": 6994
     },
     {
      "name": "mkCropRect",
      "kind": "function",
-     "own": 351,
-     "size": 608
+     "own": 360,
+     "size": 637
     },
     {
      "name": "MkMediaActions",
      "kind": "directive",
      "selector": "[mkMediaActions]",
      "docs": "/components/media-manager",
-     "own": 315,
-     "size": 579
+     "own": 303,
+     "size": 592
     },
     {
      "name": "mkClampPan",
      "kind": "function",
      "own": 287,
-     "size": 558
+     "size": 577
     },
     {
      "name": "mkCoverScale",
      "kind": "function",
-     "own": 254,
-     "size": 518
+     "own": 255,
+     "size": 540
     }
    ]
   },
@@ -2902,9 +2926,9 @@
    "name": "media/scanner",
    "import": "@mk-kit/ui/media/scanner",
    "file": "mk-kit-ui-media-scanner.mjs",
-   "raw": 10876,
-   "min": 4310,
-   "brotli": 1581,
+   "raw": 9277,
+   "min": 4329,
+   "brotli": 1598,
    "budgetKiB": 16,
    "items": [
     {
@@ -2912,8 +2936,8 @@
      "kind": "component",
      "selector": "mk-barcode-scanner-dialog",
      "docs": "/components/images",
-     "own": 1560,
-     "size": 11207
+     "own": 1574,
+     "size": 11347
     },
     {
      "name": "MkBarcodeScanner",
@@ -2921,13 +2945,13 @@
      "selector": "mk-barcode-scanner",
      "docs": "/components/images",
      "own": 1267,
-     "size": 6512
+     "size": 6570
     },
     {
      "name": "MK_BARCODE_DEFAULT_FORMATS",
      "kind": "const",
      "own": 152,
-     "size": 701
+     "size": 722
     }
    ]
   },
@@ -2935,9 +2959,9 @@
    "name": "navigation",
    "import": "@mk-kit/ui/navigation",
    "file": "mk-kit-ui-navigation.mjs",
-   "raw": 299419,
-   "min": 131301,
-   "brotli": 21162,
+   "raw": 273459,
+   "min": 144363,
+   "brotli": 23743,
    "budgetKiB": 320,
    "items": [
     {
@@ -2945,223 +2969,231 @@
      "kind": "component",
      "selector": "mk-command-palette",
      "docs": "/components/command-nav",
-     "own": 3557,
-     "size": 14089
-    },
-    {
-     "name": "MkMenuItem",
-     "kind": "component",
-     "selector": "mk-menu-item",
-     "docs": "/components/navigation",
-     "own": 3499,
-     "size": 5323
+     "own": 3562,
+     "size": 14172
     },
     {
      "name": "MkMenu",
      "kind": "component",
      "selector": "mk-menu",
      "docs": "/components/navigation",
-     "own": 3497,
-     "size": 5335
+     "own": 3509,
+     "size": 5474
+    },
+    {
+     "name": "MkMenuItem",
+     "kind": "component",
+     "selector": "mk-menu-item",
+     "docs": "/components/navigation",
+     "own": 3508,
+     "size": 5473
     },
     {
      "name": "MkStepper",
      "kind": "component",
      "selector": "mk-stepper",
      "docs": "/components/stepper",
-     "own": 3373,
-     "size": 8389
+     "own": 3439,
+     "size": 8486
     },
     {
-     "name": "MkScrollArea",
+     "name": "MkAppSwitcher",
      "kind": "component",
-     "selector": "mk-scroll-area",
-     "docs": "/components/structure",
-     "own": 2585,
-     "size": 2840
+     "selector": "mk-app-switcher",
+     "docs": "/components/navigation",
+     "own": 3029,
+     "size": 9831
     },
     {
      "name": "MkTree",
      "kind": "component",
      "selector": "mk-tree",
      "docs": "/components/tree",
-     "own": 2535,
-     "size": 2816
+     "own": 2646,
+     "size": 8022
+    },
+    {
+     "name": "MkScrollArea",
+     "kind": "component",
+     "selector": "mk-scroll-area",
+     "docs": "/components/structure",
+     "own": 2597,
+     "size": 2870
     },
     {
      "name": "MkDrawer",
      "kind": "component",
      "selector": "mk-drawer",
      "docs": "/components/drawer",
-     "own": 2500,
-     "size": 7893
-    },
-    {
-     "name": "MkNavItem",
-     "kind": "component",
-     "selector": "mk-nav-item",
-     "docs": "/components/command-nav",
-     "own": 2374,
-     "size": 2625
+     "own": 2523,
+     "size": 7994
     },
     {
      "name": "MkTabs",
      "kind": "component",
      "selector": "mk-tabs",
      "docs": "/components/navigation",
-     "own": 2341,
-     "size": 2594
+     "own": 2440,
+     "size": 3022
+    },
+    {
+     "name": "MkNavItem",
+     "kind": "component",
+     "selector": "mk-nav-item",
+     "docs": "/components/command-nav",
+     "own": 2419,
+     "size": 2693
     },
     {
      "name": "MkAppShell",
      "kind": "component",
      "selector": "mk-app-shell",
      "docs": "/components/navigation",
-     "own": 2173,
-     "size": 7526
+     "own": 2178,
+     "size": 7625
     },
     {
      "name": "MkFab",
      "kind": "component",
      "selector": "mk-fab",
      "docs": "/components/navigation",
-     "own": 2074,
-     "size": 7064
+     "own": 2105,
+     "size": 7149
     },
     {
      "name": "MkPagination",
      "kind": "component",
      "selector": "mk-pagination",
      "docs": "/components/navigation",
-     "own": 1981,
-     "size": 6933
+     "own": 1995,
+     "size": 6984
     },
     {
      "name": "MkAccordionItem",
      "kind": "component",
      "selector": "mk-accordion-item",
      "docs": "/components/navigation",
-     "own": 1769,
-     "size": 2020
+     "own": 1803,
+     "size": 2063
     },
     {
      "name": "MkSplitter",
      "kind": "component",
      "selector": "mk-splitter",
      "docs": "/components/structure",
-     "own": 1768,
-     "size": 6717
-    },
-    {
-     "name": "MkSplitButton",
-     "kind": "component",
-     "selector": "mk-split-button",
-     "docs": "/components/buttons",
-     "own": 1698,
-     "size": 7910
+     "own": 1781,
+     "size": 6781
     },
     {
      "name": "MkNavGroup",
      "kind": "component",
      "selector": "mk-nav-group",
      "docs": "/components/command-nav",
-     "own": 1696,
-     "size": 1947
+     "own": 1741,
+     "size": 2030
+    },
+    {
+     "name": "MkSplitButton",
+     "kind": "component",
+     "selector": "mk-split-button",
+     "docs": "/components/buttons",
+     "own": 1724,
+     "size": 8048
     },
     {
      "name": "MkBackToTop",
      "kind": "component",
      "selector": "mk-back-to-top",
      "docs": "/components/navigation",
-     "own": 1400,
-     "size": 6375
+     "own": 1413,
+     "size": 6430
     },
     {
      "name": "MkBreadcrumb",
      "kind": "component",
      "selector": "mk-breadcrumb",
      "docs": "/components/navigation",
-     "own": 1357,
-     "size": 6304
+     "own": 1396,
+     "size": 6374
     },
     {
      "name": "MkPageHeader",
      "kind": "component",
      "selector": "mk-page-header",
      "docs": "/components/structure",
-     "own": 1107,
-     "size": 1387
+     "own": 1116,
+     "size": 1413
     },
     {
      "name": "MkBreadcrumbItem",
      "kind": "component",
      "selector": "mk-breadcrumb-item",
      "docs": "/components/navigation",
-     "own": 969,
-     "size": 1244
+     "own": 998,
+     "size": 1278
     },
     {
      "name": "MkTab",
      "kind": "component",
      "selector": "mk-tab",
      "docs": "/components/navigation",
-     "own": 865,
-     "size": 1077
+     "own": 845,
+     "size": 1112
     },
     {
      "name": "MkToolbar",
      "kind": "component",
      "selector": "mk-toolbar",
      "docs": "/components/structure",
-     "own": 804,
-     "size": 1060
+     "own": 826,
+     "size": 1103
     },
     {
      "name": "MkStep",
      "kind": "component",
      "selector": "mk-step",
      "docs": "/components/stepper",
-     "own": 683,
-     "size": 961
+     "own": 698,
+     "size": 976
     },
     {
      "name": "MkMenuTrigger",
      "kind": "directive",
      "selector": "[mkMenuTriggerFor]",
      "docs": "/components/navigation",
-     "own": 631,
-     "size": 909
+     "own": 627,
+     "size": 928
     },
     {
      "name": "MkNavList",
      "kind": "component",
      "selector": "mk-nav-list",
      "docs": "/components/command-nav",
-     "own": 569,
-     "size": 873
+     "own": 578,
+     "size": 911
     },
     {
      "name": "MkAccordion",
      "kind": "component",
      "selector": "mk-accordion",
      "docs": "/components/navigation",
-     "own": 564,
-     "size": 843
+     "own": 572,
+     "size": 872
     },
     {
      "name": "MkFabAction",
      "kind": "directive",
      "selector": "[mkFabAction]",
      "docs": "/components/navigation",
-     "own": 365,
-     "size": 632
+     "own": 361,
+     "size": 654
     },
     {
      "name": "MkAccordionHeader",
      "kind": "directive",
      "selector": "[mkAccordionHeader]",
-     "own": 329,
-     "size": 603
+     "own": 331,
+     "size": 623
     }
    ]
   },
@@ -3169,9 +3201,9 @@
    "name": "query-builder",
    "import": "@mk-kit/ui/query-builder",
    "file": "mk-kit-ui-query-builder.mjs",
-   "raw": 37106,
-   "min": 21672,
-   "brotli": 3884,
+   "raw": 35511,
+   "min": 21812,
+   "brotli": 3913,
    "budgetKiB": 64,
    "items": [
     {
@@ -3179,15 +3211,15 @@
      "kind": "component",
      "selector": "mk-query-builder",
      "docs": "/components/query-builder",
-     "own": 3874,
-     "size": 31479
+     "own": 3908,
+     "size": 32541
     },
     {
      "name": "MkQueryGroupComponent",
      "kind": "component",
      "selector": "mk-query-group",
-     "own": 3684,
-     "size": 31314
+     "own": 3693,
+     "size": 32357
     }
    ]
   },
@@ -3195,9 +3227,9 @@
    "name": "rich-text",
    "import": "@mk-kit/ui/rich-text",
    "file": "mk-kit-ui-rich-text.mjs",
-   "raw": 41299,
-   "min": 16609,
-   "brotli": 4663,
+   "raw": 32791,
+   "min": 16812,
+   "brotli": 4696,
    "budgetKiB": 80,
    "items": [
     {
@@ -3205,22 +3237,22 @@
      "kind": "component",
      "selector": "mk-rich-text",
      "docs": "/components/rich-text",
-     "own": 4640,
-     "size": 9640
+     "own": 4671,
+     "size": 9710
     },
     {
      "name": "MkRichTextEngine",
      "kind": "component",
      "selector": "mk-rich-text-engine",
      "docs": "/components/rich-text",
-     "own": 3537,
-     "size": 8447
+     "own": 3526,
+     "size": 8516
     },
     {
      "name": "sanitizeInlineHtml",
      "kind": "function",
-     "own": 593,
-     "size": 831
+     "own": 585,
+     "size": 874
     }
    ]
   },
@@ -3228,9 +3260,9 @@
    "name": "status",
    "import": "@mk-kit/ui/status",
    "file": "mk-kit-ui-status.mjs",
-   "raw": 33216,
-   "min": 12907,
-   "brotli": 3052,
+   "raw": 27829,
+   "min": 13497,
+   "brotli": 3095,
    "budgetKiB": null,
    "items": [
     {
@@ -3238,32 +3270,32 @@
      "kind": "directive",
      "selector": "[mkBadgeOverlay]",
      "docs": "/components/badges-avatars",
-     "own": 1150,
-     "size": 1400
+     "own": 1142,
+     "size": 1417
     },
     {
      "name": "MkEmptyState",
      "kind": "component",
      "selector": "mk-empty-state",
      "docs": "/components/empty-timeline",
-     "own": 1087,
-     "size": 6381
+     "own": 1082,
+     "size": 6435
     },
     {
      "name": "MkBadge",
      "kind": "component",
      "selector": "mk-badge",
      "docs": "/components/badges-avatars",
-     "own": 1057,
-     "size": 1304
+     "own": 1063,
+     "size": 1337
     },
     {
      "name": "MkSpinner",
      "kind": "component",
      "selector": "mk-spinner",
      "docs": "/components/loading",
-     "own": 957,
-     "size": 5902
+     "own": 953,
+     "size": 5943
     }
    ]
   },
@@ -3271,9 +3303,9 @@
    "name": "table",
    "import": "@mk-kit/ui/table",
    "file": "mk-kit-ui-table.mjs",
-   "raw": 185772,
-   "min": 78654,
-   "brotli": 16285,
+   "raw": 141983,
+   "min": 79454,
+   "brotli": 16320,
    "budgetKiB": 184,
    "items": [
     {
@@ -3281,8 +3313,8 @@
      "kind": "component",
      "selector": "mk-table",
      "docs": "/components/table",
-     "own": 13970,
-     "size": 20557
+     "own": 14012,
+     "size": 20669
     },
     {
      "name": "MkSortHeader",
@@ -3290,68 +3322,68 @@
      "selector": "[mkSortHeader]",
      "docs": "/components/sort",
      "own": 1761,
-     "size": 7006
+     "size": 7094
     },
     {
      "name": "MkTableDataSource",
      "kind": "class",
      "docs": "/components/table#data-source",
-     "own": 1504,
-     "size": 1882
+     "own": 1502,
+     "size": 1906
+    },
+    {
+     "name": "mkExportCsv",
+     "kind": "function",
+     "own": 868,
+     "size": 1177
     },
     {
      "name": "MkSort",
      "kind": "directive",
      "selector": "[mkSort]",
      "docs": "/components/sort",
-     "own": 879,
-     "size": 6103
-    },
-    {
-     "name": "mkExportCsv",
-     "kind": "function",
-     "own": 876,
-     "size": 1151
+     "own": 852,
+     "size": 6165
     },
     {
      "name": "mkToCsv",
      "kind": "function",
-     "own": 668,
-     "size": 950
+     "own": 709,
+     "size": 971
     },
     {
      "name": "mkClientFetcher",
      "kind": "function",
-     "own": 562,
-     "size": 876
+     "own": 563,
+     "size": 902
     },
     {
      "name": "mkDownloadText",
      "kind": "function",
      "own": 411,
-     "size": 689
+     "size": 717
     },
     {
      "name": "mkCompactFilters",
      "kind": "function",
-     "own": 395,
-     "size": 675
+     "own": 400,
+     "size": 708
     },
     {
      "name": "MkTableCell",
      "kind": "directive",
      "selector": "[mkTableCell]",
      "docs": "/components/table",
-     "own": 368,
-     "size": 642
+     "own": 356,
+     "size": 676
     },
     {
      "name": "MkTableRowDetail",
      "kind": "directive",
      "selector": "[mkTableRowDetail]",
      "docs": "/components/table",
-     "own": 349,
-     "size": 627
+     "own": 338,
+     "size": 652
     }
    ]
   },
@@ -3359,9 +3391,9 @@
    "name": "testing",
    "import": "@mk-kit/ui/testing",
    "file": "mk-kit-ui-testing.mjs",
-   "raw": 32753,
-   "min": 17234,
-   "brotli": 4108,
+   "raw": 22444,
+   "min": 16918,
+   "brotli": 4059,
    "budgetKiB": 40,
    "items": [
     {
@@ -3373,99 +3405,99 @@
     {
      "name": "MkSelectHarness",
      "kind": "class",
-     "own": 1671,
-     "size": 1671
+     "own": 1647,
+     "size": 1647
     },
     {
      "name": "MkTableRowHarness",
      "kind": "class",
-     "own": 1651,
-     "size": 1651
+     "own": 1638,
+     "size": 1638
     },
     {
      "name": "MkHarnessLoader",
      "kind": "class",
      "docs": "/testing",
-     "own": 1625,
-     "size": 1625
+     "own": 1634,
+     "size": 1634
     },
     {
      "name": "MkDialogHarness",
      "kind": "class",
-     "own": 1610,
-     "size": 1610
-    },
-    {
-     "name": "MkMenuHarness",
-     "kind": "class",
-     "own": 1577,
-     "size": 1577
+     "own": 1591,
+     "size": 1591
     },
     {
      "name": "MkRadioGroupHarness",
      "kind": "class",
-     "own": 1572,
-     "size": 1572
+     "own": 1558,
+     "size": 1558
+    },
+    {
+     "name": "MkMenuHarness",
+     "kind": "class",
+     "own": 1557,
+     "size": 1557
     },
     {
      "name": "MkTabsHarness",
      "kind": "class",
-     "own": 1541,
-     "size": 1541
+     "own": 1520,
+     "size": 1520
     },
     {
      "name": "MkInputHarness",
      "kind": "class",
-     "own": 1427,
-     "size": 1427
+     "own": 1408,
+     "size": 1408
     },
     {
      "name": "MkButtonHarness",
      "kind": "class",
-     "own": 1416,
-     "size": 1416
+     "own": 1402,
+     "size": 1402
     },
     {
      "name": "MkCheckboxHarness",
      "kind": "class",
-     "own": 1411,
-     "size": 1411
+     "own": 1398,
+     "size": 1398
     },
     {
      "name": "MkToastHarness",
      "kind": "class",
-     "own": 1389,
-     "size": 1389
+     "own": 1375,
+     "size": 1375
     },
     {
      "name": "MkSwitchHarness",
      "kind": "class",
-     "own": 1383,
-     "size": 1383
+     "own": 1361,
+     "size": 1361
     },
     {
      "name": "MkFormFieldHarness",
      "kind": "class",
-     "own": 1370,
-     "size": 1370
+     "own": 1350,
+     "size": 1350
     },
     {
      "name": "MkRadioHarness",
      "kind": "class",
-     "own": 1342,
-     "size": 1342
+     "own": 1321,
+     "size": 1321
     },
     {
      "name": "MkHarness",
      "kind": "class",
-     "own": 1256,
-     "size": 1256
+     "own": 1237,
+     "size": 1237
     },
     {
      "name": "MkTestElement",
      "kind": "class",
-     "own": 1114,
-     "size": 1114
+     "own": 1110,
+     "size": 1110
     },
     {
      "name": "pickBy",
@@ -3485,41 +3517,47 @@
    "name": "translate",
    "import": "@mk-kit/ui/translate",
    "file": "mk-kit-ui-translate.mjs",
-   "raw": 21018,
-   "min": 6610,
-   "brotli": 2296,
+   "raw": 12171,
+   "min": 6556,
+   "brotli": 2300,
    "budgetKiB": 24,
    "items": [
     {
      "name": "MkTranslateImports",
      "kind": "const",
-     "own": 1973,
-     "size": 1973
-    },
-    {
-     "name": "provideMkTranslate",
-     "kind": "function",
-     "own": 1963,
-     "size": 1963
+     "own": 1974,
+     "size": 1974
     },
     {
      "name": "MkTranslatePluralPipe",
      "kind": "pipe",
-     "own": 1948,
-     "size": 1948
+     "own": 1955,
+     "size": 1955
+    },
+    {
+     "name": "provideMkTranslate",
+     "kind": "function",
+     "own": 1953,
+     "size": 1953
     },
     {
      "name": "MkTranslatePipe",
      "kind": "pipe",
-     "own": 1944,
-     "size": 1944
+     "own": 1941,
+     "size": 1941
     },
     {
      "name": "MkTranslate",
      "kind": "service",
      "docs": "/components/translate",
-     "own": 1884,
-     "size": 1884
+     "own": 1878,
+     "size": 1878
+    },
+    {
+     "name": "mkUnflattenTranslations",
+     "kind": "function",
+     "own": 408,
+     "size": 408
     },
     {
      "name": "mkInterpolate",
@@ -3528,34 +3566,28 @@
      "size": 388
     },
     {
-     "name": "mkUnflattenTranslations",
-     "kind": "function",
-     "own": 374,
-     "size": 374
-    },
-    {
      "name": "mkFlattenTranslations",
      "kind": "function",
-     "own": 353,
-     "size": 353
+     "own": 360,
+     "size": 360
     },
     {
      "name": "mkHttpTranslateLoader",
      "kind": "function",
-     "own": 347,
-     "size": 347
+     "own": 348,
+     "size": 348
     },
     {
      "name": "mkStaticTranslateLoader",
      "kind": "function",
-     "own": 292,
-     "size": 292
+     "own": 289,
+     "size": 289
     },
     {
      "name": "MK_TRANSLATE_CONFIG",
      "kind": "token",
-     "own": 288,
-     "size": 288
+     "own": 285,
+     "size": 285
     }
    ]
   },
@@ -3563,9 +3595,9 @@
    "name": "translate/editor",
    "import": "@mk-kit/ui/translate/editor",
    "file": "mk-kit-ui-translate-editor.mjs",
-   "raw": 19200,
-   "min": 9624,
-   "brotli": 2575,
+   "raw": 17937,
+   "min": 9681,
+   "brotli": 2574,
    "budgetKiB": 24,
    "items": [
     {
@@ -3573,8 +3605,8 @@
      "kind": "component",
      "selector": "mk-translation-editor",
      "docs": "/components/translate",
-     "own": 2574,
-     "size": 33965
+     "own": 2573,
+     "size": 34284
     }
    ]
   },
@@ -3582,7 +3614,7 @@
    "name": "translate/server",
    "import": "@mk-kit/ui/translate/server",
    "file": "mk-kit-ui-translate-server.mjs",
-   "raw": 1979,
+   "raw": 782,
    "min": 460,
    "brotli": 302,
    "budgetKiB": 8,
