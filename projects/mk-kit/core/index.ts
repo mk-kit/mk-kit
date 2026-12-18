@@ -2,6 +2,7 @@ export * from './types';
 export * from './theme/theme.service';
 export * from './theme/accent.service';
 export * from './theme/glass-light';
+export * from './theme/glass-refraction';
 export * from './layout/breakpoint.service';
 export * from './layout/selection-lens';
 export * from './a11y/live-announcer.service';
