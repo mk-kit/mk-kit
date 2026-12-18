@@ -21,7 +21,9 @@ const LIT = '.mk-button, .mk-chip--selectable';
  * per frame, and nothing at all while another preset (or none) is active, for
  * touch, or for people who prefer reduced motion. It writes `--mk-glass-x` and
  * `--mk-glass-y` (px, from the control's top-left corner) on the control under
- * the pointer.
+ * the pointer. A press writes the same two properties at once, for touch too:
+ * with `data-mk-press="ink"` next to the preset, a button fills from the point
+ * that was pressed.
  *
  * ```ts
  * bootstrapApplication(App, { providers: [provideMkGlassLight()] });
@@ -54,10 +56,18 @@ export function provideMkGlassLight(): EnvironmentProviders {
         last = event;
         frame ||= view.requestAnimationFrame(paint);
       };
+      // A press, a finger's included, is written at once: `data-mk-press="ink"`
+      // fills the button from that point.
+      const onDown = (event: PointerEvent) => {
+        last = event;
+        paint();
+      };
 
       document.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerdown', onDown, { passive: true });
       inject(DestroyRef).onDestroy(() => {
         document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerdown', onDown);
         view.cancelAnimationFrame(frame);
       });
     }),

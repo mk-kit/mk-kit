@@ -515,6 +515,15 @@
      ]
     },
     {
+     "name": "mkLensMap",
+     "description": "The displacement map of one lens: neutral grey in the flat middle, and in the\nbezel a shift towards the middle that grows to the rim, as a convex edge of\nglass bends what is under it. Red carries x, green carries y.\n\nExported for tests; not part of the public API.",
+     "file": "projects/mk-kit/core/theme/glass-refraction.ts",
+     "kind": "function",
+     "signatures": [
+      "(width: number, height: number, radius: number, bezel: number, edge?: number): Uint8ClampedArray"
+     ]
+    },
+    {
      "name": "mkMergeI18n",
      "description": "Merges `overrides` over a complete string map — shallow for the top level,\ndeep for the `dateNames`, `blockEditor` and `validation` groups. Exported\nso locale packs and tests can build a map without providing it.",
      "file": "projects/mk-kit/core/i18n/mk-i18n.ts",
@@ -606,7 +615,7 @@
     },
     {
      "name": "mkSelectionLens",
-     "description": "Publishes where the selected item of a track sits, so a theme can slide one\nindicator from choice to choice instead of repainting the items.\n\nSets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the\ntrack's padding box) and the `data-mk-lens` attribute on the track. The\nattribute is missing while nothing is selected or the track is not laid out,\nso a theme can fall back to a static fill. Re-measured when the selection\nchanges, when the track or anything in it resizes (a longer label pushes its\nneighbours along) and when the page flips between LTR and RTL.\n\nBoth callbacks run in a reactive context; the track has to be the item's\n`offsetParent` (give it `position: relative`). Call in an injection context.\n\nUsed by `mk-button-toggle-group` and `mk-tabs`; the `glass` preset draws the\nlens.",
+     "description": "Publishes where the selected item of a track sits, so a theme can slide one\nindicator from choice to choice instead of repainting the items.\n\nSets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the\ntrack's padding box), `--mk-lens-r` and `--mk-lens-b` (px, the gap to the\ntrack's right and bottom edge) and the `data-mk-lens` attribute on the track.\nWhen the box moves, `data-mk-lens-go` says where to (`left`, `right`, `up`,\n`down`) and `data-mk-lens-beat` flips between `a` and `b`, so a theme can\nlet the front edge run ahead and restart an animation on every move. The\nattribute is missing while nothing is selected or the track is not laid out,\nso a theme can fall back to a static fill. Re-measured when the selection\nchanges, when the track or anything in it resizes (a longer label pushes its\nneighbours along) and when the page flips between LTR and RTL.\n\nBoth callbacks run in a reactive context; the track has to be the item's\n`offsetParent` (give it `position: relative`). Call in an injection context.\n\nUsed by `mk-button-toggle-group` and `mk-tabs`; the `glass` preset draws the\nlens.",
      "file": "projects/mk-kit/core/layout/selection-lens.ts",
      "kind": "function",
      "signatures": [
@@ -651,11 +660,20 @@
     },
     {
      "name": "provideMkGlassLight",
-     "description": "Pointer light for the `glass` preset: the rim of a button or a selectable\nchip brightens on the side the pointer is on. Purely decorative; without it\nthe light rests at the top edge.\n\nOne passive `pointermove` listener on the document, at most one style write\nper frame, and nothing at all while another preset (or none) is active, for\ntouch, or for people who prefer reduced motion. It writes `--mk-glass-x` and\n`--mk-glass-y` (px, from the control's top-left corner) on the control under\nthe pointer.\n\n```ts\nbootstrapApplication(App, { providers: [provideMkGlassLight()] });\n```",
+     "description": "Pointer light for the `glass` preset: the rim of a button or a selectable\nchip brightens on the side the pointer is on. Purely decorative; without it\nthe light rests at the top edge.\n\nOne passive `pointermove` listener on the document, at most one style write\nper frame, and nothing at all while another preset (or none) is active, for\ntouch, or for people who prefer reduced motion. It writes `--mk-glass-x` and\n`--mk-glass-y` (px, from the control's top-left corner) on the control under\nthe pointer. A press writes the same two properties at once, for touch too:\nwith `data-mk-press=\"ink\"` next to the preset, a button fills from the point\nthat was pressed.\n\n```ts\nbootstrapApplication(App, { providers: [provideMkGlassLight()] });\n```",
      "file": "projects/mk-kit/core/theme/glass-light.ts",
      "kind": "function",
      "signatures": [
       "(): EnvironmentProviders"
+     ]
+    },
+    {
+     "name": "provideMkGlassRefraction",
+     "description": "Refraction for the `glass` preset: while the lens of a segmented control or\nof pill tabs travels, the labels it passes over bend at its rim, as under a\ndrop of glass. Purely decorative.\n\nThe filter is on the control only while its lens moves, so text at rest is\ndrawn as sharply as ever and nothing costs anything until someone chooses\nanother segment. It bends the control's own pixels (an SVG displacement map\nthrough `filter`); no `backdrop-filter` is involved. Chromium only unless\nyou pass `{ everywhere: true }`. Nothing happens without the preset, in high contrast, or for\npeople who prefer reduced motion.\n\n```ts\nbootstrapApplication(App, { providers: [provideMkGlassRefraction()] });\n```",
+     "file": "projects/mk-kit/core/theme/glass-refraction.ts",
+     "kind": "function",
+     "signatures": [
+      "(options?: MkGlassRefractionOptions): EnvironmentProviders"
      ]
     },
     {
@@ -1482,6 +1500,20 @@
        "name": "weekdaysNarrow",
        "type": "readonly string[]",
        "description": "One/two-letter weekday names for calendar headers (7)."
+      }
+     ]
+    },
+    {
+     "name": "MkGlassRefractionOptions",
+     "description": "",
+     "file": "projects/mk-kit/core/theme/glass-refraction.ts",
+     "kind": "interface",
+     "members": [
+      {
+       "name": "everywhere",
+       "type": "boolean | undefined",
+       "description": "Run in every engine. By default only Chromium-based browsers get the\neffect: it is the one engine it has been checked in. WebKit and Gecko\nrender the same filter by the book, but until that is confirmed on real\ndevices they keep the plain lens.",
+       "optional": true
       }
      ]
     },
@@ -4678,6 +4710,29 @@
      ],
      "queries": [],
      "docs": "/components/utilities"
+    },
+    {
+     "name": "MkSelectionLens",
+     "description": "The sliding lens for your own markup: a menu of links, a segmented switch\nmade of buttons. Put it on the positioned parent of the items; the chosen\nitem is the one with `aria-current`, `aria-pressed=\"true\"`,\n`aria-selected=\"true\"` or `aria-checked=\"true\"`, so the lens follows what\nassistive technology hears. It only measures (see `mkSelectionLens`); the\n`glass` preset draws the lens for `.mk-segmented` and `.mk-lens-track`.\n\nWith `mkSelectionLensHover` the lens also goes to the item under the mouse\nor with the keyboard focus, and comes back when they leave.\n\n```html\n<nav class=\"mk-segmented\" mkSelectionLens aria-label=\"Level\">\n  <a class=\"mk-segmented__item\" routerLink=\"basic\" ariaCurrentWhenActive=\"page\">Basic</a>\n  <a class=\"mk-segmented__item\" routerLink=\"extended\" ariaCurrentWhenActive=\"page\">Extended</a>\n</nav>\n```",
+     "file": "projects/mk-kit/directives/directives/selection-lens.ts",
+     "kind": "directive",
+     "selector": "[mkSelectionLens]",
+     "selectors": [
+      "mkSelectionLens"
+     ],
+     "exportAs": "mkSelectionLens",
+     "inputs": [
+      {
+       "name": "mkSelectionLensHover",
+       "type": "boolean",
+       "description": "Follow the mouse and the keyboard focus too.",
+       "default": "false"
+      }
+     ],
+     "outputs": [],
+     "methods": [],
+     "properties": [],
+     "queries": []
     },
     {
      "name": "MkCurrencyPipe",

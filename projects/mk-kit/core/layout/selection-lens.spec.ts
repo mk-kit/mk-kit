@@ -57,6 +57,22 @@ describe('mkSelectionLens', () => {
     expect(track.style.getPropertyValue('--mk-lens-x')).toBe('3px');
   });
 
+  it('says which way the lens went, and restarts the beat on every move', async () => {
+    const { track, choose } = await setup();
+    Object.defineProperty(track, 'clientWidth', { configurable: true, value: 110 });
+    await choose('b');
+    // it appeared, it did not move
+    expect(track.hasAttribute('data-mk-lens-go')).toBe(false);
+    expect(track.style.getPropertyValue('--mk-lens-r')).toBe('3px');
+    await choose('a');
+    expect(track.getAttribute('data-mk-lens-go')).toBe('left');
+    expect(track.getAttribute('data-mk-lens-beat')).toBe('a');
+    expect(track.style.getPropertyValue('--mk-lens-r')).toBe('67px');
+    await choose('b');
+    expect(track.getAttribute('data-mk-lens-go')).toBe('right');
+    expect(track.getAttribute('data-mk-lens-beat')).toBe('b');
+  });
+
   it('re-measures when the page direction flips', async () => {
     const { track, b, choose } = await setup();
     await choose('b');
