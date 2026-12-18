@@ -22,6 +22,8 @@
  *                                    pointer is.
  *   .mk-glass, .mk-glass--thick      the material, for your own floating bars
  *                                    and panels.
+ *   .mk-glass.mk-glass--clear        clear glass over media: large, bright
+ *                                    labels only (contrast is yours to check).
  *   .mk-segmented, .mk-lens-track    the sliding lens for your own switch or
  *                                    menu, with the `mkSelectionLens` directive.
  *   <html data-mk-press="ink">       a button fills from the point that was
@@ -33,6 +35,11 @@
  * Tuning — override on the same element:
  *   --mk-glass-opacity        tint of small panels (menus, pickers, header)
  *   --mk-glass-opacity-thick  tint of large ones (dialogs, sheets, drawers)
+ *   --mk-glass-frost          0 (default) to 1: how solid the tint is. Give
+ *                             people a slider; 1 keeps the shapes, drops the
+ *                             see-through.
+ *   --mk-glass-dim            the dimming layer of .mk-glass--clear (35%)
+ *   --mk-glass-edge           height of the dissolve under the header
  *   --mk-glass-blur, --mk-glass-saturate
  *   --mk-glass-ambient-1…-4   the colour pools behind the page
  *   --mk-glass-control-radius capsules by default
@@ -84,6 +91,7 @@
     --mk-glass-spring: linear(0, 0.31 8%, 0.74 18%, 1 27%, 1.08 36%, 1.07 44%, 1.01 60%, 0.99 72%, 1);
     --mk-glass-flow: cubic-bezier(0.3, 1.25, 0.45, 1);
     --mk-glass-jelly: linear(0, 0.35 9%, 0.82 18%, 1.12 28%, 1.17 34%, 1.07 47%, 0.97 60%, 0.985 72%, 1.005 84%, 1);
+    --mk-glass-fringe: inset 1.5px 1.5px 3px rgba(150, 200, 255, 0.2), inset -1.5px -1.5px 3px rgba(255, 214, 170, 0.16);
     --mk-glass-segment-shadow: 0 1px 2px rgba(10, 14, 30, 0.1), 0 2px 8px rgba(10, 14, 30, 0.14);
     --mk-glass-gel: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 27%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.08));
     --mk-glass-gel-rim: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
@@ -974,11 +982,12 @@
       --mk-danger-text: var(--mk-glass-danger-text);
       --mk-border: var(--mk-glass-divider);
       --mk-border-subtle: var(--mk-glass-divider);
-      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity), transparent);
+      /* --mk-glass-frost: 0 is the glass as designed, 1 a solid tint. */
+      background-color: color-mix(in srgb, var(--mk-glass-tint) calc(var(--mk-glass-opacity) + (100% - var(--mk-glass-opacity)) * var(--mk-glass-frost, 0)), transparent);
       background-image: var(--mk-glass-sheen);
       -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
       backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-      box-shadow: var(--mk-glass-rim), var(--mk-shadow-lg);
+      box-shadow: var(--mk-glass-rim), var(--mk-glass-fringe), var(--mk-shadow-lg);
     }
     [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
       --mk-text-muted: var(--mk-glass-text-muted);
@@ -986,11 +995,31 @@
       --mk-danger-text: var(--mk-glass-danger-text);
       --mk-border: var(--mk-glass-divider);
       --mk-border-subtle: var(--mk-glass-divider);
-      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity-thick), transparent);
+      /* --mk-glass-frost: 0 is the glass as designed, 1 a solid tint. */
+      background-color: color-mix(in srgb, var(--mk-glass-tint) calc(var(--mk-glass-opacity-thick) + (100% - var(--mk-glass-opacity-thick)) * var(--mk-glass-frost, 0)), transparent);
       background-image: var(--mk-glass-sheen);
       -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
       backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-      box-shadow: var(--mk-glass-rim), var(--mk-shadow-xl);
+      box-shadow: var(--mk-glass-rim), var(--mk-glass-fringe), var(--mk-shadow-xl);
+    }
+    /* Clear glass, for a bar over a photo or a film: little tint, little
+       blur, and a dimming layer that keeps large, bright labels readable.
+       Not for text-heavy panels; never next to the regular material. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+      --mk-text: #ffffff;
+      --mk-text-muted: rgba(255, 255, 255, 0.84);
+      color: #ffffff;
+      background-color: color-mix(in srgb, #000000 var(--mk-glass-dim, 35%), transparent);
+      -webkit-backdrop-filter: blur(calc(var(--mk-glass-blur) * 0.35)) saturate(var(--mk-glass-saturate));
+      backdrop-filter: blur(calc(var(--mk-glass-blur) * 0.35)) saturate(var(--mk-glass-saturate));
+    }
+    /* No glass on glass: a pane inside a pane is a quiet fill. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+      background-color: color-mix(in srgb, currentColor 7%, transparent);
+      background-image: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
     }
     :where([data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass) {
       border-radius: var(--mk-radius-xl);
@@ -1019,16 +1048,31 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-color: color-mix(in srgb, var(--mk-glass-tint) var(--mk-glass-opacity), transparent);
+      /* --mk-glass-frost: 0 is the glass as designed, 1 a solid tint. */
+      background-color: color-mix(in srgb, var(--mk-glass-tint) calc(var(--mk-glass-opacity) + (100% - var(--mk-glass-opacity)) * var(--mk-glass-frost, 0)), transparent);
       background-image: var(--mk-glass-sheen);
       -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
       backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
       box-shadow: inset 0 -1px 0 var(--mk-glass-divider);
     }
+    /* The scroll edge: what leaves under the bar dissolves over a short
+       strip instead of being cut by a line. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: var(--mk-glass-edge, 1.25rem);
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      -webkit-mask-image: linear-gradient(#000, transparent);
+      mask-image: linear-gradient(#000, transparent);
+    }
     /* At the top of the page the bar has nothing to cover, so it is not
        there yet; it forms over the first few pixels of scroll. */
     @supports (animation-timeline: scroll()) {
-      [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::before {
+      [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::before,
+      [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::after {
         animation: mk-glass-header linear both;
         animation-timeline: scroll(root);
         animation-range: 0 3rem;
@@ -1092,7 +1136,16 @@
     --mk-glass-control-opacity: 100%;
   }
   [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-glass:not(.mk-glass--thick), .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *),
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::after {
+    display: none;
+  }
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    --mk-text: inherit;
+    --mk-text-muted: inherit;
+    color: inherit;
+  }
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::before,
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *),
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
     background: var(--mk-surface);
     -webkit-backdrop-filter: none;
