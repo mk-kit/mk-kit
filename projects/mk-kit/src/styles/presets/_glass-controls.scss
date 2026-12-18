@@ -210,37 +210,179 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
     box-shadow: 0 0 10px color-mix(in srgb, var(--mk-primary) 65%, transparent);
   }
 
-  /* The selected segment is one lens that slides and resizes, not a fill that
-     jumps. The components publish where it belongs (`mkSelectionLens`); until
-     they have, on the server for one, the static fill above stands in. */
-  #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list)[data-mk-lens]#{$plain} {
+  /* The selected segment is one lens that flows from choice to choice, not a
+     fill that jumps: its front edge runs ahead, the back one catches up, and
+     it is pinched on the way. The components publish where it belongs
+     (`mkSelectionLens`); until they have, on the server for one, the static
+     fill above stands in. `.mk-segmented` and `.mk-lens-track` are the same
+     lens for your own markup (the `mkSelectionLens` directive measures). */
+  #{$p} :is(.mk-segmented, .mk-lens-track)#{$plain} {
+    isolation: isolate;
+  }
+  /* The lens is placed from the track's padding box. Zero specificity: a bar
+     of yours that is fixed or sticky stays so. */
+  :where(#{$p} :is(.mk-segmented, .mk-lens-track)) {
+    position: relative;
+  }
+  #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain} {
+    --_pinch: 1 0.82;
     &::before {
       content: '';
       position: absolute;
       z-index: 0;
-      top: 0;
-      left: 0;
-      width: var(--mk-lens-w);
-      height: var(--mk-lens-h);
-      translate: var(--mk-lens-x) var(--mk-lens-y);
-      border-radius: var(--mk-glass-control-radius);
-      background-color: var(--_main, var(--mk-primary));
-      @include gel(var(--_main, var(--mk-primary)));
+      inset: var(--mk-lens-y) var(--mk-lens-r) var(--mk-lens-b) var(--mk-lens-x);
+      border-radius: var(--mk-lens-radius, var(--mk-glass-control-radius));
       pointer-events: none;
       transition:
-        translate var(--mk-duration-slow) var(--mk-ease-emphasized),
-        width var(--mk-duration-slow) var(--mk-ease-emphasized),
-        height var(--mk-duration-slow) var(--mk-ease-emphasized),
+        left var(--mk-duration-slow) var(--mk-glass-flow),
+        right var(--mk-duration-slow) var(--mk-glass-flow),
+        top var(--mk-duration-slow) var(--mk-glass-flow),
+        bottom var(--mk-duration-slow) var(--mk-glass-flow),
         scale var(--mk-duration-normal) var(--mk-glass-spring);
+    }
+    &[data-mk-lens-go='right']::before {
+      transition-duration: 0.6s, 0.3s, 0s, 0s, var(--mk-duration-normal);
+    }
+    &[data-mk-lens-go='left']::before {
+      transition-duration: 0.3s, 0.6s, 0s, 0s, var(--mk-duration-normal);
+    }
+    &[data-mk-lens-go='down']::before {
+      transition-duration: 0s, 0s, 0.6s, 0.3s, var(--mk-duration-normal);
+    }
+    &[data-mk-lens-go='up']::before {
+      transition-duration: 0s, 0s, 0.3s, 0.6s, var(--mk-duration-normal);
+    }
+    &:is([data-mk-lens-go='up'], [data-mk-lens-go='down']) {
+      --_pinch: 0.93 1;
+    }
+    &[data-mk-lens-beat='a']::before {
+      animation: mk-glass-pinch-a 0.5s ease-out;
+    }
+    &[data-mk-lens-beat='b']::before {
+      animation: mk-glass-pinch-b 0.5s ease-out;
     }
     &:active::before {
       scale: 1.03 0.94;
+    }
+  }
+  #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list)[data-mk-lens]#{$plain} {
+    &::before {
+      background-color: var(--_main, var(--mk-primary));
+      @include gel(var(--_main, var(--mk-primary)));
     }
     .mk-button-toggle--selected .mk-button-toggle__btn,
     .mk-tabs__tab--active {
       background-color: transparent;
       background-image: none;
       box-shadow: none;
+    }
+  }
+
+  /* --- Your own segmented control: a clear thumb in a recessed track ------ */
+  #{$p} .mk-segmented#{$plain} {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--mk-glass-control-radius);
+    @include well;
+  }
+  #{$p} .mk-segmented__item#{$plain} {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.375rem;
+    padding-inline: 1.125rem;
+    border: 0;
+    border-radius: var(--mk-glass-control-radius);
+    background: transparent;
+    color: var(--mk-text-muted);
+    font: inherit;
+    font-weight: var(--mk-font-weight-semibold, 600);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--mk-duration-fast) var(--mk-ease-standard),
+      scale var(--mk-duration-normal) var(--mk-glass-spring);
+    &:active {
+      scale: 0.96;
+    }
+    &:is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+      color: var(--mk-text);
+      background-color: var(--mk-glass-thumb);
+      box-shadow: var(--mk-glass-segment-shadow);
+    }
+  }
+  #{$p} .mk-segmented[data-mk-lens]#{$plain} {
+    &::before {
+      background-color: var(--mk-glass-thumb);
+      box-shadow: var(--mk-glass-segment-shadow);
+    }
+    .mk-segmented__item {
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+  /* A menu or a tab bar of yours: a tinted drop behind the current place.
+     Tune with --mk-lens-fill, --mk-lens-shadow and --mk-lens-radius. */
+  #{$p} .mk-lens-track[data-mk-lens]#{$plain}::before {
+    /* under items that are not positioned */
+    z-index: -1;
+    background: var(--mk-lens-fill, color-mix(in srgb, var(--mk-primary) 15%, transparent));
+    box-shadow: var(
+      --mk-lens-shadow,
+      inset 0 1px 1px rgba(255, 255, 255, 0.5),
+      inset 0 -1px 1px color-mix(in srgb, var(--mk-primary) 22%, transparent)
+    );
+  }
+
+  /* --- Ink: a button fills from the point that was pressed ---------------
+     Opt-in, `data-mk-press="ink"` next to the preset. The point comes from
+     `provideMkGlassLight()`; without it the ink starts in the middle. */
+  #{$p}[data-mk-press='ink'] .mk-button:not(.mk-button--link)#{$plain} {
+    --_ink: color-mix(in srgb, var(--_main) 24%, transparent);
+    --_ink-at: var(--mk-glass-x, 50%) var(--mk-glass-y, 50%);
+    background-image: radial-gradient(
+      circle at var(--_ink-at),
+      var(--_ink) calc(var(--mk-glass-ink) - 14px),
+      transparent var(--mk-glass-ink)
+    );
+    transition:
+      color var(--mk-duration-fast) var(--mk-ease-standard),
+      border-color var(--mk-duration-fast) var(--mk-ease-standard),
+      box-shadow var(--mk-duration-normal) var(--mk-ease-standard),
+      scale 0.65s var(--mk-glass-jelly),
+      --mk-glass-ink 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    &:active {
+      --mk-glass-ink: 520px;
+      scale: 1.03 0.93;
+      transition-duration: var(--mk-duration-fast), var(--mk-duration-fast), var(--mk-duration-normal), 0.12s, 0.6s;
+    }
+    @media (hover: hover) {
+      &:hover {
+        --mk-glass-ink: 520px;
+      }
+    }
+  }
+  /* A round button is too small to show where it was pressed: an off-centre
+     blot looks like a mistake. */
+  #{$p}[data-mk-press='ink'] .mk-button--icon:not(.mk-button--link)#{$plain} {
+    --_ink-at: center;
+  }
+  #{$p}[data-mk-press='ink'] .mk-button--solid:not(:disabled):not(.mk-button--disabled)#{$plain} {
+    --_ink: var(--_active);
+    background-image:
+      radial-gradient(
+        circle at var(--_ink-at),
+        var(--_ink) calc(var(--mk-glass-ink) - 14px),
+        transparent var(--mk-glass-ink)
+      ),
+      var(--mk-glass-gel);
+    &,
+    &:hover,
+    &:active {
+      background-color: var(--_main);
     }
   }
 
@@ -420,6 +562,9 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
         .mk-button-toggle__btn,
         .mk-button-toggle-group,
         .mk-tabs__list,
+        .mk-segmented,
+        .mk-segmented__item,
+        .mk-lens-track,
         .mk-tabs__indicator,
         .mk-switch__thumb,
         .mk-slider__thumb,
@@ -451,6 +596,16 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
 }
 
 @mixin keyframes {
+  @keyframes mk-glass-pinch-a {
+    40% {
+      scale: var(--_pinch);
+    }
+  }
+  @keyframes mk-glass-pinch-b {
+    40% {
+      scale: var(--_pinch);
+    }
+  }
   @keyframes mk-glass-in {
     from {
       opacity: 0;

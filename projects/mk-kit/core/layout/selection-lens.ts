@@ -5,7 +5,11 @@ import { DOCUMENT, DestroyRef, afterRenderEffect, inject } from '@angular/core';
  * indicator from choice to choice instead of repainting the items.
  *
  * Sets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the
- * track's padding box) and the `data-mk-lens` attribute on the track. The
+ * track's padding box), `--mk-lens-r` and `--mk-lens-b` (px, the gap to the
+ * track's right and bottom edge) and the `data-mk-lens` attribute on the track.
+ * When the box moves, `data-mk-lens-go` says where to (`left`, `right`, `up`,
+ * `down`) and `data-mk-lens-beat` flips between `a` and `b`, so a theme can
+ * let the front edge run ahead and restart an animation on every move. The
  * attribute is missing while nothing is selected or the track is not laid out,
  * so a theme can fall back to a static fill. Re-measured when the selection
  * changes, when the track or anything in it resizes (a longer label pushes its
@@ -25,12 +29,14 @@ export function mkSelectionLens(
   let observer: ResizeObserver | undefined;
   let direction: MutationObserver | undefined;
   let current: readonly [HTMLElement, HTMLElement | null] | undefined;
+  let last: { el: HTMLElement; x: number; y: number } | undefined;
 
   const measure = () => {
     if (!current) return;
     const [el, item] = current;
     if (!item || item.offsetWidth === 0) {
       el.removeAttribute('data-mk-lens');
+      last = undefined;
       return;
     }
     // offset*, not getBoundingClientRect: a dialog measures its content while
@@ -40,6 +46,15 @@ export function mkSelectionLens(
     el.style.setProperty('--mk-lens-y', `${y}px`);
     el.style.setProperty('--mk-lens-w', `${w}px`);
     el.style.setProperty('--mk-lens-h', `${h}px`);
+    el.style.setProperty('--mk-lens-r', `${el.clientWidth - x - w}px`);
+    el.style.setProperty('--mk-lens-b', `${el.clientHeight - y - h}px`);
+    if (last?.el === el && (last.x !== x || last.y !== y)) {
+      const go = last.x !== x ? (x > last.x ? 'right' : 'left') : y > last.y ? 'down' : 'up';
+      el.setAttribute('data-mk-lens-go', go);
+      // Two names of one animation, so each move starts it again.
+      el.setAttribute('data-mk-lens-beat', el.getAttribute('data-mk-lens-beat') === 'a' ? 'b' : 'a');
+    }
+    last = { el, x, y };
     el.setAttribute('data-mk-lens', '');
   };
 
