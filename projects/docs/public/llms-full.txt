@@ -12,7 +12,7 @@ Every component and directive below is standalone — import the class from its 
 
 ## @mk-kit/ui/core
 
-89 exports. `import { … } from '@mk-kit/ui/core';`
+92 exports. `import { … } from '@mk-kit/ui/core';`
 
 ### MkAnchoredPanel (directive)
 
@@ -422,6 +422,20 @@ True when `value` is a per-breakpoint map rather than a plain value.
 function mkIsResponsive<T>(value: MkResponsive<T>): value is Partial<Record<MkBreakpoint, T>>
 ```
 
+### mkLensMap (function)
+
+Import: `import { mkLensMap } from '@mk-kit/ui/core';`
+
+The displacement map of one lens: neutral grey in the flat middle, and in the
+bezel a shift towards the middle that grows to the rim, as a convex edge of
+glass bends what is under it. Red carries x, green carries y.
+
+Exported for tests; not part of the public API.
+
+```ts
+function mkLensMap(width: number, height: number, radius: number, bezel: number, edge?: number): Uint8ClampedArray
+```
+
 ### mkMergeI18n (function)
 
 Import: `import { mkMergeI18n } from '@mk-kit/ui/core';`
@@ -535,7 +549,11 @@ Publishes where the selected item of a track sits, so a theme can slide one
 indicator from choice to choice instead of repainting the items.
 
 Sets `--mk-lens-x`, `--mk-lens-y`, `--mk-lens-w`, `--mk-lens-h` (px, from the
-track's padding box) and the `data-mk-lens` attribute on the track. The
+track's padding box), `--mk-lens-r` and `--mk-lens-b` (px, the gap to the
+track's right and bottom edge) and the `data-mk-lens` attribute on the track.
+When the box moves, `data-mk-lens-go` says where to (`left`, `right`, `up`,
+`down`) and `data-mk-lens-beat` flips between `a` and `b`, so a theme can
+let the front edge run ahead and restart an animation on every move. The
 attribute is missing while nothing is selected or the track is not laid out,
 so a theme can fall back to a static fill. Re-measured when the selection
 changes, when the track or anything in it resizes (a longer label pushes its
@@ -633,7 +651,9 @@ One passive `pointermove` listener on the document, at most one style write
 per frame, and nothing at all while another preset (or none) is active, for
 touch, or for people who prefer reduced motion. It writes `--mk-glass-x` and
 `--mk-glass-y` (px, from the control's top-left corner) on the control under
-the pointer.
+the pointer. A press writes the same two properties at once, for touch too:
+with `data-mk-press="ink"` next to the preset, a button fills from the point
+that was pressed.
 
 ```ts
 bootstrapApplication(App, { providers: [provideMkGlassLight()] });
@@ -641,6 +661,29 @@ bootstrapApplication(App, { providers: [provideMkGlassLight()] });
 
 ```ts
 function provideMkGlassLight(): EnvironmentProviders
+```
+
+### provideMkGlassRefraction (function)
+
+Import: `import { provideMkGlassRefraction } from '@mk-kit/ui/core';`
+
+Refraction for the `glass` preset: while the lens of a segmented control or
+of pill tabs travels, the labels it passes over bend at its rim, as under a
+drop of glass. Purely decorative.
+
+The filter is on the control only while its lens moves, so text at rest is
+drawn as sharply as ever and nothing costs anything until someone chooses
+another segment. It bends the control's own pixels (an SVG displacement map
+through `filter`); no `backdrop-filter` is involved. Chromium only unless
+you pass `{ everywhere: true }`. Nothing happens without the preset, in high contrast, or for
+people who prefer reduced motion.
+
+```ts
+bootstrapApplication(App, { providers: [provideMkGlassRefraction()] });
+```
+
+```ts
+function provideMkGlassRefraction(options?: MkGlassRefractionOptions): EnvironmentProviders
 ```
 
 ### provideMkI18n (function)
@@ -1001,6 +1044,16 @@ Members:
 | `weekdays` | `readonly string[]` | Full weekday names, Sunday-first (7). |
 | `weekdaysShort` | `readonly string[]` | Abbreviated weekday names (7). |
 | `weekdaysNarrow` | `readonly string[]` | One/two-letter weekday names for calendar headers (7). |
+
+### MkGlassRefractionOptions (interface)
+
+Import: `import { MkGlassRefractionOptions } from '@mk-kit/ui/core';`
+
+Members:
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `everywhere`? | `boolean \| undefined` | Run in every engine. By default only Chromium-based browsers get the effect: it is the one engine it has been checked in. WebKit and Gecko render the same filter by the book, but until that is confirmed on real devices they keep the plain lens. |
 
 ### MkI18nStrings (interface)
 
@@ -2315,7 +2368,7 @@ Inputs:
 
 ## @mk-kit/ui/directives
 
-43 exports. `import { … } from '@mk-kit/ui/directives';`
+44 exports. `import { … } from '@mk-kit/ui/directives';`
 
 ### MkAutofocus (directive)
 
@@ -2785,6 +2838,35 @@ Properties:
 | Name | Type | Description |
 | --- | --- | --- |
 | `activeId` | `WritableSignal<string \| null>` | The id of the currently active section (`null` before the first one). |
+
+### MkSelectionLens (directive)
+
+Selector: `[mkSelectionLens]` · exportAs: `mkSelectionLens`
+
+Import: `import { MkSelectionLens } from '@mk-kit/ui/directives';`
+
+The sliding lens for your own markup: a menu of links, a segmented switch
+made of buttons. Put it on the positioned parent of the items; the chosen
+item is the one with `aria-current`, `aria-pressed="true"`,
+`aria-selected="true"` or `aria-checked="true"`, so the lens follows what
+assistive technology hears. It only measures (see `mkSelectionLens`); the
+`glass` preset draws the lens for `.mk-segmented` and `.mk-lens-track`.
+
+With `mkSelectionLensHover` the lens also goes to the item under the mouse
+or with the keyboard focus, and comes back when they leave.
+
+```html
+<nav class="mk-segmented" mkSelectionLens aria-label="Level">
+  <a class="mk-segmented__item" routerLink="basic" ariaCurrentWhenActive="page">Basic</a>
+  <a class="mk-segmented__item" routerLink="extended" ariaCurrentWhenActive="page">Extended</a>
+</nav>
+```
+
+Inputs:
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mkSelectionLensHover` | `boolean` | `false` | Follow the mouse and the keyboard focus too. |
 
 ### MkCurrencyPipe (pipe)
 

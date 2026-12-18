@@ -230,6 +230,7 @@ export const MK_SELECTORS: Readonly<Record<string, string>> = {
   'mkRepeaterRow': 'MkRepeaterRow',
   'mkRipple': 'MkRipple',
   'mkScrollspy': 'MkScrollspy',
+  'mkSelectionLens': 'MkSelectionLens',
   'mkSort': 'MkSort',
   'mkSortHeader': 'MkSortHeader',
   'mkTableCell': 'MkTableCell',

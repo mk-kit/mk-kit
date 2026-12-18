@@ -4,6 +4,45 @@ All notable changes to **`@mk-kit/ui`** (published as `@mkornas/ui` up to
 0.33.0). The format follows [Keep a Changelog](https://keepachangelog.com/);
 versions are published to npm on `v*` tags. Dates are ISO-8601.
 
+## [Unreleased]
+
+### Added
+
+- **`glass` preset: the lens is liquid.** The selection of
+  `mk-button-toggle-group` and pill `mk-tabs` flows to the next choice: its
+  front edge runs ahead, the back one catches up, and it is pinched on the way.
+  `mkSelectionLens()` now also publishes `--mk-lens-r`, `--mk-lens-b`,
+  `data-mk-lens-go` and `data-mk-lens-beat`.
+- **`[mkSelectionLens]`** (`@mk-kit/ui/directives`) — the same lens for your own
+  markup. The chosen item is the one with `aria-current`, `aria-pressed`,
+  `aria-selected` or `aria-checked`; `mkSelectionLensHover` lets it follow the
+  mouse and the keyboard focus.
+- **`.mk-segmented` / `.mk-segmented__item`** — a segmented switch of plain
+  links or buttons: a clear thumb in a recessed track. **`.mk-lens-track`** — a
+  tinted drop behind the current place of a menu or a tab bar
+  (`--mk-lens-fill`, `--mk-lens-shadow`, `--mk-lens-radius`). Both while the
+  `glass` preset is on.
+- **`data-mk-press="ink"`** next to the preset — a button fills from the point
+  that was pressed and gives like jelly. `provideMkGlassLight()` now writes the
+  position on a press too, a finger's included.
+- **`provideMkGlassRefraction()`** (`@mk-kit/ui/core`) — while a lens travels,
+  the labels under its rim bend as under a drop of glass. The filter is on the
+  control only during the move. Chromium only until it is checked on WebKit and
+  Gecko (`{ everywhere: true }` to try); off for reduced motion and high
+  contrast.
+- **`--mk-glass-frost`** (0 to 1) — how solid the tint of every pane is, for a
+  "less transparency" slider of your own.
+- **`.mk-glass.mk-glass--clear`** — clear glass with a dimming layer
+  (`--mk-glass-dim`), for a bar over a photo or a film. Large, bright labels
+  only; its contrast is not covered by the suite.
+
+### Changed
+
+- `glass`: a pane inside a pane is a quiet fill, not glass on glass.
+- `glass`: what scrolls under the app-shell header dissolves over a short strip
+  (`--mk-glass-edge`) instead of being cut by a line.
+- `glass`: floating panels have a faint cool and warm edge (`--mk-glass-fringe`).
+
 ## [0.62.0] — 2026-12-17
 
 ### Added
