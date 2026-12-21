@@ -49,6 +49,7 @@ const PAIRS: ReadonlyArray<{ text: string; bg: string; where: string }> = [
   { text: 'text-muted', bg: 'bg', where: 'mk-heatmap legend labels' },
   { text: 'text-muted', bg: 'surface', where: 'mk-heatmap axis labels, muted copy' },
   { text: 'primary-subtle-text', bg: 'primary-subtle', where: 'docs sidebar active link' },
+  { text: 'primary-subtle-text', bg: 'code-bg', where: 'keywords in mk-code' },
   { text: 'text', bg: 'surface-2', where: 'mk-heatmap zero-intensity cell values' },
 ];
 
@@ -134,6 +135,15 @@ describe('preset "glass" text on the material (WCAG AA over any backdrop)', () =
     expect(glassCss).not.toMatch(/not \(prefers-reduced-transparency/);
   });
 
+  it('makes panels solid for prefers-reduced-transparency, and never hides them', () => {
+    const block = glassCss.slice(glassCss.lastIndexOf('(prefers-reduced-transparency: reduce)'));
+    const rules = [...block.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const forMenus = rules.filter(([, selector]) => selector.includes('.mk-menu__panel'));
+    expect(forMenus).toHaveLength(1);
+    expect(forMenus[0][2]).toContain('background: var(--mk-surface)');
+    expect(forMenus[0][2]).not.toContain('display');
+  });
+
   it('keeps the sheen of a filled control out of the band its label sits in', () => {
     // White light over a tone lowers the contrast of a white label.
     const lit = [...value('glass-gel', 'light').matchAll(/rgba\(255, 255, 255, 0\) (\d+)%/g)].map((m) => +m[1]);
@@ -157,6 +167,37 @@ describe('preset "glass" text on the material (WCAG AA over any backdrop)', () =
         });
       }
     }
+    for (const text of ['text', 'glass-text-muted']) {
+      it(`${theme}: --mk-${text} in a field recessed into a pane`, () => {
+        const [, r, g, b, alpha] = /rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/.exec(value('glass-field', theme))!;
+        const fill = [r, g, b].map(Number) as unknown as MkRgb;
+        const pane = parseFloat(value('glass-opacity', theme)) / 100;
+        for (const backdrop of [BLACK, WHITE]) {
+          const glass = over(token('glass-tint', theme, glassCss), pane, backdrop);
+          expect(
+            mkContrastRatio(token(text, theme, glassCss), over(fill, Number(alpha), glass)),
+          ).toBeGreaterThanOrEqual(AA);
+        }
+      });
+    }
+    for (const text of ['text', 'glass-text-muted', 'primary-subtle-text', 'info', 'success-subtle-text', 'warning-subtle-text', 'danger-text']) {
+      it(`${theme}: --mk-${text} in code on a pane`, () => {
+        const [, r, g, b, alpha] = /rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/.exec(value('glass-code', theme))!;
+        const fill = [r, g, b].map(Number) as unknown as MkRgb;
+        const ink = token(text, theme, glassCss);
+        const pane = parseFloat(value('glass-opacity', theme)) / 100;
+        for (const backdrop of [BLACK, WHITE]) {
+          const glass = over(token('glass-tint', theme, glassCss), pane, backdrop);
+          expect(mkContrastRatio(ink, over(fill, Number(alpha), glass))).toBeGreaterThanOrEqual(AA);
+        }
+      });
+    }
+    it(`${theme}: --mk-text-inverse on a tooltip and a snackbar`, () => {
+      for (const backdrop of [BLACK, WHITE]) {
+        const fill = over(token('surface-inverse', theme, glassCss), 0.84, backdrop);
+        expect(mkContrastRatio(token('text-inverse', theme, glassCss), fill)).toBeGreaterThanOrEqual(AA);
+      }
+    });
     const POOLS = ['glass-ambient-1', 'glass-ambient-2', 'glass-ambient-3', 'glass-ambient-4'];
     for (const pool of POOLS) {
       for (const text of ['text-subtle', 'danger-text', 'primary-subtle-text']) {

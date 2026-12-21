@@ -57,7 +57,7 @@
 .mk-event-calendar__weekdays,
 .mk-event-calendar__week {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .mk-event-calendar__weekday {

@@ -10,6 +10,7 @@ import {
   output,
 } from '@angular/core';
 import { MK_I18N } from '@mk-kit/ui/core';
+import { mkEstimateLabelPx } from './chart-labels';
 import { mkChartAutoWidth } from './chart-autowidth';
 import { mkChartTapPin } from './chart-tap-pin';
 import {
@@ -23,6 +24,8 @@ import {
 } from './chart-utils';
 
 const MARGIN = { top: 14, right: 16, bottom: 30, left: 44 };
+/** Least room between two category labels, px. */
+const LABEL_GAP = 12;
 
 /** Closed path filling between an upper (`top`) and lower (`bottom`) line. */
 function stackedAreaPath(
@@ -115,6 +118,15 @@ export class MkLineChart {
     w: Math.max(this.drawWidth() - MARGIN.left - MARGIN.right, 1),
     h: Math.max(this.height() - MARGIN.top - MARGIN.bottom, 1),
   }));
+
+  /** Show every Nth category label, so that neighbours never run into each other. */
+  protected readonly labelStep = computed(() => {
+    const cats = this.categories();
+    if (cats.length < 2) return 1;
+    const widest = Math.max(...cats.map(mkEstimateLabelPx));
+    const pitch = this.plot().w / (cats.length - 1);
+    return Math.max(1, Math.ceil((widest + LABEL_GAP) / pitch));
+  });
 
   protected readonly colors = computed(() =>
     this.series().map((s, i) => s.color ?? mkChartColor(i)),

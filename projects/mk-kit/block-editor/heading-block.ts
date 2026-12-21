@@ -76,7 +76,7 @@ const LEVELS = [1, 2, 3, 4] as const;
         font-weight: var(--mk-font-weight-semibold);
         cursor: pointer;
       }
-      .mk-heading-block__level:hover {
+      .mk-heading-block__level:not(.mk-heading-block__level--active):hover {
         background: var(--mk-hover-overlay);
       }
       .mk-heading-block__level--active {

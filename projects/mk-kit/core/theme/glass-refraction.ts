@@ -16,7 +16,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const MARGIN = 24;
 /** A move is over when the lens has stood still for this many frames; no move lasts longer than the limit. */
 const STILL_FRAMES = 4;
-const LIMIT_MS = 1200;
+const LIMIT_MS = 4000;
 
 /**
  * The displacement map of one lens: neutral grey in the flat middle, and in the
@@ -160,7 +160,15 @@ export function provideMkGlassRefraction(options: MkGlassRefractionOptions = {})
           const top = parseFloat(lens.top);
           const width = track.clientWidth - left - parseFloat(lens.right);
           const height = track.clientHeight - top - parseFloat(lens.bottom);
-          return { x: left + track.clientLeft, y: top + track.clientTop, width, height };
+          // The lens is pinched on its way. A map of its full box would bend the
+          // outline of the lens itself.
+          const [sx, sy = sx] = lens.scale === 'none' || !lens.scale ? [1] : lens.scale.split(' ').map(Number);
+          return {
+            x: left + track.clientLeft + (width * (1 - sx)) / 2,
+            y: top + track.clientTop + (height * (1 - sy)) / 2,
+            width: width * sx,
+            height: height * sy,
+          };
         };
         const first = box();
         if (!(first.width > 0 && first.height > 0) || lens.content === 'none') return;
@@ -213,8 +221,15 @@ export function provideMkGlassRefraction(options: MkGlassRefractionOptions = {})
               scale: bezel,
               xChannelSelector: 'R',
               yChannelSelector: 'G',
+              result: 'bent',
             }),
           );
+          // The map moves whole pixels. A hair of blur, under the lens only,
+          // takes the steps off the bent strokes.
+          next.appendChild(el('feGaussianBlur', { in: 'bent', stdDeviation: 0.4, ...at, result: 'soft' }));
+          const out = next.appendChild(el('feMerge', {}));
+          out.appendChild(el('feMergeNode', { in: 'bent' }));
+          out.appendChild(el('feMergeNode', { in: 'soft' }));
           defs!.appendChild(next);
           track.style.filter = `url(#${next.id})`;
           filter?.remove();
@@ -235,7 +250,7 @@ export function provideMkGlassRefraction(options: MkGlassRefractionOptions = {})
           if (!track.isConnected) return stop();
           const at = box();
           const moved =
-            Math.abs(at.x - last.x) + Math.abs(at.y - last.y) + Math.abs(at.width - last.width) > 0.05;
+            Math.abs(at.x - last.x) + Math.abs(at.y - last.y) + Math.abs(at.width - last.width) + Math.abs(at.height - last.height) > 0.05;
           stillFor = moved ? 0 : stillFor + 1;
           if (stillFor >= STILL_FRAMES || view.performance.now() - started > LIMIT_MS) return stop();
           if (moved || !filter) draw(at);

@@ -48,6 +48,10 @@
  *   --mk-glass-blur, --mk-glass-saturate
  *   --mk-glass-ambient-1…-4   the colour pools behind the page
  *   --mk-glass-control-radius capsules by default
+ *   --mk-glass-spring         easing of what gives under the pointer
+ *   --mk-glass-flow, --mk-glass-flow-lead, --mk-glass-flow-trail
+ *                             easing of the travelling lens, and how long its
+ *                             front and its back edge take
  * The default opacities are the point where text on glass still clears WCAG
  * AA over ANY backdrop, pure black and pure white included
  * (`contrast-smoke.spec.ts` does the maths). Lower them only when you control
@@ -99,6 +103,9 @@ $glass-static: (
      height, keeps the plain tone underneath. */
   /* The lens on its way: it overshoots a little, like a drop. */
   'glass-flow': 'cubic-bezier(0.3, 1.25, 0.45, 1)',
+  /* Its front edge arrives first, the back one catches up. */
+  'glass-flow-lead': 300ms,
+  'glass-flow-trail': 600ms,
   'glass-jelly':
     'linear(0, 0.35 9%, 0.82 18%, 1.12 28%, 1.17 34%, 1.07 47%, 0.97 60%, 0.985 72%, 1.005 84%, 1)',
   /* A cool and a warm edge, as light split by the rim. Faint on purpose. */
@@ -207,6 +214,8 @@ $glass-light: (
   'glass-control-rim':
     'inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(20, 24, 40, 0.1)',
   'glass-thumb': '#ffffff',
+  'glass-field': 'rgba(255, 255, 255, 0.5)',
+  'glass-code': 'rgba(240, 243, 248, 0.9)',
   'glass-well': 'rgba(20, 24, 40, 0.08)',
   'glass-well-rim':
     'inset 0 1px 2px rgba(20, 24, 40, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.6)',
@@ -304,6 +313,8 @@ $glass-dark: (
   'glass-control-rim':
     'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4)',
   'glass-thumb': '#3d465c',
+  'glass-field': 'rgba(0, 0, 0, 0.26)',
+  'glass-code': 'rgba(30, 34, 46, 0.9)',
   'glass-well': 'rgba(255, 255, 255, 0.1)',
   'glass-well-rim':
     'inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08)',
@@ -336,6 +347,8 @@ $plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-prese
   --mk-danger-text: var(--mk-glass-danger-text);
   --mk-border: var(--mk-glass-divider);
   --mk-border-subtle: var(--mk-glass-divider);
+  --mk-chart-axis: var(--mk-glass-text-muted);
+  --mk-chart-grid: var(--mk-glass-divider);
 }
 
 @mixin optics($opacity) {
@@ -410,7 +423,13 @@ $plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-prese
            Not for text-heavy panels; never next to the regular material. */
         #{$preset} .mk-glass.mk-glass--clear#{$plain} {
           --mk-text: #ffffff;
-          --mk-text-muted: rgba(255, 255, 255, 0.84);
+          --mk-text-muted: rgba(255, 255, 255, 0.92);
+          /* A switch on clear glass: a bright thumb with a dark label. */
+          --mk-glass-thumb: rgba(255, 255, 255, 0.92);
+          --mk-glass-thumb-text: #14161d;
+          --mk-glass-well: rgba(0, 0, 0, 0.18);
+          /* The light theme's sheen is half white: too much under white labels. */
+          background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%);
           color: #ffffff;
           background-color: color-mix(in srgb, #000000 var(--mk-glass-dim, 35%), transparent);
           -webkit-backdrop-filter: blur(calc(var(--mk-glass-blur) * 0.35)) saturate(var(--mk-glass-saturate));
@@ -433,6 +452,42 @@ $plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-prese
         #{$preset} :is(#{$panels}, #{$sheets})#{$plain} :is(#{$clear}) {
           background-color: transparent;
           box-shadow: none;
+        }
+
+        /* A table or a calendar on a pane shows the pane, not a sheet of its
+           own. Headers and cells that stay put while the rest scrolls under
+           them keep their fill. */
+        #{$preset} :is(.mk-glass, #{$sheets})#{$plain} {
+          .mk-table__table,
+          .mk-event-calendar,
+          .mk-event-calendar__cell--outside,
+          .mk-event-calendar__timegrid-head,
+          .mk-table:not(.mk-table--sticky) .mk-table__th:not(.mk-table__th--pinned) {
+            background-color: transparent;
+          }
+          .mk-table__scroll,
+          .mk-event-calendar {
+            border-color: transparent;
+          }
+          .mk-table:not(.mk-table--stacked) .mk-table__body .mk-table__row:not(.mk-table__row--selected):hover .mk-table__td:not(.mk-table__td--pinned) {
+            background-color: var(--mk-hover-overlay);
+          }
+          .mk-table:not(.mk-table--stacked) .mk-table__body .mk-table__row--selected .mk-table__td:not(.mk-table__td--pinned) {
+            background-color: color-mix(in srgb, var(--mk-primary) 16%, transparent);
+            color: var(--mk-text);
+          }
+          /* Rows as cards: the card carries the colour, not each line in it. */
+          .mk-table--stacked .mk-table__body .mk-table__row .mk-table__td.mk-table__td {
+            background-color: transparent;
+            color: var(--mk-text);
+          }
+          .mk-table--stacked .mk-table__row {
+            background-color: var(--mk-glass-field);
+            box-shadow: none;
+          }
+          .mk-table--stacked .mk-table__row--selected {
+            background-color: color-mix(in srgb, var(--mk-primary) 16%, transparent);
+          }
         }
 
         /* The header hosts menus and popovers of its own. A filter on the
@@ -499,15 +554,18 @@ $plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-prese
       #{$preset} {
         --mk-glass-control-opacity: 100%;
       }
-      #{$preset} :is(#{$panels}, #{$sheets})#{$plain},
       #{$preset} .mk-app-shell__header#{$plain}::after {
         display: none;
       }
       #{$preset} .mk-glass.mk-glass--clear#{$plain} {
         --mk-text: inherit;
         --mk-text-muted: inherit;
+        --mk-glass-thumb: inherit;
+        --mk-glass-thumb-text: inherit;
+        --mk-glass-well: inherit;
         color: inherit;
       }
+      #{$preset} :is(#{$panels}, #{$sheets})#{$plain},
       #{$preset} .mk-app-shell__header#{$plain}::before,
       #{$preset} .mk-glass.mk-glass--clear#{$plain},
       #{$preset} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {

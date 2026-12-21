@@ -65,12 +65,12 @@
 /* ---- Inline ------------------------------------------------------ */
 
 .mk-markdown a {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 .mk-markdown a:hover {
-  color: var(--mk-primary-hover, var(--mk-primary));
+  color: var(--mk-text);
 }
 
 .mk-markdown code {
@@ -121,7 +121,7 @@
   color: var(--mk-warning);
 }
 .mk-markdown .mk-tok-kw {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
   font-weight: var(--mk-font-weight-medium);
 }
 .mk-markdown .mk-tok-punc {

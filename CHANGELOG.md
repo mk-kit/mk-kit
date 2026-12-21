@@ -36,8 +36,53 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
   (`--mk-glass-dim`), for a bar over a photo or a film. Large, bright labels
   only; its contrast is not covered by the suite.
 
+- **`--mk-glass-flow-lead`, `--mk-glass-flow-trail`** — how long the front and
+  the back edge of the travelling lens take.
+- **`glass`: data and forms on a pane.** Inside `.mk-glass` (put it on an
+  `mk-card` too) a table and an event calendar show the pane instead of a sheet
+  of their own, fields are recessed into it (`--mk-glass-field`), and chart axes
+  take the text colours of the glass.
+- **`glass`: the rest of the components on a pane.** Accordion, neutral alert, chat, kanban,
+  listbox, transfer list, stat card, stepper, file upload, query builder, org chart and
+  others let the pane show through inside `.mk-glass`; so do the password, phone, postal
+  code, tax id, one-time code and colour fields. The block editor, chat window, media
+  gallery, image cropper and splitter follow. Code, diffs, JSON and logs keep most of
+  their fill (`--mk-glass-code`) so their colours stay readable. Carousel buttons, gallery
+  actions and chart tooltips are drops of glass; tooltips and snackbars are dark glass.
+  QR codes stay solid, for the scanners.
+- **Docs: glass is the default style of the site**, with a Glass / Classic switch on the
+  home page and in the Appearance menu. The library itself still ships without a preset.
+- **Docs: a [Liquid glass example](https://mk-kit.dev/examples/liquid-glass)** — a poster
+  wall, a dashboard and six working forms on glass, over eight moving backgrounds, with controls that tune the springs and the
+  material and print the tokens. It also tries out bending the page behind a pane (Chromium
+  only, not part of the library yet). The home page has a small version.
+
+### Fixed
+
+- `mk-rating`: the stars have the size they were meant to have (18, 24 and 32px). They were
+  13px in every size unless the page made buttons inherit the font.
+- Contrast in the dark theme: the active `mk-tabs` tab, links in `mk-markdown`, keywords in
+  `mk-code`, `mk-code-editor` and `mk-markdown`, cyan in `mk-log-viewer` (both themes).
+- Block editor: the chosen heading level and list style stay readable under the mouse.
+- `mk-avatar-group`: avatars overlap less, so initials are not covered.
+- `mk-otp`: the cells narrow in a tight container instead of being cut off.
+- `mk-line-chart`: category labels thin out instead of running into each other
+  (a month of days in a card).
+- `mk-event-calendar`: the month grid fits a narrow container; long titles are cut
+  short instead of pushing days out of view.
+- Focus trap: a closing palette, dialog or drawer no longer takes the focus back
+  from the surface that was opened in its place.
+- `mk-drawer`: Escape closes it also after the focused control was disabled or
+  removed.
+- `glass`: `.mk-segmented` on `.mk-glass--clear` had a white label on a white
+  thumb in the light theme.
+- `provideMkGlassRefraction()`: the outline of the lens stays smooth while it is
+  pinched on its way.
+
 ### Changed
 
+- `.mk-segmented`: its sizes and layout have zero specificity, so a class of
+  yours can change them.
 - `glass`: a pane inside a pane is a quiet fill, not glass on glass.
 - `glass`: what scrolls under the app-shell header dissolves over a short strip
   (`--mk-glass-edge`) instead of being cut by a line.

@@ -51,7 +51,7 @@
   @include mk.focus-ring;
 }
 .mk-log-viewer__tool--active {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
   border-color: var(--mk-primary);
 }
 
@@ -182,7 +182,7 @@
 }
 .mk-ansi--fg-cyan,
 .mk-ansi--fg-bright-cyan {
-  color: var(--mk-chart-6);
+  color: color-mix(in srgb, var(--mk-chart-6) 65%, var(--mk-text));
 }
 .mk-ansi--fg-white,
 .mk-ansi--fg-bright-white {

@@ -14,6 +14,13 @@
 
 /* Text fields and everything that looks like one. */
 $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field';
+$more-fields: '.mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex';
+/* In-flow components with a surface of their own. */
+$tiles: '.mk-accordion, .mk-alert, .mk-block-editor, .mk-block-renderer, .mk-chat, .mk-chat-message, .mk-form-error-summary, .mk-image-cropper, .mk-media-gallery, .mk-mini-date, .mk-toolbar--bordered, .mk-file-upload, .mk-image, .mk-inline-edit, .mk-kanban, .mk-listbox, .mk-markdown, .mk-numeric-keypad, .mk-org-chart, .mk-phone-input, .mk-profile-card, .mk-progress-bar, .mk-prompt-box, .mk-query-group, .mk-repeater, .mk-rich-text, .mk-signature-pad, .mk-stat-card, .mk-stepper, .mk-transfer-list';
+/* Code keeps most of its fill: its colours are tuned for it. */
+$code: '.mk-code, .mk-code-editor, .mk-diff, .mk-json-viewer, .mk-log-viewer';
+/* Small controls that lie over pictures and other content. */
+$floats: '.mk-carousel__arrow, .mk-carousel__playpause, .mk-media-gallery__actions, .mk-chart__tooltip';
 
 /// The drop shadow + inner rim of a filled, tone-coloured control.
 @mixin gel($tone: var(--_main)) {
@@ -241,25 +248,25 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
         scale var(--mk-duration-normal) var(--mk-glass-spring);
     }
     &[data-mk-lens-go='right']::before {
-      transition-duration: 0.6s, 0.3s, 0s, 0s, var(--mk-duration-normal);
+      transition-duration: var(--mk-glass-flow-trail), var(--mk-glass-flow-lead), 0s, 0s, var(--mk-duration-normal);
     }
     &[data-mk-lens-go='left']::before {
-      transition-duration: 0.3s, 0.6s, 0s, 0s, var(--mk-duration-normal);
+      transition-duration: var(--mk-glass-flow-lead), var(--mk-glass-flow-trail), 0s, 0s, var(--mk-duration-normal);
     }
     &[data-mk-lens-go='down']::before {
-      transition-duration: 0s, 0s, 0.6s, 0.3s, var(--mk-duration-normal);
+      transition-duration: 0s, 0s, var(--mk-glass-flow-trail), var(--mk-glass-flow-lead), var(--mk-duration-normal);
     }
     &[data-mk-lens-go='up']::before {
-      transition-duration: 0s, 0s, 0.3s, 0.6s, var(--mk-duration-normal);
+      transition-duration: 0s, 0s, var(--mk-glass-flow-lead), var(--mk-glass-flow-trail), var(--mk-duration-normal);
     }
     &:is([data-mk-lens-go='up'], [data-mk-lens-go='down']) {
       --_pinch: 0.93 1;
     }
     &[data-mk-lens-beat='a']::before {
-      animation: mk-glass-pinch-a 0.5s ease-out;
+      animation: mk-glass-pinch-a var(--mk-glass-flow-trail) ease-out;
     }
     &[data-mk-lens-beat='b']::before {
-      animation: mk-glass-pinch-b 0.5s ease-out;
+      animation: mk-glass-pinch-b var(--mk-glass-flow-trail) ease-out;
     }
     &:active::before {
       scale: 1.03 0.94;
@@ -279,27 +286,33 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
   }
 
   /* --- Your own segmented control: a clear thumb in a recessed track ------ */
-  #{$p} .mk-segmented#{$plain} {
+  /* Sizes and layout have zero specificity: a dock of yours can be taller,
+     stack an icon over the label, or fold. */
+  :where(#{$p} .mk-segmented) {
     display: inline-flex;
     padding: 3px;
-    border-radius: var(--mk-glass-control-radius);
-    @include well;
   }
-  #{$p} .mk-segmented__item#{$plain} {
-    position: relative;
-    z-index: 1;
+  :where(#{$p} .mk-segmented__item) {
     display: inline-flex;
     flex: 1 1 auto;
     align-items: center;
     justify-content: center;
     min-height: 2.375rem;
     padding-inline: 1.125rem;
+    font: inherit;
+    font-weight: var(--mk-font-weight-semibold, 600);
+  }
+  #{$p} .mk-segmented#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+    @include well;
+  }
+  #{$p} .mk-segmented__item#{$plain} {
+    position: relative;
+    z-index: 1;
     border: 0;
     border-radius: var(--mk-glass-control-radius);
     background: transparent;
     color: var(--mk-text-muted);
-    font: inherit;
-    font-weight: var(--mk-font-weight-semibold, 600);
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -309,7 +322,7 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
       scale: 0.96;
     }
     &:is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
-      color: var(--mk-text);
+      color: var(--mk-glass-thumb-text, var(--mk-text));
       background-color: var(--mk-glass-thumb);
       box-shadow: var(--mk-glass-segment-shadow);
     }
@@ -537,6 +550,80 @@ $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigge
     &:focus-within {
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-focus-ring) 20%, transparent);
     }
+  }
+
+  /* On a pane a field is a recess in the glass, not a sheet laid on it. */
+  #{$p} .mk-glass#{$plain} {
+    :is(#{$fields}, #{$more-fields}):not(:disabled, [aria-disabled='true']) {
+      background-color: var(--mk-glass-field);
+      border-color: var(--mk-glass-divider);
+      &:not(:focus-within) {
+        box-shadow: var(--mk-glass-well-rim);
+      }
+    }
+    :is(#{$tiles}) {
+      --mk-surface: var(--mk-glass-field);
+      --mk-surface-2: color-mix(in srgb, currentColor 7%, transparent);
+      --mk-surface-3: color-mix(in srgb, currentColor 14%, transparent);
+    }
+    .mk-chat {
+      --mk-bg: transparent;
+    }
+    :is(#{$code}) {
+      --mk-code-bg: var(--mk-glass-code);
+      --mk-surface: var(--mk-glass-code);
+      --mk-surface-2: color-mix(in srgb, currentColor 5%, transparent);
+      --mk-success: var(--mk-success-subtle-text);
+    }
+    .mk-ansi--fg-yellow,
+    .mk-ansi--fg-bright-yellow,
+    .mk-tok-num,
+    .mk-json-viewer__value--boolean {
+      color: var(--mk-warning-subtle-text);
+    }
+    /* What is lifted over its neighbours, or lies on a picture, has to hide them. */
+    :is(.mk-drag--lifted, .mk-avatar-group, .mk-media-gallery__check-box) {
+      --mk-surface: var(--mk-glass-tint);
+      --mk-surface-2: var(--mk-glass-tint);
+      --mk-surface-3: color-mix(in srgb, var(--mk-text) 14%, var(--mk-glass-tint));
+    }
+    /* No ring in the colour of a sheet that is not there. */
+    .mk-timeline-item:not(.mk-timeline-item--icon) .mk-timeline-item__dot {
+      box-shadow: none;
+    }
+    .mk-splitter__grip {
+      background-color: var(--mk-text-muted);
+    }
+    /* The knob of the zoom slider. */
+    .mk-image-cropper__range {
+      --mk-surface: white;
+    }
+    .mk-number-input__btn:not(:disabled) {
+      background-color: transparent;
+      &:hover {
+        background-color: var(--mk-hover-overlay);
+      }
+    }
+  }
+
+  /* --- Drops of glass over pictures ---------------------------------------- */
+  #{$p} :is(#{$floats})#{$plain} {
+    background-color: color-mix(in srgb, var(--mk-glass-tint) 80%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(var(--mk-glass-saturate));
+    backdrop-filter: blur(10px) saturate(var(--mk-glass-saturate));
+  }
+  #{$p} :is(.mk-carousel__arrow, .mk-carousel__playpause)#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-glass-rim), var(--mk-shadow-sm);
+    &:hover {
+      background-color: var(--mk-glass-tint);
+    }
+  }
+  /* Dark glass for the short messages that turn the colours around. */
+  #{$p} :is(.mk-tooltip, .mk-snackbar)#{$plain} {
+    background-color: color-mix(in srgb, var(--mk-surface-inverse) 84%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(var(--mk-glass-saturate));
+    backdrop-filter: blur(12px) saturate(var(--mk-glass-saturate));
   }
 
   /* --- Panels grow out of what opened them -------------------------------- */

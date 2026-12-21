@@ -61,8 +61,9 @@
   cursor: not-allowed;
 }
 
+/* The text twin of the colour: --mk-primary itself is a fill, too dim on dark. */
 .mk-tabs__tab--active {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
 }
 
 /* Line variant: rounded top, sliding underline */

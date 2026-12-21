@@ -1,4 +1,7 @@
 /* Text fields and everything that looks like one. */
+/* In-flow components with a surface of their own. */
+/* Code keeps most of its fill: its colours are tuned for it. */
+/* Small controls that lie over pictures and other content. */
 /* =========================================================================
  * Glass — a "liquid glass" preset
  * -------------------------------------------------------------------------
@@ -43,6 +46,10 @@
  *   --mk-glass-blur, --mk-glass-saturate
  *   --mk-glass-ambient-1…-4   the colour pools behind the page
  *   --mk-glass-control-radius capsules by default
+ *   --mk-glass-spring         easing of what gives under the pointer
+ *   --mk-glass-flow, --mk-glass-flow-lead, --mk-glass-flow-trail
+ *                             easing of the travelling lens, and how long its
+ *                             front and its back edge take
  * The default opacities are the point where text on glass still clears WCAG
  * AA over ANY backdrop, pure black and pure white included
  * (`contrast-smoke.spec.ts` does the maths). Lower them only when you control
@@ -90,6 +97,8 @@
     --mk-glass-control-opacity: 70%;
     --mk-glass-spring: linear(0, 0.31 8%, 0.74 18%, 1 27%, 1.08 36%, 1.07 44%, 1.01 60%, 0.99 72%, 1);
     --mk-glass-flow: cubic-bezier(0.3, 1.25, 0.45, 1);
+    --mk-glass-flow-lead: 300ms;
+    --mk-glass-flow-trail: 600ms;
     --mk-glass-jelly: linear(0, 0.35 9%, 0.82 18%, 1.12 28%, 1.17 34%, 1.07 47%, 0.97 60%, 0.985 72%, 1.005 84%, 1);
     --mk-glass-fringe: inset 1.5px 1.5px 3px rgba(150, 200, 255, 0.2), inset -1.5px -1.5px 3px rgba(255, 214, 170, 0.16);
     --mk-glass-segment-shadow: 0 1px 2px rgba(10, 14, 30, 0.1), 0 2px 8px rgba(10, 14, 30, 0.14);
@@ -171,6 +180,8 @@
     --mk-glass-ambient-4: #fbd7e6;
     --mk-glass-control-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(20, 24, 40, 0.1);
     --mk-glass-thumb: #ffffff;
+    --mk-glass-field: rgba(255, 255, 255, 0.5);
+    --mk-glass-code: rgba(240, 243, 248, 0.9);
     --mk-glass-well: rgba(20, 24, 40, 0.08);
     --mk-glass-well-rim: inset 0 1px 2px rgba(20, 24, 40, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
   }
@@ -254,6 +265,8 @@
     --mk-glass-ambient-4: #3f1733;
     --mk-glass-control-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
     --mk-glass-thumb: #3d465c;
+    --mk-glass-field: rgba(0, 0, 0, 0.26);
+    --mk-glass-code: rgba(30, 34, 46, 0.9);
     --mk-glass-well: rgba(255, 255, 255, 0.1);
     --mk-glass-well-rim: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   }
@@ -337,6 +350,8 @@
     --mk-glass-ambient-4: #3f1733;
     --mk-glass-control-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
     --mk-glass-thumb: #3d465c;
+    --mk-glass-field: rgba(0, 0, 0, 0.26);
+    --mk-glass-code: rgba(30, 34, 46, 0.9);
     --mk-glass-well: rgba(255, 255, 255, 0.1);
     --mk-glass-well-rim: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   }
@@ -579,25 +594,25 @@
     transition: left var(--mk-duration-slow) var(--mk-glass-flow), right var(--mk-duration-slow) var(--mk-glass-flow), top var(--mk-duration-slow) var(--mk-glass-flow), bottom var(--mk-duration-slow) var(--mk-glass-flow), scale var(--mk-duration-normal) var(--mk-glass-spring);
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-go=right]::before {
-    transition-duration: 0.6s, 0.3s, 0s, 0s, var(--mk-duration-normal);
+    transition-duration: var(--mk-glass-flow-trail), var(--mk-glass-flow-lead), 0s, 0s, var(--mk-duration-normal);
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-go=left]::before {
-    transition-duration: 0.3s, 0.6s, 0s, 0s, var(--mk-duration-normal);
+    transition-duration: var(--mk-glass-flow-lead), var(--mk-glass-flow-trail), 0s, 0s, var(--mk-duration-normal);
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-go=down]::before {
-    transition-duration: 0s, 0s, 0.6s, 0.3s, var(--mk-duration-normal);
+    transition-duration: 0s, 0s, var(--mk-glass-flow-trail), var(--mk-glass-flow-lead), var(--mk-duration-normal);
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-go=up]::before {
-    transition-duration: 0s, 0s, 0.3s, 0.6s, var(--mk-duration-normal);
+    transition-duration: 0s, 0s, var(--mk-glass-flow-lead), var(--mk-glass-flow-trail), var(--mk-duration-normal);
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *):is([data-mk-lens-go=up], [data-mk-lens-go=down]) {
     --_pinch: 0.93 1;
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-beat=a]::before {
-    animation: mk-glass-pinch-a 0.5s ease-out;
+    animation: mk-glass-pinch-a var(--mk-glass-flow-trail) ease-out;
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)[data-mk-lens-beat=b]::before {
-    animation: mk-glass-pinch-b 0.5s ease-out;
+    animation: mk-glass-pinch-b var(--mk-glass-flow-trail) ease-out;
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *):active::before {
     scale: 1.03 0.94;
@@ -614,9 +629,23 @@
     box-shadow: none;
   }
   /* --- Your own segmented control: a clear thumb in a recessed track ------ */
-  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+  /* Sizes and layout have zero specificity: a dock of yours can be taller,
+     stack an icon over the label, or fold. */
+  :where([data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented) {
     display: inline-flex;
     padding: 3px;
+  }
+  :where([data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented__item) {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.375rem;
+    padding-inline: 1.125rem;
+    font: inherit;
+    font-weight: var(--mk-font-weight-semibold, 600);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
     border-radius: var(--mk-glass-control-radius);
     background-color: var(--mk-glass-well);
     box-shadow: var(--mk-glass-well-rim);
@@ -624,18 +653,10 @@
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented__item:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
     position: relative;
     z-index: 1;
-    display: inline-flex;
-    flex: 1 1 auto;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.375rem;
-    padding-inline: 1.125rem;
     border: 0;
     border-radius: var(--mk-glass-control-radius);
     background: transparent;
     color: var(--mk-text-muted);
-    font: inherit;
-    font-weight: var(--mk-font-weight-semibold, 600);
     text-decoration: none;
     cursor: pointer;
     transition: color var(--mk-duration-fast) var(--mk-ease-standard), scale var(--mk-duration-normal) var(--mk-glass-spring);
@@ -644,7 +665,7 @@
     scale: 0.96;
   }
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-segmented__item:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *):is([aria-current]:not([aria-current=false]), [aria-pressed=true], [aria-selected=true], [aria-checked=true]) {
-    color: var(--mk-text);
+    color: var(--mk-glass-thumb-text, var(--mk-text));
     background-color: var(--mk-glass-thumb);
     box-shadow: var(--mk-glass-segment-shadow);
   }
@@ -875,6 +896,82 @@
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *):focus-within {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-focus-ring) 20%, transparent);
   }
+  /* On a pane a field is a recess in the glass, not a sheet laid on it. */
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex):not(:disabled, [aria-disabled=true]) {
+    background-color: var(--mk-glass-field);
+    border-color: var(--mk-glass-divider);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex):not(:disabled, [aria-disabled=true]):not(:focus-within) {
+    box-shadow: var(--mk-glass-well-rim);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) :is(.mk-accordion, .mk-alert, .mk-block-editor, .mk-block-renderer, .mk-chat, .mk-chat-message, .mk-form-error-summary, .mk-image-cropper, .mk-media-gallery, .mk-mini-date, .mk-toolbar--bordered, .mk-file-upload, .mk-image, .mk-inline-edit, .mk-kanban, .mk-listbox, .mk-markdown, .mk-numeric-keypad, .mk-org-chart, .mk-phone-input, .mk-profile-card, .mk-progress-bar, .mk-prompt-box, .mk-query-group, .mk-repeater, .mk-rich-text, .mk-signature-pad, .mk-stat-card, .mk-stepper, .mk-transfer-list) {
+    --mk-surface: var(--mk-glass-field);
+    --mk-surface-2: color-mix(in srgb, currentColor 7%, transparent);
+    --mk-surface-3: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-chat {
+    --mk-bg: transparent;
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) :is(.mk-code, .mk-code-editor, .mk-diff, .mk-json-viewer, .mk-log-viewer) {
+    --mk-code-bg: var(--mk-glass-code);
+    --mk-surface: var(--mk-glass-code);
+    --mk-surface-2: color-mix(in srgb, currentColor 5%, transparent);
+    --mk-success: var(--mk-success-subtle-text);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-ansi--fg-yellow,
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-ansi--fg-bright-yellow,
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-tok-num,
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-json-viewer__value--boolean {
+    color: var(--mk-warning-subtle-text);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    /* What is lifted over its neighbours, or lies on a picture, has to hide them. */
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) :is(.mk-drag--lifted, .mk-avatar-group, .mk-media-gallery__check-box) {
+    --mk-surface: var(--mk-glass-tint);
+    --mk-surface-2: var(--mk-glass-tint);
+    --mk-surface-3: color-mix(in srgb, var(--mk-text) 14%, var(--mk-glass-tint));
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    /* No ring in the colour of a sheet that is not there. */
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-timeline-item:not(.mk-timeline-item--icon) .mk-timeline-item__dot {
+    box-shadow: none;
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-splitter__grip {
+    background-color: var(--mk-text-muted);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    /* The knob of the zoom slider. */
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-image-cropper__range {
+    --mk-surface: white;
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-number-input__btn:not(:disabled) {
+    background-color: transparent;
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-number-input__btn:not(:disabled):hover {
+    background-color: var(--mk-hover-overlay);
+  }
+  /* --- Drops of glass over pictures ---------------------------------------- */
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-carousel__arrow, .mk-carousel__playpause, .mk-media-gallery__actions, .mk-chart__tooltip):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    background-color: color-mix(in srgb, var(--mk-glass-tint) 80%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(var(--mk-glass-saturate));
+    backdrop-filter: blur(10px) saturate(var(--mk-glass-saturate));
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-carousel__arrow, .mk-carousel__playpause):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-glass-rim), var(--mk-shadow-sm);
+  }
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-carousel__arrow, .mk-carousel__playpause):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *):hover {
+    background-color: var(--mk-glass-tint);
+  }
+  /* Dark glass for the short messages that turn the colours around. */
+  [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-tooltip, .mk-snackbar):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+    background-color: color-mix(in srgb, var(--mk-surface-inverse) 84%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(var(--mk-glass-saturate));
+    backdrop-filter: blur(12px) saturate(var(--mk-glass-saturate));
+  }
   /* --- Panels grow out of what opened them -------------------------------- */
   [data-mk-preset=glass][data-mk-preset=glass][data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel:not(.mk-menu__panel--submenu), .mk-popover__panel, .mk-hovercard__panel, .mk-app-switcher__panel, .mk-notification-center__panel, .mk-select__list):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
     transform-origin: top;
@@ -982,6 +1079,8 @@
       --mk-danger-text: var(--mk-glass-danger-text);
       --mk-border: var(--mk-glass-divider);
       --mk-border-subtle: var(--mk-glass-divider);
+      --mk-chart-axis: var(--mk-glass-text-muted);
+      --mk-chart-grid: var(--mk-glass-divider);
       /* --mk-glass-frost: 0 is the glass as designed, 1 a solid tint. */
       background-color: color-mix(in srgb, var(--mk-glass-tint) calc(var(--mk-glass-opacity) + (100% - var(--mk-glass-opacity)) * var(--mk-glass-frost, 0)), transparent);
       background-image: var(--mk-glass-sheen);
@@ -995,6 +1094,8 @@
       --mk-danger-text: var(--mk-glass-danger-text);
       --mk-border: var(--mk-glass-divider);
       --mk-border-subtle: var(--mk-glass-divider);
+      --mk-chart-axis: var(--mk-glass-text-muted);
+      --mk-chart-grid: var(--mk-glass-divider);
       /* --mk-glass-frost: 0 is the glass as designed, 1 a solid tint. */
       background-color: color-mix(in srgb, var(--mk-glass-tint) calc(var(--mk-glass-opacity-thick) + (100% - var(--mk-glass-opacity-thick)) * var(--mk-glass-frost, 0)), transparent);
       background-image: var(--mk-glass-sheen);
@@ -1007,7 +1108,13 @@
        Not for text-heavy panels; never next to the regular material. */
     [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
       --mk-text: #ffffff;
-      --mk-text-muted: rgba(255, 255, 255, 0.84);
+      --mk-text-muted: rgba(255, 255, 255, 0.92);
+      /* A switch on clear glass: a bright thumb with a dark label. */
+      --mk-glass-thumb: rgba(255, 255, 255, 0.92);
+      --mk-glass-thumb-text: #14161d;
+      --mk-glass-well: rgba(0, 0, 0, 0.18);
+      /* The light theme's sheen is half white: too much under white labels. */
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%);
       color: #ffffff;
       background-color: color-mix(in srgb, #000000 var(--mk-glass-dim, 35%), transparent);
       -webkit-backdrop-filter: blur(calc(var(--mk-glass-blur) * 0.35)) saturate(var(--mk-glass-saturate));
@@ -1028,6 +1135,41 @@
       background-color: transparent;
       box-shadow: none;
     }
+    /* A table or a calendar on a pane shows the pane, not a sheet of its
+       own. Headers and cells that stay put while the rest scrolls under
+       them keep their fill. */
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table__table,
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-event-calendar,
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-event-calendar__cell--outside,
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-event-calendar__timegrid-head,
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table:not(.mk-table--sticky) .mk-table__th:not(.mk-table__th--pinned) {
+      background-color: transparent;
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table__scroll,
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-event-calendar {
+      border-color: transparent;
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table:not(.mk-table--stacked) .mk-table__body .mk-table__row:not(.mk-table__row--selected):hover .mk-table__td:not(.mk-table__td--pinned) {
+      background-color: var(--mk-hover-overlay);
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table:not(.mk-table--stacked) .mk-table__body .mk-table__row--selected .mk-table__td:not(.mk-table__td--pinned) {
+      background-color: color-mix(in srgb, var(--mk-primary) 16%, transparent);
+      color: var(--mk-text);
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
+      /* Rows as cards: the card carries the colour, not each line in it. */
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table--stacked .mk-table__body .mk-table__row .mk-table__td.mk-table__td {
+      background-color: transparent;
+      color: var(--mk-text);
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table--stacked .mk-table__row {
+      background-color: var(--mk-glass-field);
+      box-shadow: none;
+    }
+    [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-glass, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) .mk-table--stacked .mk-table__row--selected {
+      background-color: color-mix(in srgb, var(--mk-primary) 16%, transparent);
+    }
     /* The header hosts menus and popovers of its own. A filter on the
        header itself would become their backdrop root and their containing
        block, so it goes on a pseudo-element behind the content. */
@@ -1037,6 +1179,8 @@
       --mk-danger-text: var(--mk-glass-danger-text);
       --mk-border: var(--mk-glass-divider);
       --mk-border-subtle: var(--mk-glass-divider);
+      --mk-chart-axis: var(--mk-glass-text-muted);
+      --mk-chart-grid: var(--mk-glass-divider);
       background: none;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -1135,15 +1279,18 @@
   [data-mk-preset=glass]:not([data-mk-contrast=high]) {
     --mk-glass-control-opacity: 100%;
   }
-  [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-glass:not(.mk-glass--thick), .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *),
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::after {
     display: none;
   }
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {
     --mk-text: inherit;
     --mk-text-muted: inherit;
+    --mk-glass-thumb: inherit;
+    --mk-glass-thumb-text: inherit;
+    --mk-glass-well: inherit;
     color: inherit;
   }
+  [data-mk-preset=glass]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-glass:not(.mk-glass--thick), .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick):not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *),
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *)::before,
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-glass.mk-glass--clear:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *),
   [data-mk-preset=glass]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not(:is([data-mk-contrast=high], [data-mk-preset]:not([data-mk-preset=glass])) *) {

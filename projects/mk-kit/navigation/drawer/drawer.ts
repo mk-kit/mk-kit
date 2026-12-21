@@ -50,6 +50,7 @@ export type MkDrawerSide = 'start' | 'end' | 'top' | 'bottom';
     '[attr.data-side]': 'side()',
     '[attr.inert]': "open() ? null : ''",
     '(keydown.escape)': 'onEscape($event)',
+    '(document:keydown.escape)': 'onLostEscape($event)',
   },
 })
 export class MkDrawer {
@@ -135,6 +136,14 @@ export class MkDrawer {
 
   protected onBackdrop(): void {
     if (this.closeOnBackdrop()) this.close();
+  }
+
+  /**
+   * The key goes to `<body>` when the control that had the focus is gone or
+   * disabled ("Delete" after it did its job). The drawer still has to close.
+   */
+  protected onLostEscape(event: Event): void {
+    if (event.target === this.document.body && !event.defaultPrevented) this.onEscape(event);
   }
 
   protected onEscape(event: Event): void {
