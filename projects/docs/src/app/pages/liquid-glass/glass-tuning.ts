@@ -1,6 +1,7 @@
 import { Injectable, computed, signal, type WritableSignal } from '@angular/core';
 import type { Backdrop } from './glass-backdrop';
 import type { LensOptions } from './lens';
+import { Look } from './look';
 import { springEasing } from './spring';
 
 export type Character = 'preset' | 'calm' | 'lively' | 'own';
@@ -31,7 +32,10 @@ const CHARACTERS = {
 
 /** What the workbench below the stage changes, and the tokens that come out of it. */
 @Injectable()
-export class GlassTuning {
+export class GlassTuning extends Look {
+  readonly preset = 'glass';
+  readonly panel = 'mk-glass';
+  readonly float = 'mk-glass';
   readonly character = signal<Character>('preset');
   /** What lies under the dashboard and the forms. */
   readonly backdrop = signal<Backdrop>('paint');

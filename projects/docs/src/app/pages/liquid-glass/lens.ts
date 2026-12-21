@@ -49,7 +49,7 @@ export function canBend(view: Window): boolean {
  */
 @Directive({ selector: '[docsLens]' })
 export class DocsLens {
-  readonly docsLens = input.required<LensOptions>();
+  readonly docsLens = input.required<LensOptions | null>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);
@@ -72,9 +72,9 @@ export class DocsLens {
     });
   }
 
-  private draw(options: LensOptions, { w, h }: { w: number; h: number }): void {
+  private draw(options: LensOptions | null, { w, h }: { w: number; h: number }): void {
     const { style } = this.host;
-    if (!(options.depth > 0) || w < 8 || h < 8) {
+    if (!options || !(options.depth > 0) || w < 8 || h < 8) {
       style.removeProperty('backdrop-filter');
       this.svg?.remove();
       this.svg = undefined;

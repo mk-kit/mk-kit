@@ -44,7 +44,7 @@ import {
 import { MkMask } from '@mk-kit/ui/directives';
 import { GlassBackdrop } from './glass-backdrop';
 import { PresetOverlays } from '../../shared/preset-overlays';
-import { GlassTuning } from './glass-tuning';
+import { DocsPane, Look } from './look';
 import { SendButton, type Sending } from './send-button';
 import { followQuarterSpeed } from './slow-motion';
 
@@ -54,6 +54,7 @@ const CODE = '246810';
 @Component({
   selector: 'docs-glass-forms',
   imports: [
+    DocsPane,
     GlassBackdrop,
     MkButton,
     MkButtonToggle,
@@ -90,7 +91,7 @@ const CODE = '246810';
 })
 export class GlassForms {
   protected readonly theme = inject(MkThemeService);
-  protected readonly tuning = inject(GlassTuning);
+  protected readonly look = inject(Look);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly make = inject(NonNullableFormBuilder);
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
@@ -187,7 +188,7 @@ export class GlassForms {
 
   constructor() {
     const overlays = inject(PresetOverlays);
-    effect(() => overlays.dress(this.theme.isHighContrast() ? null : 'glass', this.tuning.tokens()));
+    effect(() => overlays.dress(this.theme.isHighContrast() ? null : this.look.preset, this.look.tokens()));
     effect(() => {
       const name = this.account.controls.name;
       if (this.joining()) name.enable();

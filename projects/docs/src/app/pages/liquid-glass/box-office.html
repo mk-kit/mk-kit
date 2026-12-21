@@ -2,12 +2,14 @@
   #stage
   class="office"
   role="group"
-  aria-label="Box office, a glass dashboard demo"
-  [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'"
-  [attr.data-mk-press]="tuning.ink() ? 'ink' : null"
-  [style]="tuning.tokens()"
+  [attr.aria-label]="'Box office, a dashboard demo in ' + look.preset"
+  [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset"
+  [attr.data-mk-press]="look.ink() ? 'ink' : null"
+  [style]="look.tokens()"
 >
-  <docs-glass-backdrop [kind]="tuning.backdrop()" [playing]="tuning.playing()" />
+  @if (look.backdrop(); as kind) {
+    <docs-glass-backdrop [kind]="kind" [playing]="look.playing()" />
+  }
   <div #page class="page" tabindex="-1">
     @switch (office.view()) {
       @case ('Overview') { <docs-office-overview /> }
@@ -17,7 +19,7 @@
     }
   </div>
 
-  <header class="top mk-glass">
+  <header docsPane class="top">
     @for (view of [office.view()]; track view) {
       <p class="top__title">{{ view }}</p>
     }
@@ -34,7 +36,7 @@
     </mk-menu>
   </header>
 
-  <nav class="rail mk-glass" aria-label="Box office">
+  <nav docsPane class="rail" aria-label="Box office">
     <div class="rail__track mk-lens-track" mkSelectionLens>
       @for (item of views; track item.name) {
         <button
@@ -55,7 +57,7 @@
 </div>
 
 <!-- Beside the stage, not in it: these cover the whole window. -->
-<div [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'" [style]="tuning.tokens()">
+<div [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset" [style]="look.tokens()">
   <mk-command-palette placeholder="A view, an order or an action" [hotkey]="false" [commands]="commands()" [(open)]="finding" />
   <mk-drawer size="23rem" [heading]="shownOrder()?.id ?? ''" [open]="!!office.opened()" (openChange)="$event || office.opened.set(null)">
     @if (shownOrder(); as order) {

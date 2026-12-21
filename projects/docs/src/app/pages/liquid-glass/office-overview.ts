@@ -26,10 +26,12 @@ import { CREW, HOURS, RUSH, TONIGHT, WEEKDAYS } from './box-office-data';
 import { BoxOffice, type Range, count, euro } from './box-office-store';
 import { DocsPoster, POSTERS } from './posters';
 import { RollingNumber } from './rolling-number';
+import { DocsPane } from './look';
 
 @Component({
   selector: 'docs-office-overview',
   imports: [
+    DocsPane,
     DocsPoster,
     MkAlert,
     MkAvatar,
@@ -55,7 +57,7 @@ import { RollingNumber } from './rolling-number';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="head mk-glass">
+    <div docsPane class="head">
       <mk-button-toggle-group aria-label="Period" [value]="office.range()" (valueChange)="pick($event)">
         <mk-button-toggle [value]="7">7 days</mk-button-toggle>
         <mk-button-toggle [value]="30">30 days</mk-button-toggle>
@@ -81,7 +83,7 @@ import { RollingNumber } from './rolling-number';
 
     <div class="grid">
       @for (tile of office.tiles(); track tile.label) {
-        <mk-card role="region" class="mk-glass card card--third card--in" [style.--i]="$index" [attr.aria-label]="tile.label">
+        <mk-card role="region" docsPane class="card card--third card--in" [style.--i]="$index" [attr.aria-label]="tile.label">
           <div class="tile">
           <p class="quiet">{{ tile.label }}</p>
           <docs-rolling-number class="tile__value" [value]="tile.value" />
@@ -97,7 +99,7 @@ import { RollingNumber } from './rolling-number';
         </mk-card>
       }
 
-      <mk-card role="region" aria-label="Tickets per day" class="mk-glass card card--two-thirds card--in" style="--i: 3">
+      <mk-card role="region" aria-label="Tickets per day" docsPane class="card card--two-thirds card--in" style="--i: 3">
         <h3 class="title">Tickets per day</h3>
         @if (office.loading()) {
           <mk-skeleton shape="rect" height="236px" />
@@ -115,7 +117,7 @@ import { RollingNumber } from './rolling-number';
         }
       </mk-card>
 
-      <mk-card role="region" aria-label="Tonight" class="mk-glass card card--third card--in" style="--i: 4">
+      <mk-card role="region" aria-label="Tonight" docsPane class="card card--third card--in" style="--i: 4">
         <h3 class="title">Tonight</h3>
         <ul class="shows">
           @for (show of tonight; track show.posterId) {
@@ -144,7 +146,7 @@ import { RollingNumber } from './rolling-number';
         </div>
       </mk-card>
 
-      <mk-card role="region" aria-label="Sell at the door" class="mk-glass card card--third card--in" style="--i: 5">
+      <mk-card role="region" aria-label="Sell at the door" docsPane class="card card--third card--in" style="--i: 5">
         <h3 class="title">Sell at the door</h3>
         <div class="sell">
           <mk-form-field label="Event">
@@ -159,7 +161,7 @@ import { RollingNumber } from './rolling-number';
         </div>
       </mk-card>
 
-      <mk-card role="region" aria-label="Best sellers" class="mk-glass card card--third card--in" style="--i: 6">
+      <mk-card role="region" aria-label="Best sellers" docsPane class="card card--third card--in" style="--i: 6">
         <h3 class="title">Best sellers</h3>
         <ol class="best">
           @for (row of office.best(); track row.poster.id) {
@@ -177,7 +179,7 @@ import { RollingNumber } from './rolling-number';
         </ol>
       </mk-card>
 
-      <mk-card role="region" aria-label="Today" class="mk-glass card card--third card--in" style="--i: 7">
+      <mk-card role="region" aria-label="Today" docsPane class="card card--third card--in" style="--i: 7">
         <h3 class="title">Today</h3>
         <mk-timeline>
           <mk-timeline-item tone="success" heading="Doors open for Tram 9" time="17:30" />
@@ -187,7 +189,7 @@ import { RollingNumber } from './rolling-number';
         </mk-timeline>
       </mk-card>
 
-      <mk-card role="region" aria-label="Ticket types" class="mk-glass card card--third card--in" style="--i: 8">
+      <mk-card role="region" aria-label="Ticket types" docsPane class="card card--third card--in" style="--i: 8">
         <h3 class="title">Ticket types</h3>
         @if (office.loading()) {
           <mk-skeleton shape="rect" height="236px" />
@@ -203,7 +205,7 @@ import { RollingNumber } from './rolling-number';
         }
       </mk-card>
 
-      <mk-card role="region" aria-label="When people buy" class="mk-glass card card--two-thirds card--in" style="--i: 9">
+      <mk-card role="region" aria-label="When people buy" docsPane class="card card--two-thirds card--in" style="--i: 9">
         <h3 class="title">When people buy</h3>
         <mk-heatmap label="Tickets sold by weekday and hour" accent="var(--film)" [xLabels]="hours" [yLabels]="weekdays" [data]="rush" />
       </mk-card>

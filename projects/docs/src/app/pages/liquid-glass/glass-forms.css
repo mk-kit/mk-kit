@@ -202,6 +202,10 @@
   }
 }
 
+.forms[data-mk-preset='emboss'] {
+  background: var(--mk-surface);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grow,
   .plastic__side {

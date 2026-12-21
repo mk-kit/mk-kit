@@ -1,110 +1,39 @@
-.stage {
-  position: relative;
-  /* above the "On this page" rail, which overlaps wide content */
-  z-index: 1;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--mk-space-8);
-  margin-block: var(--mk-space-6) var(--mk-space-10);
-  padding: var(--mk-space-8);
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-3) var(--mk-space-5);
+}
+.bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-6) var(--mk-space-10);
+  margin-block: var(--mk-space-6);
+  padding: var(--mk-space-6);
   border-radius: 32px;
   background: var(--mk-surface);
   color: var(--mk-text);
 }
-.lamp {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mk-space-6) var(--mk-space-8);
-}
-.lamp__side {
+.knobs {
   display: grid;
   flex: 1 1 14rem;
-  justify-items: start;
-  gap: var(--mk-space-4);
-}
-.lamp__side:last-child {
-  flex-grow: 0;
-}
-.desk {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--mk-space-8);
-}
-.desk__main {
-  grid-column: 1 / -1;
-}
-.stack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: var(--mk-space-5);
 }
-.head,
-.row,
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mk-space-3) var(--mk-space-4);
-}
-.head {
-  justify-content: space-between;
-}
-.title {
+.hint {
   margin: 0;
-  font-size: var(--mk-font-size-lg);
-  font-weight: var(--mk-font-weight-bold);
-  letter-spacing: var(--mk-letter-spacing-tight);
-  line-height: 1.3;
 }
-.quiet {
-  margin: 0;
+.knob {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--mk-space-1) var(--mk-space-3);
   color: var(--mk-text-muted);
-  line-height: 1.4;
+  font-size: var(--mk-font-size-sm);
 }
-/* On a phone the cues scroll sideways; the padding leaves room for shadows. */
-.cues {
-  overflow-x: auto;
-  margin: calc(-1 * var(--mk-space-2));
-  padding: var(--mk-space-2);
+.knob mk-slider {
+  grid-column: 1 / -1;
 }
-.faders {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mk-space-5) var(--mk-space-8);
-}
-.line {
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--mk-space-3);
-  width: 100%;
-}
-.line output {
-  min-width: 2ch;
+output {
+  color: var(--mk-text);
   font-variant-numeric: tabular-nums;
-  text-align: end;
-}
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mk-space-3);
-}
-mk-code {
-  margin-block: var(--mk-space-4);
-}
-@container (max-width: 40rem) {
-  .desk,
-  .faders,
-  .pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 40rem) {
-  .stage {
-    padding: var(--mk-space-4);
-    gap: var(--mk-space-6);
-  }
 }

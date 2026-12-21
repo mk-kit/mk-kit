@@ -2,11 +2,11 @@
   #stage
   class="stage"
   role="group"
-  aria-label="Poster wall, a glass demo"
-  [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'"
-  [attr.data-mk-press]="tuning.ink() ? 'ink' : null"
+  [attr.aria-label]="'Poster wall, a demo in ' + look.preset"
+  [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset"
+  [attr.data-mk-press]="look.ink() ? 'ink' : null"
   [class.stage--dim]="!lit()"
-  [style]="tuning.tokens()"
+  [style]="look.tokens()"
   [style.--wall]="active().wall"
 >
   <div #wall class="wall">
@@ -31,11 +31,12 @@
     }
   </div>
 
-  <aside class="guide mk-glass" aria-label="Chosen poster">
+  <aside docsPane="float" class="guide" aria-label="Chosen poster">
     <div class="guide__head">
       @for (poster of [active()]; track poster.id) {
         <div class="guide__text">
-          <p class="guide__title" [attr.aria-label]="poster.title">
+          <p class="guide__title">
+            <span class="mk-visually-hidden">{{ poster.title }}</span>
             @for (letter of poster.title.split(''); track $index) {
               <span aria-hidden="true" class="letter" [style.--i]="$index">{{ letter }}</span>
             }
@@ -67,19 +68,19 @@
 
     <div class="guide__more">
       <mk-switch size="sm" [(checked)]="lit">Wall light</mk-switch>
-      @if (canBend) {
+      @if (canBend && look.loupe()) {
         <mk-switch size="sm" [(checked)]="loupeOn">Loupe</mk-switch>
       }
     </div>
   </aside>
 
-  @if (canBend && loupeOn() && tuning.loupe().depth && !theme.isHighContrast()) {
+  @if (canBend && loupeOn() && look.loupe()?.depth && !theme.isHighContrast()) {
     <button
       type="button"
       class="loupe"
       animate.enter="loupe--in"
       aria-label="Loupe. Drag it, or move it with the arrow keys"
-      [docsLens]="tuning.loupe()"
+      [docsLens]="look.loupe()"
       [class.loupe--held]="held()"
       [style.left.%]="loupe().x * 100"
       [style.top.%]="loupe().y * 100"
@@ -93,7 +94,7 @@
   }
 
   <div class="dock" [class.dock--search]="searching()">
-    <div class="pane mk-glass mk-glass--clear" [docsLens]="tuning.pane()">
+    <div class="pane" docsPane="float" [class.mk-glass--clear]="look.preset === 'glass'" [docsLens]="look.pane()">
       <div class="mk-segmented places" mkSelectionLens role="group" aria-label="Show">
         @for (p of places; track p.name) {
           <button
@@ -111,7 +112,7 @@
       </div>
     </div>
 
-    <div class="pane finder mk-glass mk-glass--clear" role="search" [docsLens]="tuning.pane()" (keydown.escape)="searching() && closeSearch()">
+    <div class="pane finder" docsPane="float" [class.mk-glass--clear]="look.preset === 'glass'" role="search" [docsLens]="look.pane()" (keydown.escape)="searching() && closeSearch()">
       <button
         #finder
         type="button"

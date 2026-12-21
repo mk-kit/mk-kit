@@ -392,6 +392,49 @@
   }
 }
 
+/* --- on a sheet: the posters are let into it, the chosen one is pressed in -- */
+.stage[data-mk-preset='emboss'] {
+  background: var(--mk-surface);
+  .poster {
+    padding: 0.875rem;
+    border-radius: 26px;
+    background: var(--mk-surface);
+    box-shadow: var(--mk-emboss-raise-3);
+    transition: box-shadow var(--mk-duration-normal) var(--mk-ease-standard);
+  }
+  .poster[aria-pressed='true'] {
+    translate: none;
+    background: var(--mk-primary-subtle);
+    box-shadow: var(--mk-emboss-press-2);
+  }
+  .poster docs-poster {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: none;
+    animation: none;
+  }
+  .poster:focus-visible,
+  .finder:has(.finder__field:focus-visible) {
+    outline-color: var(--mk-focus-ring);
+  }
+  .wall {
+    mask-image: linear-gradient(90deg, transparent, #000 2.5rem calc(100% - 2.5rem), transparent);
+  }
+  &.stage--dim .wall {
+    filter: saturate(0.5) brightness(0.8);
+  }
+  .nothing {
+    color: var(--mk-text);
+  }
+  .guide,
+  .pane {
+    background-color: var(--mk-emboss-float);
+  }
+  .pane {
+    color: var(--mk-text);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage *,
   .stage {

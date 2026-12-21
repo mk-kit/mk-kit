@@ -1,113 +1,68 @@
 <div class="docs-page docs-container">
   <h1>Emboss</h1>
   <p class="docs-lead">
-    Every control here is pushed out of one sheet, or pressed into it, and one lamp lights them all.
-    It is the <a routerLink="/theming"><code class="docs-inline">emboss</code> preset</a> with stock mk-kit controls.
-    Turn the lamp and watch the shadows follow.
+    A poster wall, the dashboard of its box office and a set of forms, all pressed out of one sheet. They are built
+    with the <a routerLink="/theming" fragment="presets"><code class="docs-inline">emboss</code> preset</a> and stock
+    mk-kit controls. Try them, then turn the lamp that lights them.
   </p>
 
   <h2 class="mk-visually-hidden">Try it</h2>
-  <div
-    class="stage"
-    role="group"
-    aria-label="Lighting desk, an emboss demo"
-    [attr.data-mk-preset]="theme.isHighContrast() ? null : 'emboss'"
-    [style]="tokens()"
-  >
-    <div class="lamp">
-      <docs-dial label="Lamp" [(value)]="lamp" />
-      <div class="lamp__side">
-        <p class="title">The lamp</p>
-        <p class="quiet">Drag the knob. Light comes from where the dot is.</p>
-        <label class="line"><span>Depth</span><mk-slider aria-label="Depth" [min]="0" [max]="200" [step]="10" [(value)]="depth" /></label>
-      </div>
-      <div class="lamp__side">
-        <mk-switch [checked]="theme.isDark()" (checkedChange)="theme.setTheme($event ? 'dark' : 'light')">Dark sheet</mk-switch>
-        <button mkButton variant="soft" tone="neutral" (click)="lamp.set(315); depth.set(100)">Back to the start</button>
+  <mk-button-toggle-group aria-label="Scene" [value]="scene()" (valueChange)="pickScene($event)">
+    <mk-button-toggle value="wall">Poster wall</mk-button-toggle>
+    <mk-button-toggle value="dashboard">Dashboard</mk-button-toggle>
+    <mk-button-toggle value="forms">Forms</mk-button-toggle>
+  </mk-button-toggle-group>
+
+  @if (scene() === 'wall') {
+    <docs-glass-stage />
+  } @else if (scene() === 'forms') {
+    <docs-glass-forms />
+  } @else {
+    <docs-box-office />
+  }
+
+  <section aria-labelledby="tune-title">
+    <h2 id="tune-title">Tune it</h2>
+    <div class="row">
+      @if (scene() !== 'forms') {
+        <button mkButton variant="outline" tone="neutral" [disabled]="touring()" (click)="tour()">
+          Play the {{ scene() === 'wall' ? 'dock' : 'menu' }}
+        </button>
+      }
+      <button mkButton variant="outline" tone="neutral" (click)="tuning.reset()">As shipped</button>
+      <mk-switch [(checked)]="tuning.slow">Quarter speed</mk-switch>
+      <mk-switch [checked]="theme.isDark()" (checkedChange)="theme.setTheme($event ? 'dark' : 'light')">Dark sheet</mk-switch>
+    </div>
+
+    <div class="bench" [attr.data-mk-preset]="theme.isHighContrast() ? null : 'emboss'" [style]="tuning.tokens()">
+      <docs-dial label="Lamp" [(value)]="tuning.lamp" />
+      <div class="knobs">
+        <p class="hint">Drag the knob: light comes from where the dot is.</p>
+        <div class="knob">
+          <span>Depth</span><output>{{ tuning.depth() }}%</output>
+          <mk-slider aria-label="Depth" [min]="0" [max]="200" [step]="10" [(value)]="tuning.depth" />
+        </div>
+        <div class="knob">
+          <span>Length of the motion</span><output>{{ tuning.time() }} ms</output>
+          <mk-slider aria-label="Length of the motion" [min]="100" [max]="700" [step]="20" [(value)]="tuning.time" />
+        </div>
       </div>
     </div>
 
-    <div class="desk">
-      <mk-card class="desk__main" role="region" aria-labelledby="e-desk" variant="elevated" padding="lg">
-        <div class="stack">
-          <div class="head">
-            <h3 id="e-desk" class="title">Lighting desk</h3>
-            <mk-badge variant="soft" [tone]="blackout() ? 'danger' : 'success'">{{ blackout() ? 'Blackout' : 'Live' }}</mk-badge>
-          </div>
-          <div class="cues">
-            <mk-button-toggle-group aria-label="Cue" [value]="cue()" (valueChange)="go($event)">
-              @for (one of cues; track one.no) {
-                <mk-button-toggle [value]="one.no">{{ one.name }}</mk-button-toggle>
-              }
-            </mk-button-toggle-group>
-          </div>
-          <div class="faders">
-            @for (name of lamps; track name; let i = $index) {
-              <label class="line">
-                <span>{{ name }}</span>
-                <mk-slider [attr.aria-label]="name" [disabled]="blackout()" [value]="levels()[i]" (valueChange)="setLevel(i, $event)" />
-                <output>{{ blackout() ? 0 : levels()[i] }}</output>
-              </label>
-            }
-          </div>
-          <mk-progress-bar label="Power in use" showValue [value]="blackout() ? 0 : load()" />
-          <div class="row">
-            <button mkButton (click)="next()"><mk-icon name="play" size="sm" /> Next cue</button>
-            <button mkButton variant="outline" tone="danger" [attr.aria-pressed]="blackout()" (click)="blackout.set(!blackout())">Blackout</button>
-            <mk-switch [(checked)]="haze">Haze</mk-switch>
-          </div>
-        </div>
-      </mk-card>
-
-      <mk-card role="region" aria-labelledby="e-list" variant="elevated" padding="lg">
-        <div class="stack">
-          <h3 id="e-list" class="title">Tonight</h3>
-          <mk-table caption="Cues tonight" [columns]="columns" [data]="cues" rowKey="no" />
-          <div class="chips" role="group" aria-label="Colours in the lamps">
-            @for (name of colours; track name) {
-              <mk-chip selectable [selected]="gels().has(name)" (selectedChange)="gel(name, $event)">{{ name }}</mk-chip>
-            }
-          </div>
-        </div>
-      </mk-card>
-
-      <mk-card role="region" aria-labelledby="e-new" variant="elevated" padding="lg">
-        <form class="stack" novalidate (submit)="save($event)">
-          <h3 id="e-new" class="title">Add a cue</h3>
-          <mk-form-field label="Name"><input mkInput autocomplete="off" placeholder="Encore" /></mk-form-field>
-          <div class="pair">
-            <mk-form-field label="At"><mk-time-picker /></mk-form-field>
-            <mk-form-field label="Fade"><mk-select [options]="fades" [value]="3" /></mk-form-field>
-          </div>
-          <mk-checkbox [checked]="true">Follow the one before</mk-checkbox>
-          <button mkButton type="submit">Save the cue</button>
-        </form>
-      </mk-card>
-    </div>
-  </div>
+    <h3>Take it with you</h3>
+    <p>These tokens give your app the light and the relief you see above.</p>
+    <mk-code [code]="tuning.css()" wrap />
+  </section>
 
   <h2>What depth means</h2>
   <ul>
-    <li><strong>Raised</strong> is what you can press: buttons, chips, thumbs, cards.</li>
-    <li><strong>Pressed in</strong> is what you fill, or what is chosen: fields, tracks, code, the current page.</li>
-    <li><strong>Lifted off</strong> is what floats over the rest: menus, dialogs, drawers, toasts.</li>
+    <li><strong>Raised</strong> is what you can press, and the cards that hold it.</li>
+    <li><strong>Pressed in</strong> is what you fill, or what is chosen: fields, tracks, the chosen poster.</li>
+    <li><strong>Lifted off</strong> is what floats over the rest: menus, dialogs, the dock on the wall.</li>
   </ul>
   <p>
-    Soft interfaces are known for controls nobody can see. So depth never works alone here: a choice also takes the
-    accent colour, fields and boxes keep an edge line, focus keeps its ring, and text pairs are held to WCAG AA. High
-    contrast and forced colours switch the preset off.
+    Depth never works alone: a choice also takes the accent colour, fields and boxes keep an edge line, and focus keeps
+    its ring. With high contrast or forced colours on, the preset steps aside. With reduced motion on, nothing travels.
   </p>
-
-  <h2>Use it</h2>
-  <p>Import the preset and put one attribute on the page. The second block is your lamp as it stands now.</p>
-  <mk-code [code]="usage" />
-  <mk-code [code]="css()" />
-  <p>
-    For panels of your own there are two classes: <code class="docs-inline">mk-emboss</code> is the sheet raised,
-    <code class="docs-inline">mk-deboss</code> the sheet pressed in. The other look of the kit is
-    <a routerLink="/examples/liquid-glass">liquid glass</a>.
-  </p>
-  <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.style() === 'emboss' ? 'glass' : 'emboss')">
-    {{ docsStyle.style() === 'emboss' ? 'Take it off this site' : 'Put it on this whole site' }}
-  </button>
+  <p>The same three scenes are also made of <a routerLink="/examples/liquid-glass">liquid glass</a>.</p>
 </div>

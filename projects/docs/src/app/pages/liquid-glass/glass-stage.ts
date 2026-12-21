@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { MkButton, MkIcon, MkSlider, MkSwitch, MkThemeService } from '@mk-kit/ui';
 import { MkSelectionLens } from '@mk-kit/ui/directives';
-import { GlassTuning } from './glass-tuning';
+import { DocsPane, Look } from './look';
 import { DocsLens, canBend } from './lens';
 import { DocsPoster, POSTERS } from './posters';
 import { RollingNumber } from './rolling-number';
@@ -33,14 +33,14 @@ const LOUPE = 148;
 
 @Component({
   selector: 'docs-glass-stage',
-  imports: [DocsLens, DocsPoster, MkButton, MkIcon, MkSelectionLens, MkSlider, MkSwitch, RollingNumber],
+  imports: [DocsPane, DocsLens, DocsPoster, MkButton, MkIcon, MkSelectionLens, MkSlider, MkSwitch, RollingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './glass-stage.html',
   styleUrl: './glass-stage.css',
 })
 export class GlassStage {
   protected readonly theme = inject(MkThemeService);
-  protected readonly tuning = inject(GlassTuning);
+  protected readonly look = inject(Look);
   private readonly injector = inject(Injector);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 

@@ -32,7 +32,7 @@ import type { Order } from './box-office-data';
 import { BoxOffice, type View, euro } from './box-office-store';
 import { GlassBackdrop } from './glass-backdrop';
 import { PresetOverlays } from '../../shared/preset-overlays';
-import { GlassTuning } from './glass-tuning';
+import { DocsPane, Look } from './look';
 import { OfficeCalendar } from './office-calendar';
 import { OfficeOrders } from './office-orders';
 import { OfficeOverview } from './office-overview';
@@ -51,6 +51,7 @@ const VIEWS: readonly { name: View; icon: string }[] = [
 @Component({
   selector: 'docs-box-office',
   imports: [
+    DocsPane,
     DocsPoster,
     GlassBackdrop,
     MkAvatar,
@@ -77,7 +78,7 @@ const VIEWS: readonly { name: View; icon: string }[] = [
 })
 export class BoxOfficeStage {
   protected readonly theme = inject(MkThemeService);
-  protected readonly tuning = inject(GlassTuning);
+  protected readonly look = inject(Look);
   protected readonly office = inject(BoxOffice);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly page = viewChild.required<ElementRef<HTMLElement>>('page');
@@ -117,7 +118,7 @@ export class BoxOfficeStage {
   constructor() {
     const overlays = inject(PresetOverlays);
     const [dialogs, toast] = [inject(MkOverlayService), inject(MkToastService)];
-    effect(() => overlays.dress(this.theme.isHighContrast() ? null : 'glass', this.tuning.tokens()));
+    effect(() => overlays.dress(this.theme.isHighContrast() ? null : this.look.preset, this.look.tokens()));
     inject(DestroyRef).onDestroy(() => {
       dialogs.closeAll();
       toast.clear();

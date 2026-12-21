@@ -14,6 +14,7 @@ import {
   MkCard,
 } from '@mk-kit/ui';
 import { BoxOffice } from './box-office-store';
+import { DocsPane } from './look';
 
 interface Settings {
   name: string;
@@ -40,6 +41,7 @@ const SAVED: Settings = {
 @Component({
   selector: 'docs-office-settings',
   imports: [
+    DocsPane,
     MkButton,
     MkFormField,
     MkInput,
@@ -55,7 +57,7 @@ const SAVED: Settings = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid">
-      <mk-card role="region" class="mk-glass card card--half card--in" aria-labelledby="set-house">
+      <mk-card role="region" docsPane class="card card--half card--in" aria-labelledby="set-house">
         <div class="form">
         <h3 id="set-house" class="title">House</h3>
         <mk-form-field label="Name" [error]="form().name.trim() ? null : 'Give the house a name.'" errorOn="always">
@@ -81,7 +83,7 @@ const SAVED: Settings = {
         </div>
       </mk-card>
 
-      <mk-card role="region" class="mk-glass card card--half card--in" style="--i: 1" aria-labelledby="set-messages">
+      <mk-card role="region" docsPane class="card card--half card--in" style="--i: 1" aria-labelledby="set-messages">
         <div class="form">
         <h3 id="set-messages" class="title">Messages</h3>
         <mk-switch [checked]="form().report" (checkedChange)="set({ report: $event })">Weekly report</mk-switch>
@@ -102,7 +104,7 @@ const SAVED: Settings = {
 
     <div class="tray">
       @if (changed()) {
-        <div class="tray__bar mk-glass" role="group" aria-label="Unsaved changes" animate.enter="tray__bar--in" animate.leave="tray__bar--out">
+        <div docsPane="float" class="tray__bar" role="group" aria-label="Unsaved changes" animate.enter="tray__bar--in" animate.leave="tray__bar--out">
           <span class="tray__text">Unsaved changes</span>
           <button mkButton size="sm" variant="ghost" tone="neutral" [disabled]="saving()" (click)="form.set(saved())">Discard</button>
           <button mkButton size="sm" [loading]="saving()" [disabled]="!form().name.trim()" (click)="save()">Save</button>

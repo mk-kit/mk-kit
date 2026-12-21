@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import {
   MkButton,
   MkButtonToggle,
@@ -10,15 +10,18 @@ import {
   MkSwitch,
   MkThemeService,
 } from '@mk-kit/ui';
+import { Dial } from '../emboss/dial';
+import { lampTokens } from '../emboss/emboss-tuning';
 import { BackdropPicker } from '../liquid-glass/backdrop-picker';
 import { type Backdrop, GlassBackdrop } from '../liquid-glass/glass-backdrop';
 import { DocsPoster, POSTERS } from '../liquid-glass/posters';
 
-/** The glass preset on the home page: three panes over a picture that moves. Loaded when scrolled to. */
+/** A preset on the home page: glass over a picture that moves, or a sheet under a lamp. Loaded when scrolled to. */
 @Component({
-  selector: 'docs-home-glass',
+  selector: 'docs-home-look',
   imports: [
     BackdropPicker,
+    Dial,
     DocsPoster,
     GlassBackdrop,
     MkButton,
@@ -32,9 +35,11 @@ import { DocsPoster, POSTERS } from '../liquid-glass/posters';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="stage" role="group" aria-label="Glass demo" [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'">
-      <docs-glass-backdrop [kind]="kind()" [playing]="playing()" />
-      <div class="mk-glass pane ticket">
+    <div class="stage" role="group" [attr.aria-label]="look() + ' demo'" [attr.data-mk-preset]="theme.isHighContrast() ? null : look()" [style]="lit()">
+      @if (look() === 'glass') {
+        <docs-glass-backdrop [kind]="kind()" [playing]="playing()" />
+      }
+      <div class="pane ticket" [class]="panel()">
         <docs-poster class="art" [art]="poster().id" />
         <div class="about">
           <p class="name">{{ poster().title }}</p>
@@ -49,7 +54,7 @@ import { DocsPoster, POSTERS } from '../liquid-glass/posters';
           </div>
         </div>
       </div>
-      <div class="mk-glass pane controls">
+      <div class="pane controls" [class]="panel()">
         <mk-button-toggle-group aria-label="Hall" [(value)]="hall">
           <mk-button-toggle value="small">Small</mk-button-toggle>
           <mk-button-toggle value="main">Main</mk-button-toggle>
@@ -60,7 +65,14 @@ import { DocsPoster, POSTERS } from '../liquid-glass/posters';
         <mk-switch [(checked)]="remind">Remind me an hour before</mk-switch>
         <mk-switch [(checked)]="quiet">Quiet carriage home</mk-switch>
       </div>
-      <docs-backdrop-picker class="mk-glass pane picker" [(kind)]="kind" [(playing)]="playing" />
+      @if (look() === 'glass') {
+        <docs-backdrop-picker class="mk-glass pane picker" [(kind)]="kind" [(playing)]="playing" />
+      } @else {
+        <div class="lamp">
+          <docs-dial label="Lamp" [(value)]="lamp" />
+          <p class="note">Turn the lamp: light comes from where the dot is.</p>
+        </div>
+      }
     </div>
   `,
   styles: `
@@ -132,6 +144,22 @@ import { DocsPoster, POSTERS } from '../liquid-glass/posters';
       align-items: center;
       gap: var(--mk-space-4);
     }
+    .stage[data-mk-preset='emboss'] {
+      background: var(--mk-surface);
+      gap: var(--mk-space-8);
+    }
+    .lamp {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--mk-space-3) var(--mk-space-6);
+    }
+    .lamp .note {
+      min-height: 0;
+      margin: 0;
+    }
     .picker {
       grid-column: 1 / -1;
       justify-self: center;
@@ -150,7 +178,11 @@ import { DocsPoster, POSTERS } from '../liquid-glass/posters';
     }
   `,
 })
-export class HomeGlass {
+export class HomeLook {
+  readonly look = input.required<'glass' | 'emboss'>();
+  protected readonly panel = computed(() => (this.look() === 'glass' ? 'mk-glass' : 'mk-emboss'));
+  protected readonly lamp = signal(315);
+  protected readonly lit = computed(() => (this.look() === 'glass' ? {} : lampTokens(this.lamp())));
   protected readonly theme = inject(MkThemeService);
   protected readonly kind = signal<Backdrop>('paint');
   protected readonly playing = signal(true);

@@ -7,6 +7,7 @@ import { BoxOfficeStage } from './box-office';
 import { GlassForms } from './glass-forms';
 import { GlassStage } from './glass-stage';
 import { GlassTuning } from './glass-tuning';
+import { Look } from './look';
 
 const SCENES = ['wall', 'dashboard', 'forms'] as const;
 type Scene = (typeof SCENES)[number];
@@ -31,7 +32,7 @@ const isScene = (value: unknown): value is Scene => SCENES.includes(value as Sce
     MkSwitch,
     RouterLink,
   ],
-  providers: [GlassTuning],
+  providers: [GlassTuning, { provide: Look, useExisting: GlassTuning }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">

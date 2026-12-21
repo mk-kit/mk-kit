@@ -206,6 +206,22 @@ code.docs-inline {
   }
 }
 
+/* The scenes of the examples move by the springs of the glass preset. A sheet
+   has none: the same names stand for its plain easing. */
+[data-mk-preset='emboss'] {
+  --mk-glass-spring: var(--mk-ease-emphasized);
+  --mk-glass-flow: var(--mk-ease-emphasized);
+  --mk-glass-jelly: var(--mk-ease-emphasized);
+  --mk-glass-flow-lead: var(--mk-duration-normal);
+  --mk-glass-flow-trail: var(--mk-duration-slow);
+  --mk-glass-well: var(--mk-surface-2);
+}
+/* A panel that floats over an embossed scene. */
+.docs-lifted {
+  background-color: var(--mk-emboss-float, var(--mk-surface));
+  box-shadow: var(--mk-shadow-lg);
+}
+
 /* Glass style of the docs themselves ------------------------------------- */
 :root[data-mk-preset='glass']:not([data-mk-contrast='high']) {
   /* Full-bleed bands become panes, so the page glow reaches the edges. */

@@ -25,6 +25,7 @@ import type { Order, OrderStatus } from './box-office-data';
 import { BoxOffice, euro, shortDay } from './box-office-store';
 import { DocsPoster, POSTERS } from './posters';
 import { RollingNumber } from './rolling-number';
+import { DocsPane } from './look';
 
 const PAGE = 8;
 const TONES = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as const;
@@ -32,6 +33,7 @@ const TONES = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as co
 @Component({
   selector: 'docs-office-orders',
   imports: [
+    DocsPane,
     DocsPoster,
     MkAvatar,
     MkButton,
@@ -53,7 +55,7 @@ const TONES = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as co
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <mk-card role="region" class="mk-glass card card--in" aria-label="Filters">
+    <mk-card role="region" docsPane class="card card--in" aria-label="Filters">
       <div class="filters">
       <input mkInput type="search" placeholder="Guest or order number" aria-label="Guest or order number" [value]="query()" (input)="query.set($any($event.target).value)" />
       <mk-select aria-label="Event" [options]="events" [(value)]="event" />
@@ -66,7 +68,7 @@ const TONES = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as co
       </div>
     </mk-card>
 
-    <mk-card role="region" class="mk-glass card card--in" padding="sm" style="--i: 1" aria-label="Orders">
+    <mk-card role="region" docsPane class="card card--in" padding="sm" style="--i: 1" aria-label="Orders">
       @if (found().length) {
         <mk-table
           selectable
@@ -128,7 +130,7 @@ const TONES = { Paid: 'success', Pending: 'warning', Refunded: 'neutral' } as co
 
     <div class="tray">
       @if (selected().length) {
-        <div class="tray__bar mk-glass" role="group" aria-label="Chosen orders" animate.enter="tray__bar--in" animate.leave="tray__bar--out">
+        <div docsPane="float" class="tray__bar" role="group" aria-label="Chosen orders" animate.enter="tray__bar--in" animate.leave="tray__bar--out">
           <span class="tray__text"><docs-rolling-number [value]="'' + selected().length" /> chosen</span>
           <button mkButton size="sm" (click)="sendChosen()">Send tickets</button>
           <button mkButton size="sm" variant="soft" tone="danger" (click)="refund(selected())">Refund</button>

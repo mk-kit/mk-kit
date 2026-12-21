@@ -46,7 +46,7 @@ import {
   type MkTableColumn,
 } from '@mk-kit/ui';
 import { version as uiVersion } from '../../../../../mk-kit/package.json';
-import { HomeGlass } from './home-glass';
+import { HomeLook } from './home-look';
 import { SITE } from '../../site.config';
 import { DocsStyleService } from '../../shared/docs-style';
 import { openInStackBlitz, starterApp } from '../../shared/stackblitz';
@@ -108,7 +108,7 @@ interface Mapping {
 @Component({
   selector: 'docs-home-page',
   imports: [
-    HomeGlass,
+    HomeLook,
     RouterLink,
     MkAvatar,
     MkAvatarGroup,
@@ -226,7 +226,7 @@ interface Mapping {
                         [attr.aria-label]="p.name"
                         [class.swatch--active]="brand().name === p.name"
                         [style.background]="p.color"
-                        (click)="brand.set(p)"
+                        (click)="picked.set(p)"
                       ></button>
                     }
                   </div>
@@ -404,12 +404,34 @@ interface Mapping {
           </p>
         </div>
         @defer (on viewport) {
-          <docs-home-glass />
+          <docs-home-look look="glass" />
         } @placeholder {
           <div class="glass-hold"></div>
         }
         <p class="section__foot">
           <a mkButton variant="outline" tone="neutral" routerLink="/examples/liquid-glass">
+            See the dashboard and the forms →
+          </a>
+        </p>
+      </section>
+
+      <!-- ───────────────────────── Emboss ───────────────────────── -->
+      <section class="wrap section" aria-labelledby="emboss-title">
+        <div class="section__head">
+          <p class="eyebrow">The emboss preset</p>
+          <h2 class="section__title" id="emboss-title">And pressed out of one sheet</h2>
+          <p class="section__lead">
+            Another attribute, another material: what you press is raised, what you fill or choose is pressed in, and
+            one lamp lights it all. Turn it and the shadows follow.
+          </p>
+        </div>
+        @defer (on viewport) {
+          <docs-home-look look="emboss" />
+        } @placeholder {
+          <div class="glass-hold"></div>
+        }
+        <p class="section__foot">
+          <a mkButton variant="outline" tone="neutral" routerLink="/examples/emboss">
             See the dashboard and the forms →
           </a>
         </p>
@@ -1469,8 +1491,13 @@ export class HomePage {
     { name: 'Rose', color: '#e11d48' },
     { name: 'Amber', color: '#d97706' },
     { name: 'Slate', color: '#334155' },
+    { name: 'Warm red', color: '#b8351b' },
   ];
-  protected readonly brand = signal<BrandPreset>(this.presets[0]);
+  /** Until a swatch is picked, the page wears the accent of its style. */
+  protected readonly picked = signal<BrandPreset | null>(null);
+  protected readonly brand = computed(
+    () => this.picked() ?? this.presets[this.docsStyle.style() === 'emboss' ? 5 : 0],
+  );
   /** Derived so the swap holds in both light and dark themes. */
   protected readonly derived = computed(() => {
     const c = this.brand().color;

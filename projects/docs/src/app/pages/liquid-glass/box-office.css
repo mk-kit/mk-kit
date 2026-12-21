@@ -26,7 +26,6 @@
   padding: 5.75rem 1rem 5rem 7.25rem;
   overflow: hidden auto;
   outline: none;
-  scrollbar-width: thin;
   scroll-padding-top: 6rem;
 }
 
@@ -215,6 +214,26 @@
     width: auto;
     height: 3.25rem;
     border-radius: 999px;
+  }
+}
+
+/* --- on a sheet: nothing scrolls under the bar, it would show through the relief */
+.office[data-mk-preset='emboss'] {
+  background: var(--mk-surface);
+  .page {
+    inset: 4.75rem 0 0 6.5rem;
+    padding: 1.25rem 1.25rem 2rem 1rem;
+    scroll-padding-top: 1rem;
+    mask-image: linear-gradient(transparent, #000 1rem);
+  }
+  .jump {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+}
+@container office (max-width: 44rem) {
+  .office[data-mk-preset='emboss'] .page {
+    inset: 4.5rem 0 4.75rem;
+    padding: 1.25rem 1rem 1.5rem;
   }
 }
 

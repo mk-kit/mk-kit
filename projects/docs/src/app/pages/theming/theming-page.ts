@@ -21,7 +21,7 @@ import {
   type MkAccentKey,
 } from '@mk-kit/ui';
 import { DocsStyleService } from '../../shared/docs-style';
-import { GlassDemo } from './glass-demo';
+import { PresetDemo } from './preset-demo';
 
 interface TokenRow {
   name: string;
@@ -34,7 +34,7 @@ interface TokenGroup {
 
 @Component({
   selector: 'docs-theming-page',
-  imports: [RouterLink, MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, GlassDemo],
+  imports: [RouterLink, MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, PresetDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -179,7 +179,7 @@ interface TokenGroup {
         back, the selection slides between segments and tabs, and a switch or
         slider thumb turns clear while you hold it.
       </p>
-      <docs-glass-demo />
+      <docs-preset-demo preset="glass" />
       <p>
         <a routerLink="/examples/liquid-glass">The liquid glass example</a> is a
         whole screen made of it, with controls to tune the springs and the
@@ -250,11 +250,13 @@ interface TokenGroup {
         and depth says what a thing does. <strong>Raised</strong> is what you
         press: buttons, chips, thumbs, cards. <strong>Pressed in</strong> is what
         you fill or what is chosen: fields, tracks, code, the current page.
-        <strong>Lifted off</strong> is what floats: menus, dialogs, toasts.
+        <strong>Lifted off</strong> is what floats: menus, dialogs, toasts. The
+        accent is a warm red.
       </p>
+      <docs-preset-demo preset="emboss" />
       <p>
-        <a routerLink="/examples/emboss">The emboss example</a> has a lamp you can
-        turn. Or try it on this whole site:
+        <a routerLink="/examples/emboss">The emboss example</a> is the same screen
+        as the glass one, with a lamp to turn. Or try it on this whole site:
       </p>
       <div class="tp-toggle">
         <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.style() === 'emboss' ? 'default' : 'emboss')">
@@ -680,6 +682,7 @@ providers: [provideMkGlassLight()]
       tokens: [
         { name: '--mk-skeleton-base / -shine', desc: 'Skeleton placeholder base & shimmer highlight' },
         { name: '--mk-scrollbar-thumb / -hover', desc: 'Themed scrollbar thumb (rest & hover)' },
+        { name: '--mk-scrollbar-size', desc: 'Room a scrollbar takes; Chrome, Edge and Safari' },
         { name: '--mk-code-bg', desc: 'Background of code blocks & the code editor' },
       ],
     },

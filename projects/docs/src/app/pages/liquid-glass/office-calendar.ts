@@ -9,13 +9,14 @@ import {
   MkEventCalendar, MkCard } from '@mk-kit/ui';
 import { SCREENINGS, TODAY } from './box-office-data';
 import { BoxOffice } from './box-office-store';
+import { DocsPane } from './look';
 
 @Component({
   selector: 'docs-office-calendar',
-  imports: [MkButton, MkButtonToggle, MkButtonToggleGroup, MkEventCalendar, MkCard],
+  imports: [DocsPane, MkButton, MkButtonToggle, MkButtonToggleGroup, MkEventCalendar, MkCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="head mk-glass">
+    <div docsPane class="head">
       <mk-button-toggle-group aria-label="Calendar view" [value]="view()" (valueChange)="view.set($any($event))">
         <mk-button-toggle value="month">Month</mk-button-toggle>
         <mk-button-toggle value="week">Week</mk-button-toggle>
@@ -23,7 +24,7 @@ import { BoxOffice } from './box-office-store';
       </mk-button-toggle-group>
       <button mkButton variant="soft" tone="neutral" (click)="date.set(today)">Dec 21</button>
     </div>
-    <mk-card role="region" class="mk-glass card card--in" padding="sm" aria-label="Calendar">
+    <mk-card role="region" docsPane class="card card--in" padding="sm" aria-label="Calendar">
       <mk-event-calendar
         editable
         [events]="events()"
