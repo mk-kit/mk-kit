@@ -119,7 +119,7 @@ interface Feature {
         margin: var(--mk-space-4) 0 var(--mk-space-4);
       }
       .intro-accent {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .intro-hero__cta {
         display: flex;

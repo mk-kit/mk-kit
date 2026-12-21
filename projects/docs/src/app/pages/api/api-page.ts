@@ -602,7 +602,7 @@ const KIND_LABEL: Record<ApiKind, string> = {
       .api-item__name {
         font-family: var(--mk-font-mono);
         font-weight: var(--mk-font-weight-semibold);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .api-item__sel,
       .api-hit__sel {
@@ -752,7 +752,7 @@ const KIND_LABEL: Record<ApiKind, string> = {
       .api-hit__name {
         font-family: var(--mk-font-mono);
         font-weight: var(--mk-font-weight-semibold);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .api-hit__entry {
         margin-left: auto;
@@ -773,7 +773,7 @@ const KIND_LABEL: Record<ApiKind, string> = {
       }
       .api-kind--component,
       .api-kind--directive {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .api-empty {
         color: var(--mk-text-muted);

@@ -173,7 +173,7 @@ const HARNESSES: HarnessDoc[] = [
         font-size: 0.9em;
       }
       .tp-table td:first-child code {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         font-weight: var(--mk-font-weight-medium);
       }
     `,

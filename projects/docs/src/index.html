@@ -72,12 +72,12 @@
             document.documentElement.setAttribute('data-mk-theme', t);
           }
           // Keep in sync with shared/docs-style.ts.
-          if (localStorage.getItem('mk-kit-docs-style') === 'glass') {
-            document.documentElement.setAttribute('data-mk-preset', 'glass');
-            if (localStorage.getItem('mk-kit-docs-ambient') !== 'still') {
-              document.documentElement.setAttribute('data-mk-ambient', 'drift');
-            }
-          }
+          // Glass, unless the classic look was chosen.
+          var classic = localStorage.getItem('mk-kit-docs-style') === 'default';
+          var still = classic || localStorage.getItem('mk-kit-docs-ambient') === 'still';
+          var root = document.documentElement;
+          if (!classic) root.setAttribute('data-mk-preset', 'glass');
+          if (!still) root.setAttribute('data-mk-ambient', 'drift');
         } catch (e) {}
       })();
     </script>

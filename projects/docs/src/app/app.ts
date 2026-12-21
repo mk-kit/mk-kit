@@ -189,6 +189,11 @@ export class App {
           path: '/examples/data-table',
           keywords: 'data table example demo pagination sort filter crud',
         },
+        {
+          label: 'Liquid glass',
+          path: '/examples/liquid-glass',
+          keywords: 'liquid glass example demo refraction lens loupe spring motion animation blur dock glassmorphism',
+        },
       ],
     },
     {

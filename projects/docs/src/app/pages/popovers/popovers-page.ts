@@ -233,7 +233,7 @@ import { DocsExample } from '../../shared/docs-example';
         outline-offset: var(--mk-focus-ring-offset);
       }
       .docs-mention {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         font-weight: var(--mk-font-weight-medium);
         text-decoration: none;
       }

@@ -100,7 +100,7 @@ interface TocItem {
       }
       .toc__link--active {
         border-left-color: var(--mk-primary);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         font-weight: var(--mk-font-weight-medium);
       }
     `,

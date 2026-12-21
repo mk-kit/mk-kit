@@ -255,7 +255,7 @@ const TYPES: Array<[string, string, string]> = [
       .df-table code {
         font-family: var(--mk-font-mono);
         font-size: 0.9em;
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
     `,
   ],

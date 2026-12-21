@@ -6,12 +6,14 @@ export const DOCS_AMBIENT_STORAGE_KEY = 'mk-kit-docs-ambient';
 const PRESET_ATTR = 'data-mk-preset';
 const AMBIENT_ATTR = 'data-mk-ambient';
 
+/** `default` is the library without a preset, "Classic" on the page. */
 export type DocsStyle = 'default' | 'glass';
 export type DocsAmbient = 'drift' | 'still';
 
 /**
- * Which theme preset the docs site itself wears. Docs-only: an app normally
- * ships with one preset, written straight into its index.html.
+ * Which theme preset the docs site itself wears: glass, unless the reader
+ * chose the classic look. Docs-only: an app normally ships with one preset,
+ * written straight into its index.html.
  */
 @Injectable({ providedIn: 'root' })
 export class DocsStyleService {
@@ -67,9 +69,9 @@ export class DocsStyleService {
 
   private read(): DocsStyle {
     try {
-      return localStorage.getItem(DOCS_STYLE_STORAGE_KEY) === 'glass' ? 'glass' : 'default';
+      return localStorage.getItem(DOCS_STYLE_STORAGE_KEY) === 'default' ? 'default' : 'glass';
     } catch {
-      return 'default';
+      return 'glass';
     }
   }
 }

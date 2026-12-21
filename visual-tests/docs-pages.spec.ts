@@ -104,6 +104,8 @@ async function preparePage(page: Page, theme: 'light' | 'dark'): Promise<void> {
     ([key, value, densityKey]) => {
       localStorage.setItem(key, value);
       localStorage.setItem(densityKey, 'comfortable');
+      // The baselines show the library without a preset (see shared/docs-style.ts).
+      localStorage.setItem('mk-kit-docs-style', 'default');
     },
     [THEME_STORAGE_KEY, theme, DENSITY_STORAGE_KEY] as const,
   );

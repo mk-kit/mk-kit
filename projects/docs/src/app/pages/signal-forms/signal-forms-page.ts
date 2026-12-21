@@ -360,7 +360,7 @@ touched: {{ login().touched() }}  valid: {{ login().valid() }}</code></pre>
       .sf-table code {
         font-family: var(--mk-font-mono);
         font-size: 0.9em;
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
     `,
   ],

@@ -46,7 +46,9 @@ import {
   type MkTableColumn,
 } from '@mk-kit/ui';
 import { version as uiVersion } from '../../../../../mk-kit/package.json';
+import { HomeGlass } from './home-glass';
 import { SITE } from '../../site.config';
+import { DocsStyleService } from '../../shared/docs-style';
 import { openInStackBlitz, starterApp } from '../../shared/stackblitz';
 
 interface Feature {
@@ -106,6 +108,7 @@ interface Mapping {
 @Component({
   selector: 'docs-home-page',
   imports: [
+    HomeGlass,
     RouterLink,
     MkAvatar,
     MkAvatarGroup,
@@ -196,6 +199,13 @@ interface Mapping {
 
           <!-- Live demo assembled from real components -->
           <div class="hero__demo">
+            <div class="style-pick">
+              <span aria-hidden="true">Style</span>
+              <mk-button-toggle-group size="sm" tone="neutral" aria-label="Style of this site" [value]="docsStyle.style()" (valueChange)="setStyle($event)">
+                <mk-button-toggle value="glass">Glass</mk-button-toggle>
+                <mk-button-toggle value="default">Classic</mk-button-toggle>
+              </mk-button-toggle-group>
+            </div>
             <mk-card variant="elevated" class="demo">
               <div class="demo__head">
                 <div>
@@ -378,6 +388,28 @@ interface Mapping {
             </a>
           </p>
         </div>
+      </section>
+
+      <!-- ───────────────────────── Glass ───────────────────────── -->
+      <section class="wrap section" aria-labelledby="glass-title">
+        <div class="section__head">
+          <p class="eyebrow">The glass preset</p>
+          <h2 class="section__title" id="glass-title">The same components, in liquid glass</h2>
+          <p class="section__lead">
+            One attribute turns on the glass preset, which this site wears too: panes that blur what is behind them, and
+            controls that stretch and settle as you use them. Pick a background and try it.
+          </p>
+        </div>
+        @defer (on viewport) {
+          <docs-home-glass />
+        } @placeholder {
+          <div class="glass-hold"></div>
+        }
+        <p class="section__foot">
+          <a mkButton variant="outline" tone="neutral" routerLink="/examples/liquid-glass">
+            See the dashboard and the forms →
+          </a>
+        </p>
       </section>
 
       <!-- ───────────────────────── Index ───────────────────────── -->
@@ -696,7 +728,7 @@ interface Mapping {
         font-size: var(--mk-font-size-xs);
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         margin: 0 0 var(--mk-space-3);
       }
       .section__head {
@@ -719,6 +751,12 @@ interface Mapping {
       }
       .section__foot {
         margin: var(--mk-space-8) 0 0;
+      }
+
+      .glass-hold {
+        min-height: 34rem;
+        border-radius: 32px;
+        background: #2743c9;
       }
 
       /* Hero ------------------------------------------------------------- */
@@ -780,7 +818,7 @@ interface Mapping {
         margin: 0 0 var(--mk-space-5);
       }
       .hero__accent {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         transition: color var(--mk-duration-normal) var(--mk-ease-standard);
       }
       .hero__lead {
@@ -822,6 +860,15 @@ interface Mapping {
       .demo {
         display: block;
         padding: var(--mk-space-5);
+      }
+      .style-pick {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--mk-space-3);
+        margin-bottom: var(--mk-space-3);
+        color: var(--mk-text-muted);
+        font-size: var(--mk-font-size-sm);
       }
       .demo__head {
         display: flex;
@@ -968,7 +1015,7 @@ interface Mapping {
         font-family: var(--mk-font-mono);
         font-size: var(--mk-font-size-xl);
         font-weight: var(--mk-font-weight-bold);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         font-variant-numeric: tabular-nums;
       }
       .index__title {
@@ -1047,7 +1094,7 @@ interface Mapping {
       .migrate__note a {
         display: block;
         margin-top: var(--mk-space-2);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .migrate__note code {
         font-family: var(--mk-font-mono);
@@ -1224,7 +1271,7 @@ interface Mapping {
         text-underline-offset: 3px;
       }
       .creator__points a:hover {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .creator__footer {
         display: flex;
@@ -1400,6 +1447,7 @@ export class HomePage {
   }
 
   protected readonly theme = inject(MkThemeService);
+  protected readonly docsStyle = inject(DocsStyleService);
   private readonly toast = inject(MkToastService);
 
   private readonly document = inject(DOCUMENT);
@@ -1428,9 +1476,13 @@ export class HomePage {
       active: `color-mix(in srgb, ${c} 78%, var(--mk-text))`,
       subtle: `color-mix(in srgb, ${c} 14%, var(--mk-surface))`,
       subtleHover: `color-mix(in srgb, ${c} 22%, var(--mk-surface))`,
-      subtleText: `color-mix(in srgb, ${c} 70%, var(--mk-text))`,
+      subtleText: `color-mix(in srgb, ${c} ${this.theme.isDark() ? 45 : 70}%, var(--mk-text))`,
     };
   });
+
+  protected setStyle(style: unknown): void {
+    if (style === 'glass' || style === 'default') this.docsStyle.set(style);
+  }
 
   protected setDark(dark: boolean): void {
     this.theme.setTheme(dark ? 'dark' : 'light');

@@ -45,7 +45,7 @@ import { BLOG_POSTS, formatPostDate } from './blog';
         border-bottom: 1px solid var(--mk-border);
       }
       .blog-feed {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .blog-list {
         list-style: none;
@@ -76,7 +76,7 @@ import { BLOG_POSTS, formatPostDate } from './blog';
         text-decoration: none;
       }
       .blog-item__title a:hover {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .blog-item__summary {
         margin: 0;

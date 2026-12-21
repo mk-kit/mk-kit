@@ -77,7 +77,7 @@
   gap: var(--mk-space-1);
 }
 .docs-header__nav-link--active {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
   background: color-mix(in srgb, var(--mk-primary) 10%, transparent);
 }
 /* Hairline between the site nav and the tools */

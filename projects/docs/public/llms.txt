@@ -40,6 +40,7 @@ Install with `ng add @mk-kit/ui` (or `npm i @mk-kit/ui` + import `@mk-kit/ui/sty
 - [Status & notifications](https://mk-kit.dev/components/status)
 - [Proportion & KPI charts](https://mk-kit.dev/components/proportion-charts)
 - [Dashboard example](https://mk-kit.dev/examples/dashboard)
+- [Liquid glass for Angular, live example](https://mk-kit.dev/examples/liquid-glass)
 - [Data table example](https://mk-kit.dev/examples/data-table)
 - [Content editor](https://mk-kit.dev/components/content-editor)
 - [Date & time](https://mk-kit.dev/components/date-time)

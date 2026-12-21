@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -33,7 +34,7 @@ interface TokenGroup {
 
 @Component({
   selector: 'docs-theming-page',
-  imports: [MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, GlassDemo],
+  imports: [RouterLink, MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, GlassDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -180,6 +181,11 @@ interface TokenGroup {
       </p>
       <docs-glass-demo />
       <p>
+        <a routerLink="/examples/liquid-glass">The liquid glass example</a> is a
+        whole screen made of it, with controls to tune the springs and the
+        material.
+      </p>
+      <p>
         Put it on <code class="docs-inline">&lt;html&gt;</code>, because dialogs
         and toasts render under <code class="docs-inline">&lt;body&gt;</code>.
         Try it on this whole site (also under Appearance in the header; the
@@ -312,7 +318,7 @@ interface TokenGroup {
           [style.--mk-radius-md]="radius() + 'px'"
           [style.--mk-radius-lg]="radius() * 1.4 + 'px'"
           [style.--mk-font-size-md]="fontSize() + 'px'"
-          [style.--mk-surface]="surface()"
+          [style.--mk-surface]="surface() === '#ffffff' ? null : surface()"
         >
           <mk-card variant="elevated">
             <div class="tp-preview__head">

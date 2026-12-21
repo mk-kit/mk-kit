@@ -77,7 +77,7 @@ import { MkAlert, MkMarkdown, MkSpinner } from '@mk-kit/ui';
         border-bottom: 1px solid var(--mk-border);
       }
       .changelog-header__link {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .changelog-loading {
         display: flex;

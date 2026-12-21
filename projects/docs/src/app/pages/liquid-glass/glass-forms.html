@@ -1,0 +1,161 @@
+<div
+  #stage
+  class="forms"
+  role="group"
+  aria-label="Forms, a glass demo"
+  [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'"
+  [attr.data-mk-press]="tuning.ink() ? 'ink' : null"
+  [style]="tuning.tokens()"
+>
+  <docs-glass-backdrop [kind]="tuning.backdrop()" [playing]="tuning.playing()" />
+
+  <div class="column">
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-account">
+      <form class="form" novalidate [formGroup]="account" (submit)="send(account, accountState, $event)">
+        <h3 id="f-account" class="title">{{ joining() ? 'Create an account' : 'Welcome back' }}</h3>
+        <div>
+        <mk-button-toggle-group aria-label="Account" [value]="joining()" (valueChange)="joining.set($event === true)">
+          <mk-button-toggle [value]="false">Sign in</mk-button-toggle>
+          <mk-button-toggle [value]="true">New account</mk-button-toggle>
+        </mk-button-toggle-group>
+        <!-- grows out of nothing; out of reach while it is closed -->
+        <div class="grow" [class.grow--open]="joining()" [attr.inert]="joining() ? null : ''">
+          <div class="grow__in">
+            <mk-form-field label="Name"><input mkInput formControlName="name" autocomplete="off" /></mk-form-field>
+          </div>
+        </div>
+        </div>
+        <mk-form-field label="Email"><input mkInput type="email" formControlName="email" autocomplete="off" /></mk-form-field>
+        <mk-form-field label="Password">
+          <mk-password-input formControlName="password" autocomplete="off" [showStrength]="joining()" />
+        </mk-form-field>
+        <mk-checkbox formControlName="stay">Keep me signed in</mk-checkbox>
+        <docs-send-button [state]="accountState()" [done]="joining() ? 'Account created' : 'Signed in'">
+          {{ joining() ? 'Create account' : 'Sign in' }}
+        </docs-send-button>
+      </form>
+    </mk-card>
+
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-event">
+      <form class="form" novalidate (submit)="$event.preventDefault(); next($event)">
+        <h3 id="f-event" class="title">New event</h3>
+        <mk-stepper orientation="vertical" [(selectedIndex)]="step">
+          <mk-step label="Event" [completed]="reached() > 0" [hasError]="event.controls.about.touched && event.controls.about.invalid">
+            <div class="step" [formGroup]="event.controls.about">
+              <mk-form-field label="Title"><input mkInput formControlName="title" autocomplete="off" /></mk-form-field>
+              <mk-form-field label="Kind"><mk-select formControlName="kind" [options]="kinds" /></mk-form-field>
+              <mk-form-field label="Colour on the wall"><mk-color-picker formControlName="color" [swatches]="colors" /></mk-form-field>
+              <mk-file-upload accept="image/*" label="Drop the poster here, or choose a file" hint="It stays in your browser." />
+            </div>
+          </mk-step>
+          <mk-step label="Date" [completed]="reached() > 1" [hasError]="event.controls.when.touched && event.controls.when.invalid">
+            <div class="step" [formGroup]="event.controls.when">
+              <mk-form-field label="Day"><mk-date-picker formControlName="day" [firstDayOfWeek]="1" /></mk-form-field>
+              <mk-form-field label="Doors open"><mk-time-picker formControlName="time" /></mk-form-field>
+            </div>
+          </mk-step>
+          <mk-step label="Tickets" [completed]="eventState() === 'done'" [hasError]="event.controls.tickets.touched && event.controls.tickets.invalid">
+            <div class="step" [formGroup]="event.controls.tickets">
+              <mk-form-field label="Price"><mk-currency-input formControlName="price" currency="EUR" [allowNegative]="false" /></mk-form-field>
+              <mk-form-field label="Seats"><mk-number-input formControlName="seats" [min]="1" [step]="10" /></mk-form-field>
+            </div>
+          </mk-step>
+        </mk-stepper>
+        <div class="pair">
+          <button mkButton type="button" variant="soft" tone="neutral" [disabled]="step() === 0" (click)="step.set(step() - 1)">Back</button>
+          <docs-send-button done="Event added" [state]="eventState()">{{ step() < 2 ? 'Next' : 'Add the event' }}</docs-send-button>
+        </div>
+      </form>
+    </mk-card>
+
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-back">
+      <form class="form" novalidate [formGroup]="feedback" (submit)="send(feedback, feedbackState, $event)">
+        <h3 id="f-back" class="title">How was Echo Room?</h3>
+        <mk-form-field label="Your rating" [errorMessages]="{ min: 'Choose at least one star.' }">
+          <mk-rating formControlName="stars" size="lg" />
+        </mk-form-field>
+        <div class="chips" role="group" aria-label="What was good">
+          @for (what of good; track what) {
+            <mk-chip selectable [selected]="liked().has(what)" (selectedChange)="like(what, $event)">{{ what }}</mk-chip>
+          }
+        </div>
+        <mk-form-field label="Tell us more" [hint]="left() + ' characters left'">
+          <textarea mkInput rows="4" maxlength="160" formControlName="words"></textarea>
+        </mk-form-field>
+        <docs-send-button done="Thank you" [state]="feedbackState()">Send</docs-send-button>
+      </form>
+    </mk-card>
+  </div>
+
+  <div class="column">
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-pay">
+      <form class="form" novalidate [formGroup]="payment" (submit)="send(payment, paymentState, $event)">
+        <h3 id="f-pay" class="title">Payment</h3>
+        <div class="plastic" aria-hidden="true" [class.plastic--back]="flipped()">
+          <div class="plastic__side">
+            <span class="plastic__brand">{{ brand() ?? 'card' }}</span>
+            <span class="plastic__digits">
+              @for (group of face().digits; track $index) {
+                <span>{{ group }}</span>
+              }
+            </span>
+            <span class="plastic__foot"><span>{{ face().holder }}</span><span>{{ face().until }}</span></span>
+          </div>
+          <div class="plastic__side plastic__side--back">
+            <span class="plastic__stripe"></span>
+            <span class="plastic__code">{{ face().code }}</span>
+          </div>
+        </div>
+        <mk-form-field label="Card number" hint="A test number. Nothing is sent, so keep your own card out of it.">
+          <mk-card-number-input formControlName="number" (brandChange)="brand.set($event)" />
+        </mk-form-field>
+        <mk-form-field label="Name on the card"><input mkInput formControlName="holder" autocomplete="off" /></mk-form-field>
+        <div class="pair pair--even">
+          <mk-form-field label="Valid until" [errorMessages]="{ pattern: 'Use month and year, 08/29.' }">
+            <input mkInput mkMask="00/00" inputmode="numeric" placeholder="MM/YY" formControlName="until" autocomplete="off" />
+          </mk-form-field>
+          <mk-form-field label="Security code" [errorMessages]="{ pattern: 'Three digits.' }">
+            <input mkInput inputmode="numeric" maxlength="3" formControlName="code" autocomplete="off" (focus)="flipped.set(true)" (blur)="flipped.set(false)" />
+          </mk-form-field>
+        </div>
+        <docs-send-button done="Paid" [state]="paymentState()"><mk-icon name="lock" size="sm" /> Pay €56</docs-send-button>
+      </form>
+    </mk-card>
+
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-code">
+      <div class="form">
+        <h3 id="f-code" class="title">Enter the code</h3>
+        @if (codeState() === 'right') {
+          <div class="right" role="status">
+            <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+              <circle pathLength="1" cx="24" cy="24" r="21" />
+              <path pathLength="1" d="M15 24.5l6.5 6.5L33.5 18" />
+            </svg>
+            <p class="quiet">That is the one. You are in.</p>
+            <button mkButton type="button" size="sm" variant="soft" tone="neutral" (click)="again()">Try again</button>
+          </div>
+        } @else {
+          <p class="quiet">We would have sent it to your phone. Here it is 246810.</p>
+          <div #digits>
+            <mk-otp aria-label="Code" [length]="6" [invalid]="codeState() === 'wrong'" [value]="code()" (valueChange)="check($event, digits)" />
+          </div>
+          <p class="quiet" role="status">{{ codeState() === 'wrong' ? 'Not this one. Have another go.' : '' }}</p>
+        }
+      </div>
+    </mk-card>
+
+    <mk-card class="mk-glass card" padding="lg" role="region" aria-labelledby="f-invoice">
+      <form class="form" novalidate [formGroup]="invoice" (submit)="send(invoice, invoiceState, $event)">
+        <h3 id="f-invoice" class="title">Invoice details</h3>
+        <mk-form-field label="Company"><input mkInput formControlName="company" autocomplete="off" /></mk-form-field>
+        <div class="pair pair--even">
+          <mk-form-field label="Country"><mk-select formControlName="country" [options]="countries" /></mk-form-field>
+          <mk-form-field label="Postal code"><mk-postal-code-input formControlName="postal" [country]="country()" /></mk-form-field>
+        </div>
+        <mk-form-field label="Tax number"><mk-tax-id-input formControlName="tax" [country]="country()" /></mk-form-field>
+        <mk-form-field label="Phone"><mk-phone-input formControlName="phone" [country]="country()" /></mk-form-field>
+        <docs-send-button done="Saved" [state]="invoiceState()">Save the details</docs-send-button>
+      </form>
+    </mk-card>
+  </div>
+</div>
