@@ -121,6 +121,9 @@ const finishPage = (path, title, description, type, { indexed = true } = {}) => 
   html = setMeta(html, 'property', 'og:url', url);
   html = setMeta(html, 'property', 'og:type', type);
   html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, () => `<link rel="canonical" href="${url}">`);
+  // Cloudflare repeats the preloads in a `Link` header, where `<base>` does not
+  // count: on /examples/emboss `chunk-x.js` would be /examples/chunk-x.js.
+  html = html.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)=")((?:chunk|main|styles)-[^"]+")/g, '$1/$2');
   if (!indexed) html = html.replace('</title>', () => '</title>\n    <meta name="robots" content="noindex">');
   if (path === '/') return writeFileSync(built, html);
   writeFileSync(join(dist, `${path}.html`), html);
