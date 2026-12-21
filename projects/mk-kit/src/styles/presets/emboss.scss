@@ -2,6 +2,7 @@
 // The shipped `emboss.css` next to it is GENERATED: run `npm run build:theme`
 // (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
 
+@use 'emboss-components' as *;
 @use 'parts' as *;
 
 /* =========================================================================
@@ -27,6 +28,9 @@
  *   .mk-segmented, .mk-lens-track
  *                             the sliding selection for your own switch or
  *                             menu, with the `mkSelectionLens` directive.
+ *
+ * The accent is a warm red. So that it does not read as a warning, danger is a
+ * cooler crimson and warning a yellow brown.
  *
  * Tuning — override on the same element:
  *   --mk-emboss-depth         1 as designed, 0 flat, up to about 2
@@ -81,6 +85,7 @@ $static: (
   'emboss-raise-1': raise(2px),
   'emboss-raise-2': raise(5px),
   'emboss-raise-3': raise(9px),
+  'emboss-press-0': press(1px),
   'emboss-press-1': press(1.5px),
   'emboss-press-2': press(3px),
   /* The cut edge of a coloured piece: one lit side, one shaded. It stays on the
@@ -116,16 +121,16 @@ $light: (
 
   'hover-overlay': 'rgba(52, 44, 66, 0.05)',
   'active-overlay': 'rgba(52, 44, 66, 0.1)',
-  'selected-bg': '#e6d3df',
-  'selected-text': '#6f1f4c',
+  'selected-bg': '#efd6ce',
+  'selected-text': '#7d200d',
 
-  'primary': '#86285c',
-  'primary-hover': '#76214f',
-  'primary-active': '#631a42',
+  'primary': '#b8351b',
+  'primary-hover': '#a22d16',
+  'primary-active': '#882410',
   'primary-contrast': '#ffffff',
-  'primary-subtle': '#e6d3df',
-  'primary-subtle-hover': '#dfc6d5',
-  'primary-subtle-text': '#6f1f4c',
+  'primary-subtle': '#efd6ce',
+  'primary-subtle-hover': '#e9c7bc',
+  'primary-subtle-text': '#7d200d',
 
   'success': '#176b3a',
   'success-hover': '#125a30',
@@ -133,18 +138,18 @@ $light: (
   'success-subtle': '#d2e4d8',
   'success-subtle-text': '#0f4f2a',
 
-  'warning': '#92450a',
-  'warning-hover': '#7b3907',
+  'warning': '#7a5200',
+  'warning-hover': '#654400',
   'warning-contrast': '#ffffff',
-  'warning-subtle': '#eddec8',
-  'warning-subtle-text': '#6d3406',
+  'warning-subtle': '#eae0c4',
+  'warning-subtle-text': '#5a3d00',
 
-  'danger': '#b8232d',
-  'danger-hover': '#9f1c25',
+  'danger': '#a3123f',
+  'danger-hover': '#8c0e35',
   'danger-contrast': '#ffffff',
-  'danger-text': '#9c1a23',
-  'danger-subtle': '#eed2d3',
-  'danger-subtle-text': '#85151d',
+  'danger-text': '#960f39',
+  'danger-subtle': '#eed0da',
+  'danger-subtle-text': '#7c0c2f',
 
   'info': '#1b5e86',
   'info-hover': '#154d6f',
@@ -156,18 +161,19 @@ $light: (
   'neutral-subtle-hover': '#d0ccd8',
   'neutral-subtle-text': '#37323f',
 
-  'focus-ring': '#86285c',
+  'focus-ring': '#b8351b',
 
   'skeleton-base': '#d9d6df',
   'skeleton-shine': '#e7e6eb',
-  'scrollbar-thumb': '#bdb8c7',
-  'scrollbar-thumb-hover': '#9a95a6',
+  'scrollbar-thumb': '#b3adbf',
+  'scrollbar-thumb-hover': '#8f889c',
   'code-bg': '#dfdde4',
 
   'emboss-light': 'rgba(255, 255, 255, 0.92)',
   'emboss-shade': 'rgba(74, 62, 96, 0.26)',
   'emboss-edge': '#aaa4b6',
   'emboss-float': '#eeedf1',
+  'emboss-cast': '0 1px 2px rgba(52, 44, 66, 0.24), 0 10px 24px rgba(52, 44, 66, 0.28)',
   'emboss-thumb': '#f3f2f5',
   /* No lit halo around what floats: it would glow over whatever is below. */
   'shadow-lg':
@@ -184,10 +190,10 @@ $dark: (
   'surface-inverse': '#eeecf2',
   'overlay-scrim': 'rgba(8, 7, 11, 0.55)',
 
-  'text': '#f2f0f6',
+  'text': '#f7f5fa',
   'text-muted': '#c4bfcf',
   'text-subtle': '#aaa4b8',
-  'text-inverse': '#1d1a24',
+  'text-inverse': '#100d16',
   'text-disabled': '#6b6677',
 
   'border': '#3e3a48',
@@ -196,16 +202,16 @@ $dark: (
 
   'hover-overlay': 'rgba(255, 255, 255, 0.05)',
   'active-overlay': 'rgba(255, 255, 255, 0.09)',
-  'selected-bg': '#482a3a',
-  'selected-text': '#f6c4dc',
+  'selected-bg': '#4d2c24',
+  'selected-text': '#ffc9b9',
 
-  'primary': '#e68ab8',
-  'primary-hover': '#ec9dc4',
-  'primary-active': '#f2b2d1',
-  'primary-contrast': '#2a0a1b',
-  'primary-subtle': '#482a3a',
-  'primary-subtle-hover': '#553245',
-  'primary-subtle-text': '#f6c4dc',
+  'primary': '#ff8b6c',
+  'primary-hover': '#ffa187',
+  'primary-active': '#ffb8a4',
+  'primary-contrast': '#300b02',
+  'primary-subtle': '#4d2c24',
+  'primary-subtle-hover': '#5b352b',
+  'primary-subtle-text': '#ffc9b9',
 
   'success': '#5fcf92',
   'success-hover': '#7cdba7',
@@ -213,18 +219,18 @@ $dark: (
   'success-subtle': '#21392d',
   'success-subtle-text': '#a3e8c2',
 
-  'warning': '#f0a94b',
-  'warning-hover': '#f4bb70',
-  'warning-contrast': '#2b1802',
-  'warning-subtle': '#403120',
-  'warning-subtle-text': '#f7cf98',
+  'warning': '#e6bf4c',
+  'warning-hover': '#ecce74',
+  'warning-contrast': '#261b02',
+  'warning-subtle': '#3c3520',
+  'warning-subtle-text': '#f2da92',
 
-  'danger': '#ef6f76',
-  'danger-hover': '#f38a90',
-  'danger-contrast': '#2c0709',
-  'danger-text': '#ff9aa0',
-  'danger-subtle': '#46272b',
-  'danger-subtle-text': '#ffbfc2',
+  'danger': '#f26d98',
+  'danger-hover': '#f589ac',
+  'danger-contrast': '#2e0514',
+  'danger-text': '#ff9dbb',
+  'danger-subtle': '#482432',
+  'danger-subtle-text': '#ffc0d2',
 
   'info': '#6cb8e6',
   'info-hover': '#8ac7ec',
@@ -236,18 +242,19 @@ $dark: (
   'neutral-subtle-hover': '#454150',
   'neutral-subtle-text': '#d8d4e0',
 
-  'focus-ring': '#f0a3c8',
+  'focus-ring': '#ff9f85',
 
   'skeleton-base': '#34313c',
   'skeleton-shine': '#403c4a',
-  'scrollbar-thumb': '#4e495a',
-  'scrollbar-thumb-hover': '#6b6677',
+  'scrollbar-thumb': '#57515f',
+  'scrollbar-thumb-hover': '#767084',
   'code-bg': '#24222a',
 
   'emboss-light': 'rgba(255, 255, 255, 0.075)',
   'emboss-shade': 'rgba(6, 5, 9, 0.52)',
   'emboss-edge': '#57525f',
   'emboss-float': '#322f3a',
+  'emboss-cast': '0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55)',
   'emboss-thumb': '#4c4757',
   'shadow-lg':
     'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55)',
@@ -401,7 +408,7 @@ $dark: (
         border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
       }
       #{$p} .mk-fab__button#{$plain} {
-        box-shadow: var(--mk-emboss-rim), var(--mk-shadow-lg);
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-cast);
         &:active:not(:disabled) {
           box-shadow: var(--mk-emboss-rim-in);
         }
@@ -505,7 +512,7 @@ $dark: (
       :where(#{$p} :is(.mk-segmented, .mk-lens-track)) {
         position: relative;
       }
-      #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain}::before {
+      #{$p} :is(.mk-button-toggle-group, :where(.mk-tabs--pill) .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain}::before {
         content: '';
         position: absolute;
         z-index: 0;
@@ -620,7 +627,7 @@ $dark: (
       }
 
       /* --- Fields ------------------------------------------------------------ */
-      #{$p} :is(#{$fields}, #{$more-fields}, .mk-prompt-box, .mk-mini-date)#{$plain} {
+      #{$p} :is(#{$fields}, #{$more-fields}, .mk-mini-date)#{$plain} {
         --mk-border: var(--mk-emboss-edge);
         background-color: var(--mk-surface-2);
         &:not(:focus-within, :disabled, [aria-disabled='true']) {
@@ -634,6 +641,21 @@ $dark: (
         }
       }
 
+      @include components($p, $plain);
+
+      /* --- Scrollbars: a bead in a groove ----------------------------------- */
+      #{$preset}#{$plain}::-webkit-scrollbar-track,
+      #{$preset} *#{$plain}::-webkit-scrollbar-track {
+        border: 2px solid transparent;
+        border-radius: var(--mk-radius-pill);
+        background: var(--mk-surface-2) padding-box;
+        box-shadow: var(--mk-emboss-press-0);
+      }
+      #{$preset}#{$plain}::-webkit-scrollbar-thumb,
+      #{$preset} *#{$plain}::-webkit-scrollbar-thumb {
+        box-shadow: var(--mk-emboss-rim);
+      }
+
       /* --- Lifted off the sheet ---------------------------------------------- */
       #{$p} :is(#{$small-panels})#{$plain} {
         background-color: var(--mk-emboss-float);
@@ -645,6 +667,10 @@ $dark: (
         background-color: var(--mk-emboss-float);
         border-color: transparent;
         box-shadow: var(--mk-shadow-xl);
+      }
+      /* Shut, it waits just off screen: no shadow back onto the page. */
+      #{$p} .mk-drawer:not(.mk-drawer--open)#{$plain} .mk-drawer__panel {
+        box-shadow: none;
       }
       #{$p} :is(#{$small-panels}, #{$large-panels})#{$plain} :is(#{$clear}) {
         background-color: transparent;

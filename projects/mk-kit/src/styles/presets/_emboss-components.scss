@@ -1,0 +1,144 @@
+// The `emboss` preset, part two: the components beyond the everyday controls.
+// A partial of `emboss.scss`. Every element gets one of six roles:
+//   $sheets-raised  a sheet that holds content
+//   $keys           a small thing to press
+//   $wells          a hollow that holds content
+//   $slots          a hollow to type into, with an edge line
+//   $labels         a printed label: a shallow dent, never raised, it is no button
+//   $inlays         a coloured piece let into the sheet
+// Charts and pictures are printed on the sheet and keep no relief of their own.
+
+$sheets-raised: '.mk-org-chart__node, .mk-file-upload__item, .mk-chat-message__tool, .mk-chat-message__file, .mk-embed-block__card, .mk-media-gallery__tile, .mk-code-editor__frame, .mk-table--stacked .mk-table__row, .mk-transfer-list__list, .mk-avatar, .mk-avatar-group__overflow, .mk-carousel__viewport';
+$keys: '.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut';
+$wells: '.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array';
+$dashed: '.mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column';
+$slots: '.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type="text"], .mk-image-block__field input[type="url"], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field';
+$labels: '.mk-badge--soft, .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count, .mk-chat-message__system, .mk-card-number-input__brand';
+$inlays: '.mk-badge--solid, .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge, .mk-carousel__dot--active, .mk-timeline-item__dot, .mk-event-calendar__block, .mk-color-picker__swatch, .mk-color-picker__preset:not(.mk-color-picker__preset--active), .mk-file-upload__bar, .mk-loading-bar__fill, .mk-button-block__swatch';
+$held: '.mk-columns-settings__count--active, .mk-button-block__pill--active, .mk-image-block__align--active, .mk-month-picker__cell--selected, .mk-query-group__toggle--active, .mk-on-screen-keyboard__key--active';
+$ticks: '.mk-listbox__box, .mk-transfer-list__check, .mk-multi-select__check, .mk-media-gallery__check-box';
+$rows: '.mk-tree__item--selected, .mk-listbox__option--selected, .mk-transfer-list__option--checked';
+$grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel__dot:not(.mk-carousel__dot--active), .mk-bottom-sheet__handle, .mk-on-screen-keyboard__space-bar';
+
+@mixin components($p, $plain) {
+  #{$p} :is(#{$sheets-raised})#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+
+  #{$p} :is(#{$keys})#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+    &:active:not(:disabled) {
+      box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+  #{$p} :is(.mk-tour__btn--primary, .mk-log-viewer__follow, .mk-cta:not(.mk-cta--soft))#{$plain} {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+    &:active {
+      box-shadow: var(--mk-emboss-rim-in);
+    }
+  }
+  #{$p} .mk-cta--soft#{$plain} {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  #{$p} :is(#{$held})#{$plain} {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+
+  #{$p} :is(#{$wells}, #{$dashed})#{$plain} {
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  #{$p} :is(#{$wells})#{$plain} {
+    border-color: transparent;
+  }
+  #{$p} :is(#{$dashed})#{$plain} {
+    border-color: var(--mk-emboss-edge);
+  }
+  /* The active half of a pressed pair is what stands up in it. */
+  #{$p} .mk-query-group__toggle--active#{$plain} {
+    border-radius: var(--mk-radius-sm);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+
+  #{$p} :is(#{$slots})#{$plain} {
+    --mk-border: var(--mk-emboss-edge);
+    background-color: var(--mk-surface-2);
+    &:not(:focus, :focus-within, :disabled, [aria-disabled='true']) {
+      box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+  #{$p} :is(#{$ticks})#{$plain} {
+    border-radius: 5px;
+    box-shadow: var(--mk-emboss-press-1);
+  }
+
+  #{$p} :is(#{$labels})#{$plain} {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  #{$p} :is(#{$inlays})#{$plain} {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  #{$p} :is(#{$rows})#{$plain} {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  #{$p} :is(#{$grooves})#{$plain} {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+
+  /* Lines are scored into the sheet: one side in shade, one in light. */
+  #{$p} .mk-divider:not(.mk-divider--vertical)#{$plain}::before,
+  #{$p} .mk-divider:not(.mk-divider--vertical)#{$plain}::after {
+    box-shadow: 0 1px 0 var(--mk-emboss-light);
+  }
+  #{$p} :is(.mk-timeline-item__connector, .mk-stepper__connector, .mk-splitter__separator)#{$plain} {
+    box-shadow: 1px 1px 0 var(--mk-emboss-light);
+  }
+
+  /* A tinted sheet, the size of a card but not to be pressed. */
+  #{$p} :is(.mk-alert, .mk-banner__box, .mk-form-error-summary)#{$plain} {
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  #{$p} .mk-alert--solid#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+
+  /* Dark pieces and coloured ones that float cast a shadow and nothing else:
+     the light edge of a sheet would draw a white line on them. */
+  #{$p} :is(.mk-tooltip, .mk-snackbar, .mk-rich-text__toolbar, .mk-chat__jump, .mk-log-viewer__follow)#{$plain} {
+    box-shadow: var(--mk-emboss-cast);
+  }
+  #{$p} .mk-rich-text__tool--active#{$plain} {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+
+  /* The cropper's own range input: its parts cannot be listed together. */
+  #{$p} .mk-image-cropper__range#{$plain}::-webkit-slider-runnable-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  #{$p} .mk-image-cropper__range#{$plain}::-moz-range-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+
+  /* Today, on the pressed head of the grid. */
+  #{$p} .mk-event-calendar__col-head--today#{$plain} {
+    color: var(--mk-primary-subtle-text);
+  }
+  /* The strip under a chat is the same sheet as the chat. */
+  #{$p} .mk-chat__composer#{$plain} {
+    background-color: transparent;
+  }
+  /* Quiet page numbers rise under the pointer, like ghost buttons. */
+  #{$p} .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled)#{$plain} {
+    border-color: transparent;
+    &:hover {
+      box-shadow: var(--mk-emboss-raise-1);
+    }
+    &:active {
+      box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+}

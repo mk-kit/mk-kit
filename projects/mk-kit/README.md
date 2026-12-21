@@ -63,6 +63,10 @@ background, text colour, fonts and themed scrollbars apply:
 <body class="mk-app">
 ```
 
+Scrollbars take `--mk-scrollbar-thumb`, `--mk-scrollbar-thumb-hover` and
+`--mk-scrollbar-size`. Setting `scrollbar-width` or `scrollbar-color` yourself
+makes Chrome drop the drawn ones.
+
 **3. Use components** — everything is standalone; import what you need:
 
 ```ts
@@ -212,6 +216,7 @@ pressed in, menus and dialogs are lifted off:
 Depth never carries a state alone: a choice also takes the accent colour, fields
 keep an edge line, focus keeps its ring. `--mk-emboss-x` / `--mk-emboss-y` (−1 to
 1) turn the lamp and `--mk-emboss-depth` sets the relief (0 is flat).
+The accent is a warm red; danger is a cooler crimson, so the two stay apart.
 `class="mk-emboss"` and `class="mk-deboss"` raise or press in panels of your own.
 Live example at <https://mk-kit.dev/examples/emboss>.
 

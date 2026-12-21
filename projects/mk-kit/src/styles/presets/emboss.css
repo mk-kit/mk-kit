@@ -29,6 +29,9 @@
  *                             the sliding selection for your own switch or
  *                             menu, with the `mkSelectionLens` directive.
  *
+ * The accent is a warm red. So that it does not read as a warning, danger is a
+ * cooler crimson and warning a yellow brown.
+ *
  * Tuning — override on the same element:
  *   --mk-emboss-depth         1 as designed, 0 flat, up to about 2
  *   --mk-emboss-x, --mk-emboss-y
@@ -60,6 +63,7 @@
     --mk-emboss-raise-1: calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.4px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.8px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
     --mk-emboss-raise-2: calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(11px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(12px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
     --mk-emboss-raise-3: calc(-9px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-9px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(19.8px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(9px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(9px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(21.6px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-emboss-press-0: inset calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2.2px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2px * var(--mk-emboss-depth)) var(--mk-emboss-light);
     --mk-emboss-press-1: inset calc(1.5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1.5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(3.3px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-1.5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1.5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(3px * var(--mk-emboss-depth)) var(--mk-emboss-light);
     --mk-emboss-press-2: inset calc(3px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(3px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(6.6px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-3px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-3px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(6px * var(--mk-emboss-depth)) var(--mk-emboss-light);
     --mk-emboss-rim: inset calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 1px rgba(255, 255, 255, 0.4), inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 1px rgba(0, 0, 0, 0.24);
@@ -83,31 +87,31 @@
     --mk-border-subtle: #d7d4dd;
     --mk-hover-overlay: rgba(52, 44, 66, 0.05);
     --mk-active-overlay: rgba(52, 44, 66, 0.1);
-    --mk-selected-bg: #e6d3df;
-    --mk-selected-text: #6f1f4c;
-    --mk-primary: #86285c;
-    --mk-primary-hover: #76214f;
-    --mk-primary-active: #631a42;
+    --mk-selected-bg: #efd6ce;
+    --mk-selected-text: #7d200d;
+    --mk-primary: #b8351b;
+    --mk-primary-hover: #a22d16;
+    --mk-primary-active: #882410;
     --mk-primary-contrast: #ffffff;
-    --mk-primary-subtle: #e6d3df;
-    --mk-primary-subtle-hover: #dfc6d5;
-    --mk-primary-subtle-text: #6f1f4c;
+    --mk-primary-subtle: #efd6ce;
+    --mk-primary-subtle-hover: #e9c7bc;
+    --mk-primary-subtle-text: #7d200d;
     --mk-success: #176b3a;
     --mk-success-hover: #125a30;
     --mk-success-contrast: #ffffff;
     --mk-success-subtle: #d2e4d8;
     --mk-success-subtle-text: #0f4f2a;
-    --mk-warning: #92450a;
-    --mk-warning-hover: #7b3907;
+    --mk-warning: #7a5200;
+    --mk-warning-hover: #654400;
     --mk-warning-contrast: #ffffff;
-    --mk-warning-subtle: #eddec8;
-    --mk-warning-subtle-text: #6d3406;
-    --mk-danger: #b8232d;
-    --mk-danger-hover: #9f1c25;
+    --mk-warning-subtle: #eae0c4;
+    --mk-warning-subtle-text: #5a3d00;
+    --mk-danger: #a3123f;
+    --mk-danger-hover: #8c0e35;
     --mk-danger-contrast: #ffffff;
-    --mk-danger-text: #9c1a23;
-    --mk-danger-subtle: #eed2d3;
-    --mk-danger-subtle-text: #85151d;
+    --mk-danger-text: #960f39;
+    --mk-danger-subtle: #eed0da;
+    --mk-danger-subtle-text: #7c0c2f;
     --mk-info: #1b5e86;
     --mk-info-hover: #154d6f;
     --mk-info-contrast: #ffffff;
@@ -116,16 +120,17 @@
     --mk-neutral-subtle: #dbd8e1;
     --mk-neutral-subtle-hover: #d0ccd8;
     --mk-neutral-subtle-text: #37323f;
-    --mk-focus-ring: #86285c;
+    --mk-focus-ring: #b8351b;
     --mk-skeleton-base: #d9d6df;
     --mk-skeleton-shine: #e7e6eb;
-    --mk-scrollbar-thumb: #bdb8c7;
-    --mk-scrollbar-thumb-hover: #9a95a6;
+    --mk-scrollbar-thumb: #b3adbf;
+    --mk-scrollbar-thumb-hover: #8f889c;
     --mk-code-bg: #dfdde4;
     --mk-emboss-light: rgba(255, 255, 255, 0.92);
     --mk-emboss-shade: rgba(74, 62, 96, 0.26);
     --mk-emboss-edge: #aaa4b6;
     --mk-emboss-float: #eeedf1;
+    --mk-emboss-cast: 0 1px 2px rgba(52, 44, 66, 0.24), 0 10px 24px rgba(52, 44, 66, 0.28);
     --mk-emboss-thumb: #f3f2f5;
     --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 14px 34px rgba(52, 44, 66, 0.28);
     --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 30px 70px rgba(52, 44, 66, 0.36);
@@ -142,41 +147,41 @@
     --mk-surface-3: #393643;
     --mk-surface-inverse: #eeecf2;
     --mk-overlay-scrim: rgba(8, 7, 11, 0.55);
-    --mk-text: #f2f0f6;
+    --mk-text: #f7f5fa;
     --mk-text-muted: #c4bfcf;
     --mk-text-subtle: #aaa4b8;
-    --mk-text-inverse: #1d1a24;
+    --mk-text-inverse: #100d16;
     --mk-text-disabled: #6b6677;
     --mk-border: #3e3a48;
     --mk-border-strong: #837d91;
     --mk-border-subtle: #34313c;
     --mk-hover-overlay: rgba(255, 255, 255, 0.05);
     --mk-active-overlay: rgba(255, 255, 255, 0.09);
-    --mk-selected-bg: #482a3a;
-    --mk-selected-text: #f6c4dc;
-    --mk-primary: #e68ab8;
-    --mk-primary-hover: #ec9dc4;
-    --mk-primary-active: #f2b2d1;
-    --mk-primary-contrast: #2a0a1b;
-    --mk-primary-subtle: #482a3a;
-    --mk-primary-subtle-hover: #553245;
-    --mk-primary-subtle-text: #f6c4dc;
+    --mk-selected-bg: #4d2c24;
+    --mk-selected-text: #ffc9b9;
+    --mk-primary: #ff8b6c;
+    --mk-primary-hover: #ffa187;
+    --mk-primary-active: #ffb8a4;
+    --mk-primary-contrast: #300b02;
+    --mk-primary-subtle: #4d2c24;
+    --mk-primary-subtle-hover: #5b352b;
+    --mk-primary-subtle-text: #ffc9b9;
     --mk-success: #5fcf92;
     --mk-success-hover: #7cdba7;
     --mk-success-contrast: #062414;
     --mk-success-subtle: #21392d;
     --mk-success-subtle-text: #a3e8c2;
-    --mk-warning: #f0a94b;
-    --mk-warning-hover: #f4bb70;
-    --mk-warning-contrast: #2b1802;
-    --mk-warning-subtle: #403120;
-    --mk-warning-subtle-text: #f7cf98;
-    --mk-danger: #ef6f76;
-    --mk-danger-hover: #f38a90;
-    --mk-danger-contrast: #2c0709;
-    --mk-danger-text: #ff9aa0;
-    --mk-danger-subtle: #46272b;
-    --mk-danger-subtle-text: #ffbfc2;
+    --mk-warning: #e6bf4c;
+    --mk-warning-hover: #ecce74;
+    --mk-warning-contrast: #261b02;
+    --mk-warning-subtle: #3c3520;
+    --mk-warning-subtle-text: #f2da92;
+    --mk-danger: #f26d98;
+    --mk-danger-hover: #f589ac;
+    --mk-danger-contrast: #2e0514;
+    --mk-danger-text: #ff9dbb;
+    --mk-danger-subtle: #482432;
+    --mk-danger-subtle-text: #ffc0d2;
     --mk-info: #6cb8e6;
     --mk-info-hover: #8ac7ec;
     --mk-info-contrast: #04202f;
@@ -185,16 +190,17 @@
     --mk-neutral-subtle: #393643;
     --mk-neutral-subtle-hover: #454150;
     --mk-neutral-subtle-text: #d8d4e0;
-    --mk-focus-ring: #f0a3c8;
+    --mk-focus-ring: #ff9f85;
     --mk-skeleton-base: #34313c;
     --mk-skeleton-shine: #403c4a;
-    --mk-scrollbar-thumb: #4e495a;
-    --mk-scrollbar-thumb-hover: #6b6677;
+    --mk-scrollbar-thumb: #57515f;
+    --mk-scrollbar-thumb-hover: #767084;
     --mk-code-bg: #24222a;
     --mk-emboss-light: rgba(255, 255, 255, 0.075);
     --mk-emboss-shade: rgba(6, 5, 9, 0.52);
     --mk-emboss-edge: #57525f;
     --mk-emboss-float: #322f3a;
+    --mk-emboss-cast: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
     --mk-emboss-thumb: #4c4757;
     --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55);
     --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65);
@@ -211,41 +217,41 @@
     --mk-surface-3: #393643;
     --mk-surface-inverse: #eeecf2;
     --mk-overlay-scrim: rgba(8, 7, 11, 0.55);
-    --mk-text: #f2f0f6;
+    --mk-text: #f7f5fa;
     --mk-text-muted: #c4bfcf;
     --mk-text-subtle: #aaa4b8;
-    --mk-text-inverse: #1d1a24;
+    --mk-text-inverse: #100d16;
     --mk-text-disabled: #6b6677;
     --mk-border: #3e3a48;
     --mk-border-strong: #837d91;
     --mk-border-subtle: #34313c;
     --mk-hover-overlay: rgba(255, 255, 255, 0.05);
     --mk-active-overlay: rgba(255, 255, 255, 0.09);
-    --mk-selected-bg: #482a3a;
-    --mk-selected-text: #f6c4dc;
-    --mk-primary: #e68ab8;
-    --mk-primary-hover: #ec9dc4;
-    --mk-primary-active: #f2b2d1;
-    --mk-primary-contrast: #2a0a1b;
-    --mk-primary-subtle: #482a3a;
-    --mk-primary-subtle-hover: #553245;
-    --mk-primary-subtle-text: #f6c4dc;
+    --mk-selected-bg: #4d2c24;
+    --mk-selected-text: #ffc9b9;
+    --mk-primary: #ff8b6c;
+    --mk-primary-hover: #ffa187;
+    --mk-primary-active: #ffb8a4;
+    --mk-primary-contrast: #300b02;
+    --mk-primary-subtle: #4d2c24;
+    --mk-primary-subtle-hover: #5b352b;
+    --mk-primary-subtle-text: #ffc9b9;
     --mk-success: #5fcf92;
     --mk-success-hover: #7cdba7;
     --mk-success-contrast: #062414;
     --mk-success-subtle: #21392d;
     --mk-success-subtle-text: #a3e8c2;
-    --mk-warning: #f0a94b;
-    --mk-warning-hover: #f4bb70;
-    --mk-warning-contrast: #2b1802;
-    --mk-warning-subtle: #403120;
-    --mk-warning-subtle-text: #f7cf98;
-    --mk-danger: #ef6f76;
-    --mk-danger-hover: #f38a90;
-    --mk-danger-contrast: #2c0709;
-    --mk-danger-text: #ff9aa0;
-    --mk-danger-subtle: #46272b;
-    --mk-danger-subtle-text: #ffbfc2;
+    --mk-warning: #e6bf4c;
+    --mk-warning-hover: #ecce74;
+    --mk-warning-contrast: #261b02;
+    --mk-warning-subtle: #3c3520;
+    --mk-warning-subtle-text: #f2da92;
+    --mk-danger: #f26d98;
+    --mk-danger-hover: #f589ac;
+    --mk-danger-contrast: #2e0514;
+    --mk-danger-text: #ff9dbb;
+    --mk-danger-subtle: #482432;
+    --mk-danger-subtle-text: #ffc0d2;
     --mk-info: #6cb8e6;
     --mk-info-hover: #8ac7ec;
     --mk-info-contrast: #04202f;
@@ -254,16 +260,17 @@
     --mk-neutral-subtle: #393643;
     --mk-neutral-subtle-hover: #454150;
     --mk-neutral-subtle-text: #d8d4e0;
-    --mk-focus-ring: #f0a3c8;
+    --mk-focus-ring: #ff9f85;
     --mk-skeleton-base: #34313c;
     --mk-skeleton-shine: #403c4a;
-    --mk-scrollbar-thumb: #4e495a;
-    --mk-scrollbar-thumb-hover: #6b6677;
+    --mk-scrollbar-thumb: #57515f;
+    --mk-scrollbar-thumb-hover: #767084;
     --mk-code-bg: #24222a;
     --mk-emboss-light: rgba(255, 255, 255, 0.075);
     --mk-emboss-shade: rgba(6, 5, 9, 0.52);
     --mk-emboss-edge: #57525f;
     --mk-emboss-float: #322f3a;
+    --mk-emboss-cast: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
     --mk-emboss-thumb: #4c4757;
     --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55);
     --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65);
@@ -366,7 +373,7 @@
     border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
   }
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-fab__button:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
-    box-shadow: var(--mk-emboss-rim), var(--mk-shadow-lg);
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-cast);
   }
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-fab__button:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active:not(:disabled) {
     box-shadow: var(--mk-emboss-rim-in);
@@ -467,7 +474,7 @@
   :where([data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-segmented, .mk-lens-track)) {
     position: relative;
   }
-  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, :where(.mk-tabs--pill) .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
     content: "";
     position: absolute;
     z-index: 0;
@@ -571,11 +578,11 @@
     box-shadow: var(--mk-emboss-raise-1);
   }
   /* --- Fields ------------------------------------------------------------ */
-  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-prompt-box, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
     --mk-border: var(--mk-emboss-edge);
     background-color: var(--mk-surface-2);
   }
-  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-prompt-box, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(:focus-within, :disabled, [aria-disabled=true]) {
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(:focus-within, :disabled, [aria-disabled=true]) {
     box-shadow: var(--mk-emboss-press-1);
   }
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-number-input__btn:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
@@ -583,6 +590,129 @@
   }
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-number-input__btn:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover:not(:disabled) {
     background-color: var(--mk-hover-overlay);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-org-chart__node, .mk-file-upload__item, .mk-chat-message__tool, .mk-chat-message__file, .mk-embed-block__card, .mk-media-gallery__tile, .mk-code-editor__frame, .mk-table--stacked .mk-table__row, .mk-transfer-list__list, .mk-avatar, .mk-avatar-group__overflow, .mk-carousel__viewport):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active:not(:disabled) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tour__btn--primary, .mk-log-viewer__follow, .mk-cta:not(.mk-cta--soft)):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tour__btn--primary, .mk-log-viewer__follow, .mk-cta:not(.mk-cta--soft)):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-cta--soft:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings__count--active, .mk-button-block__pill--active, .mk-image-block__align--active, .mk-month-picker__cell--selected, .mk-query-group__toggle--active, .mk-on-screen-keyboard__key--active):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array, .mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: var(--mk-emboss-edge);
+  }
+  /* The active half of a pressed pair is what stands up in it. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-query-group__toggle--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: var(--mk-radius-sm);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type=text], .mk-image-block__field input[type=url], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    --mk-border: var(--mk-emboss-edge);
+    background-color: var(--mk-surface-2);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type=text], .mk-image-block__field input[type=url], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(:focus, :focus-within, :disabled, [aria-disabled=true]) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-listbox__box, .mk-transfer-list__check, .mk-multi-select__check, .mk-media-gallery__check-box):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: 5px;
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-badge--soft, .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count, .mk-chat-message__system, .mk-card-number-input__brand):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-badge--solid, .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge, .mk-carousel__dot--active, .mk-timeline-item__dot, .mk-event-calendar__block, .mk-color-picker__swatch, .mk-color-picker__preset:not(.mk-color-picker__preset--active), .mk-file-upload__bar, .mk-loading-bar__fill, .mk-button-block__swatch):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tree__item--selected, .mk-listbox__option--selected, .mk-transfer-list__option--checked):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel__dot:not(.mk-carousel__dot--active), .mk-bottom-sheet__handle, .mk-on-screen-keyboard__space-bar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  /* Lines are scored into the sheet: one side in shade, one in light. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-divider:not(.mk-divider--vertical):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before,
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-divider:not(.mk-divider--vertical):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::after {
+    box-shadow: 0 1px 0 var(--mk-emboss-light);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-timeline-item__connector, .mk-stepper__connector, .mk-splitter__separator):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: 1px 1px 0 var(--mk-emboss-light);
+  }
+  /* A tinted sheet, the size of a card but not to be pressed. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-alert, .mk-banner__box, .mk-form-error-summary):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-alert--solid:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  /* Dark pieces and coloured ones that float cast a shadow and nothing else:
+     the light edge of a sheet would draw a white line on them. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tooltip, .mk-snackbar, .mk-rich-text__toolbar, .mk-chat__jump, .mk-log-viewer__follow):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-cast);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-rich-text__tool--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  /* The cropper's own range input: its parts cannot be listed together. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-image-cropper__range:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-slider-runnable-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-image-cropper__range:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-moz-range-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* Today, on the pressed head of the grid. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-event-calendar__col-head--today:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    color: var(--mk-primary-subtle-text);
+  }
+  /* The strip under a chat is the same sheet as the chat. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chat__composer:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: transparent;
+  }
+  /* Quiet page numbers rise under the pointer, like ghost buttons. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* --- Scrollbars: a bead in a groove ----------------------------------- */
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-track,
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) *:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-track {
+    border: 2px solid transparent;
+    border-radius: var(--mk-radius-pill);
+    background: var(--mk-surface-2) padding-box;
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-thumb,
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) *:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-thumb {
+    box-shadow: var(--mk-emboss-rim);
   }
   /* --- Lifted off the sheet ---------------------------------------------- */
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
@@ -595,6 +725,10 @@
     background-color: var(--mk-emboss-float);
     border-color: transparent;
     box-shadow: var(--mk-shadow-xl);
+  }
+  /* Shut, it waits just off screen: no shadow back onto the page. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-drawer:not(.mk-drawer--open):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-drawer__panel {
+    box-shadow: none;
   }
   [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) :is(.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar) {
     background-color: transparent;

@@ -13,12 +13,16 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
   What you press is raised, what you fill or choose is pressed in, what floats is lifted off.
   A choice also takes the accent colour and fields keep an edge line, so nothing depends on
   a shadow alone; text pairs are held to WCAG AA. Steps aside for high contrast and forced
-  colours.
+  colours. The accent is a warm red; danger is a cooler crimson, so the two stay apart. It
+  covers every component; charts and pictures are printed on the sheet, without relief.
 - **`--mk-emboss-x`, `--mk-emboss-y`, `--mk-emboss-depth`** — where the shadows fall and how
   deep the relief is. **`.mk-emboss` / `.mk-deboss`** — the sheet raised or pressed in, for
   your own panels. `.mk-segmented` and `.mk-lens-track` work here too.
-- **Docs: an [Emboss example](https://mk-kit.dev/examples/emboss)** with a lamp to turn, and
-  Emboss as a third style of the site (home page and Appearance menu).
+- **`--mk-scrollbar-size`** — the room a drawn scrollbar takes (11px).
+- **Docs: an [Emboss example](https://mk-kit.dev/examples/emboss)** — the poster wall, the
+  dashboard and the forms of the glass example in the other material, with a lamp to turn.
+  Emboss is also a third style of the site (home page and Appearance menu) and has its own
+  section on the home page and under Theming.
 - **`glass` preset: the lens is liquid.** The selection of
   `mk-button-toggle-group` and pill `mk-tabs` flows to the next choice: its
   front edge runs ahead, the back one catches up, and it is pinched on the way.
@@ -68,8 +72,20 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
   material and print the tokens. It also tries out bending the page behind a pane (Chromium
   only, not part of the library yet). The home page has a small version.
 
+### Changed
+
+- **Scrollbars look the same everywhere.** The page's own scrollbar is themed too when
+  `.mk-app` or a preset is on `<body>` or `<html>`, and so is everything inside a preset.
+  In Chrome, Edge and Safari it is a pill that fills out under the pointer. Every theme and
+  preset has a thumb that can be seen (`momentum`'s was almost the colour of the page).
+  If you set `scrollbar-width` or `scrollbar-color` yourself, Chrome uses those instead.
+  Forced colours keep the system scrollbar.
+- `mk-app-shell`: scrolling past the end of the sidebar no longer scrolls the page.
+
 ### Fixed
 
+- Chrome drew plain square scrollbars: the standard `scrollbar-color` was set as well and
+  switched the themed ones off.
 - `glass` on an element inside a page that wears another preset now gets its control
   styles too; before, only the colours changed.
 - `mk-rating`: the stars have the size they were meant to have (18, 24 and 32px). They were

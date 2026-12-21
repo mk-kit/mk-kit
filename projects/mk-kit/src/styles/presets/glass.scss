@@ -193,8 +193,8 @@ $glass-light: (
 
   'skeleton-base': '#e4e8f0',
   'skeleton-shine': '#f4f6fa',
-  'scrollbar-thumb': '#c3cad8',
-  'scrollbar-thumb-hover': '#a3a9b8',
+  'scrollbar-thumb': 'rgba(70, 82, 112, 0.36)',
+  'scrollbar-thumb-hover': 'rgba(70, 82, 112, 0.6)',
   'code-bg': '#f0f3f8',
 
   'glass-tint': '#f9faff',
@@ -292,8 +292,8 @@ $glass-dark: (
 
   'skeleton-base': '#222734',
   'skeleton-shine': '#2f3545',
-  'scrollbar-thumb': '#3d4457',
-  'scrollbar-thumb-hover': '#565d70',
+  'scrollbar-thumb': 'rgba(214, 224, 255, 0.26)',
+  'scrollbar-thumb-hover': 'rgba(214, 224, 255, 0.46)',
   'code-bg': '#1e222e',
 
   'glass-tint': '#12151f',
@@ -540,6 +540,10 @@ $plain: ":not(:is([data-mk-contrast='high'], :where([data-mk-preset='glass']) [d
           border: 0;
           border-radius: var(--mk-radius-xl);
           box-shadow: var(--mk-glass-rim), var(--mk-shadow-sm);
+          /* the bar ends where the round corners begin */
+          &::-webkit-scrollbar-track {
+            margin-block: var(--mk-radius-xl);
+          }
         }
       }
     }

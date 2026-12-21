@@ -200,8 +200,9 @@
   /* Backdrops / misc */
   --mk-skeleton-base: #e8ebee;
   --mk-skeleton-shine: #f4f6f8;
-  --mk-scrollbar-thumb: #cbd1d9;
-  --mk-scrollbar-thumb-hover: #adb5c0;
+  --mk-scrollbar-size: 11px;
+  --mk-scrollbar-thumb: #b4bcc7;
+  --mk-scrollbar-thumb-hover: #8d97a5;
   --mk-code-bg: #f1f3f5;
 
   /* Categorical chart palette — validated colorblind-safe, fixed order.
@@ -293,8 +294,8 @@ $mk-dark: (
 
   'skeleton-base': '#232b34',
   'skeleton-shine': '#2f3945',
-  'scrollbar-thumb': '#3a444f',
-  'scrollbar-thumb-hover': '#4b545f',
+  'scrollbar-thumb': '#46515e',
+  'scrollbar-thumb-hover': '#66727f',
   'code-bg': '#1e252e',
 
   'chart-1': '#6366f1',
@@ -708,24 +709,49 @@ body.mk-app {
   outline-offset: var(--mk-focus-ring-offset);
 }
 
-/* Themed scrollbars (progressive enhancement) */
-.mk-app * {
-  scrollbar-color: var(--mk-scrollbar-thumb) transparent;
-  scrollbar-width: thin;
+/* Themed scrollbars, for everything inside `.mk-app` or a preset, and for the
+   page itself when one of them is on <html> or <body>. Colours and width come
+   from the `--mk-scrollbar-*` tokens, so every theme and preset carries its own.
+
+   Where a scrollbar can be drawn (Chrome, Edge, Safari): a pill with room around
+   it, which fills out under the pointer. The standard properties must stay away
+   there: setting them makes Chrome ignore the drawn one. */
+$scrollers: ':is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)';
+$page: 'html:has(> body:is(.mk-app, [data-mk-preset]))';
+
+@supports not selector(::-webkit-scrollbar) {
+  #{$scrollers} {
+    scrollbar-color: var(--mk-scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+  #{$page} {
+    scrollbar-color: var(--mk-scrollbar-thumb) transparent;
+  }
 }
-.mk-app *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-.mk-app *::-webkit-scrollbar-thumb {
-  background: var(--mk-scrollbar-thumb);
-  border-radius: var(--mk-radius-pill);
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-.mk-app *::-webkit-scrollbar-thumb:hover {
-  background: var(--mk-scrollbar-thumb-hover);
-  background-clip: content-box;
+// Forced colours keep the system's own scrollbar: a drawn one would vanish.
+@media not (forced-colors: active) {
+  #{$scrollers},
+  #{$page} {
+    &::-webkit-scrollbar {
+      width: var(--mk-scrollbar-size);
+      height: var(--mk-scrollbar-size);
+    }
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      min-width: 2rem;
+      min-height: 2rem;
+      border: 3px solid transparent;
+      border-radius: var(--mk-radius-pill);
+      background: var(--mk-scrollbar-thumb) padding-box;
+    }
+    &::-webkit-scrollbar-thumb:is(:hover, :active) {
+      border-width: 2px;
+      background-color: var(--mk-scrollbar-thumb-hover);
+    }
+  }
 }
 
 /* Body-level overlay chrome.
