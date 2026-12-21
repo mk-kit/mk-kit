@@ -1,0 +1,750 @@
+/* Text fields and everything that looks like one. */
+/* In-flow components with a surface of their own. */
+/* Code keeps most of its fill: its colours are tuned for it. */
+/* Small controls that lie over pictures and other content. */
+/* Small floating panels. The inner surfaces listed in $clear go transparent. */
+/* Large panels that carry forms and prose. */
+/* A solid strip or widget inside a panel would hide the glass. */
+/* =========================================================================
+ * Emboss — one sheet of material under one lamp
+ * -------------------------------------------------------------------------
+ *   import '@mk-kit/ui/styles.css';
+ *   import '@mk-kit/ui/presets/emboss.css';
+ *   <html data-mk-preset="emboss">
+ *
+ * The page, the cards and the controls are the same sheet. Depth says what a
+ * thing does:
+ *   - RAISED: what you can press. Buttons, chips, thumbs, cards.
+ *   - PRESSED IN: what you fill, and what is chosen. Fields, tracks, code, the
+ *     current page, the current menu entry, a button while it is held.
+ *   - LIFTED OFF: what floats. Menus, dialogs, drawers, toasts.
+ *
+ * Depth never carries a state alone: whatever is chosen also takes the accent
+ * colour, fields and boxes keep an edge line, and focus is the usual ring.
+ *
+ * Extras:
+ *   .mk-emboss, .mk-deboss    the sheet raised, or pressed in, for your own
+ *                             panels and wells.
+ *   .mk-segmented, .mk-lens-track
+ *                             the sliding selection for your own switch or
+ *                             menu, with the `mkSelectionLens` directive.
+ *
+ * The accent is a warm red. So that it does not read as a warning, danger is a
+ * cooler crimson and warning a yellow brown.
+ *
+ * Tuning — override on the same element:
+ *   --mk-emboss-depth         1 as designed, 0 flat, up to about 2
+ *   --mk-emboss-x, --mk-emboss-y
+ *                             where shadows fall, -1 to 1 each. 1 and 1 (the
+ *                             default) is a lamp at the top left.
+ *   --mk-emboss-light, --mk-emboss-shade
+ *                             the lit and the shaded side
+ *   --mk-emboss-edge          the line around fields
+ *
+ * Text pairs are held to WCAG AA (`contrast-smoke.spec.ts`). The whole preset
+ * steps aside for `data-mk-contrast="high"`, `prefers-contrast: more` and
+ * forced colours, where shadows do not exist.
+ * ========================================================================= */
+/* A subtree that asks for high contrast, or wears another preset inside this
+   one, is left alone. This preset inside another one is not. */
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  /* Light (default) + the theme-independent tokens. */
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) {
+    color-scheme: light;
+    --mk-radius-xs: 6px;
+    --mk-radius-sm: 9px;
+    --mk-radius-md: 12px;
+    --mk-radius-lg: 18px;
+    --mk-radius-xl: 24px;
+    --mk-radius-2xl: 32px;
+    --mk-emboss-depth: 1;
+    --mk-emboss-x: 1;
+    --mk-emboss-y: 1;
+    --mk-emboss-raise-1: calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.4px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.8px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-emboss-raise-2: calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(11px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(12px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-emboss-raise-3: calc(-9px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-9px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(19.8px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(9px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(9px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(21.6px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-emboss-press-0: inset calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2.2px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2px * var(--mk-emboss-depth)) var(--mk-emboss-light);
+    --mk-emboss-press-1: inset calc(1.5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1.5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(3.3px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-1.5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1.5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(3px * var(--mk-emboss-depth)) var(--mk-emboss-light);
+    --mk-emboss-press-2: inset calc(3px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(3px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(6.6px * var(--mk-emboss-depth)) var(--mk-emboss-shade), inset calc(-3px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-3px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(6px * var(--mk-emboss-depth)) var(--mk-emboss-light);
+    --mk-emboss-rim: inset calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 1px rgba(255, 255, 255, 0.4), inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 1px rgba(0, 0, 0, 0.24);
+    --mk-emboss-rim-in: inset calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4px * var(--mk-emboss-depth)) rgba(0, 0, 0, 0.42), inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 1px rgba(255, 255, 255, 0.24);
+    --mk-shadow-xs: calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2.2px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(2.4px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-shadow-sm: calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.4px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(2px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(4.8px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-shadow-md: calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(11px * var(--mk-emboss-depth)) var(--mk-emboss-light), calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(5px * var(--mk-emboss-depth) * var(--mk-emboss-y)) calc(12px * var(--mk-emboss-depth)) var(--mk-emboss-shade);
+    --mk-bg: #e7e6eb;
+    --mk-surface: #e7e6eb;
+    --mk-surface-2: #dfdde4;
+    --mk-surface-3: #d3d0da;
+    --mk-surface-inverse: #2a2632;
+    --mk-overlay-scrim: rgba(52, 44, 66, 0.34);
+    --mk-text: #221f2a;
+    --mk-text-muted: #494455;
+    --mk-text-subtle: #565166;
+    --mk-text-inverse: #ffffff;
+    --mk-text-disabled: #9a95a6;
+    --mk-border: #cbc7d3;
+    --mk-border-strong: #827c8f;
+    --mk-border-subtle: #d7d4dd;
+    --mk-hover-overlay: rgba(52, 44, 66, 0.05);
+    --mk-active-overlay: rgba(52, 44, 66, 0.1);
+    --mk-selected-bg: #efd6ce;
+    --mk-selected-text: #7d200d;
+    --mk-primary: #b8351b;
+    --mk-primary-hover: #a22d16;
+    --mk-primary-active: #882410;
+    --mk-primary-contrast: #ffffff;
+    --mk-primary-subtle: #efd6ce;
+    --mk-primary-subtle-hover: #e9c7bc;
+    --mk-primary-subtle-text: #7d200d;
+    --mk-success: #176b3a;
+    --mk-success-hover: #125a30;
+    --mk-success-contrast: #ffffff;
+    --mk-success-subtle: #d2e4d8;
+    --mk-success-subtle-text: #0f4f2a;
+    --mk-warning: #7a5200;
+    --mk-warning-hover: #654400;
+    --mk-warning-contrast: #ffffff;
+    --mk-warning-subtle: #eae0c4;
+    --mk-warning-subtle-text: #5a3d00;
+    --mk-danger: #a3123f;
+    --mk-danger-hover: #8c0e35;
+    --mk-danger-contrast: #ffffff;
+    --mk-danger-text: #960f39;
+    --mk-danger-subtle: #eed0da;
+    --mk-danger-subtle-text: #7c0c2f;
+    --mk-info: #1b5e86;
+    --mk-info-hover: #154d6f;
+    --mk-info-contrast: #ffffff;
+    --mk-info-subtle: #d0dfe9;
+    --mk-info-subtle-text: #134661;
+    --mk-neutral-subtle: #dbd8e1;
+    --mk-neutral-subtle-hover: #d0ccd8;
+    --mk-neutral-subtle-text: #37323f;
+    --mk-focus-ring: #b8351b;
+    --mk-skeleton-base: #d9d6df;
+    --mk-skeleton-shine: #e7e6eb;
+    --mk-scrollbar-thumb: #b3adbf;
+    --mk-scrollbar-thumb-hover: #8f889c;
+    --mk-code-bg: #dfdde4;
+    --mk-emboss-light: rgba(255, 255, 255, 0.92);
+    --mk-emboss-shade: rgba(74, 62, 96, 0.26);
+    --mk-emboss-edge: #aaa4b6;
+    --mk-emboss-float: #eeedf1;
+    --mk-emboss-cast: 0 1px 2px rgba(52, 44, 66, 0.24), 0 10px 24px rgba(52, 44, 66, 0.28);
+    --mk-emboss-thumb: #f3f2f5;
+    --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 14px 34px rgba(52, 44, 66, 0.28);
+    --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 30px 70px rgba(52, 44, 66, 0.36);
+  }
+  /* Auto (OS) dark, unless explicitly overridden to light. */
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) and (prefers-color-scheme: dark) {
+  :root:not([data-mk-theme=light]) [data-mk-preset=emboss]:not([data-mk-contrast=high]),
+  :root:not([data-mk-theme=light])[data-mk-preset=emboss]:not([data-mk-contrast=high]) {
+    color-scheme: dark;
+    --mk-bg: #2a2830;
+    --mk-surface: #2a2830;
+    --mk-surface-2: #24222a;
+    --mk-surface-3: #393643;
+    --mk-surface-inverse: #eeecf2;
+    --mk-overlay-scrim: rgba(8, 7, 11, 0.55);
+    --mk-text: #f7f5fa;
+    --mk-text-muted: #c4bfcf;
+    --mk-text-subtle: #aaa4b8;
+    --mk-text-inverse: #100d16;
+    --mk-text-disabled: #6b6677;
+    --mk-border: #3e3a48;
+    --mk-border-strong: #837d91;
+    --mk-border-subtle: #34313c;
+    --mk-hover-overlay: rgba(255, 255, 255, 0.05);
+    --mk-active-overlay: rgba(255, 255, 255, 0.09);
+    --mk-selected-bg: #4d2c24;
+    --mk-selected-text: #ffc9b9;
+    --mk-primary: #ff8b6c;
+    --mk-primary-hover: #ffa187;
+    --mk-primary-active: #ffb8a4;
+    --mk-primary-contrast: #300b02;
+    --mk-primary-subtle: #4d2c24;
+    --mk-primary-subtle-hover: #5b352b;
+    --mk-primary-subtle-text: #ffc9b9;
+    --mk-success: #5fcf92;
+    --mk-success-hover: #7cdba7;
+    --mk-success-contrast: #062414;
+    --mk-success-subtle: #21392d;
+    --mk-success-subtle-text: #a3e8c2;
+    --mk-warning: #e6bf4c;
+    --mk-warning-hover: #ecce74;
+    --mk-warning-contrast: #261b02;
+    --mk-warning-subtle: #3c3520;
+    --mk-warning-subtle-text: #f2da92;
+    --mk-danger: #f26d98;
+    --mk-danger-hover: #f589ac;
+    --mk-danger-contrast: #2e0514;
+    --mk-danger-text: #ff9dbb;
+    --mk-danger-subtle: #482432;
+    --mk-danger-subtle-text: #ffc0d2;
+    --mk-info: #6cb8e6;
+    --mk-info-hover: #8ac7ec;
+    --mk-info-contrast: #04202f;
+    --mk-info-subtle: #223749;
+    --mk-info-subtle-text: #b5dcf5;
+    --mk-neutral-subtle: #393643;
+    --mk-neutral-subtle-hover: #454150;
+    --mk-neutral-subtle-text: #d8d4e0;
+    --mk-focus-ring: #ff9f85;
+    --mk-skeleton-base: #34313c;
+    --mk-skeleton-shine: #403c4a;
+    --mk-scrollbar-thumb: #57515f;
+    --mk-scrollbar-thumb-hover: #767084;
+    --mk-code-bg: #24222a;
+    --mk-emboss-light: rgba(255, 255, 255, 0.075);
+    --mk-emboss-shade: rgba(6, 5, 9, 0.52);
+    --mk-emboss-edge: #57525f;
+    --mk-emboss-float: #322f3a;
+    --mk-emboss-cast: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
+    --mk-emboss-thumb: #4c4757;
+    --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55);
+    --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65);
+  }
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  /* Explicit dark. */
+  [data-mk-theme=dark] [data-mk-preset=emboss]:not([data-mk-contrast=high]),
+  [data-mk-preset=emboss]:not([data-mk-contrast=high])[data-mk-theme=dark] {
+    color-scheme: dark;
+    --mk-bg: #2a2830;
+    --mk-surface: #2a2830;
+    --mk-surface-2: #24222a;
+    --mk-surface-3: #393643;
+    --mk-surface-inverse: #eeecf2;
+    --mk-overlay-scrim: rgba(8, 7, 11, 0.55);
+    --mk-text: #f7f5fa;
+    --mk-text-muted: #c4bfcf;
+    --mk-text-subtle: #aaa4b8;
+    --mk-text-inverse: #100d16;
+    --mk-text-disabled: #6b6677;
+    --mk-border: #3e3a48;
+    --mk-border-strong: #837d91;
+    --mk-border-subtle: #34313c;
+    --mk-hover-overlay: rgba(255, 255, 255, 0.05);
+    --mk-active-overlay: rgba(255, 255, 255, 0.09);
+    --mk-selected-bg: #4d2c24;
+    --mk-selected-text: #ffc9b9;
+    --mk-primary: #ff8b6c;
+    --mk-primary-hover: #ffa187;
+    --mk-primary-active: #ffb8a4;
+    --mk-primary-contrast: #300b02;
+    --mk-primary-subtle: #4d2c24;
+    --mk-primary-subtle-hover: #5b352b;
+    --mk-primary-subtle-text: #ffc9b9;
+    --mk-success: #5fcf92;
+    --mk-success-hover: #7cdba7;
+    --mk-success-contrast: #062414;
+    --mk-success-subtle: #21392d;
+    --mk-success-subtle-text: #a3e8c2;
+    --mk-warning: #e6bf4c;
+    --mk-warning-hover: #ecce74;
+    --mk-warning-contrast: #261b02;
+    --mk-warning-subtle: #3c3520;
+    --mk-warning-subtle-text: #f2da92;
+    --mk-danger: #f26d98;
+    --mk-danger-hover: #f589ac;
+    --mk-danger-contrast: #2e0514;
+    --mk-danger-text: #ff9dbb;
+    --mk-danger-subtle: #482432;
+    --mk-danger-subtle-text: #ffc0d2;
+    --mk-info: #6cb8e6;
+    --mk-info-hover: #8ac7ec;
+    --mk-info-contrast: #04202f;
+    --mk-info-subtle: #223749;
+    --mk-info-subtle-text: #b5dcf5;
+    --mk-neutral-subtle: #393643;
+    --mk-neutral-subtle-hover: #454150;
+    --mk-neutral-subtle-text: #d8d4e0;
+    --mk-focus-ring: #ff9f85;
+    --mk-skeleton-base: #34313c;
+    --mk-skeleton-shine: #403c4a;
+    --mk-scrollbar-thumb: #57515f;
+    --mk-scrollbar-thumb-hover: #767084;
+    --mk-code-bg: #24222a;
+    --mk-emboss-light: rgba(255, 255, 255, 0.075);
+    --mk-emboss-shade: rgba(6, 5, 9, 0.52);
+    --mk-emboss-edge: #57525f;
+    --mk-emboss-float: #322f3a;
+    --mk-emboss-cast: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
+    --mk-emboss-thumb: #4c4757;
+    --mk-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55);
+    --mk-shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65);
+  }
+}
+@media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  /* --- The sheet for your own markup ---------------------------------- */
+  :where([data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-emboss, .mk-deboss)) {
+    border-radius: var(--mk-radius-lg);
+  }
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-emboss:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface);
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+  }
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-deboss:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-2);
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-press-2);
+  }
+  /* --- Raised: sheets that hold content ------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-card--elevated, .mk-stat-card, .mk-accordion, .mk-profile-card, .mk-query-group, .mk-repeater__row, .mk-toolbar--bordered, .mk-block-editor, .mk-chat, .mk-event-calendar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+  }
+  /* A raised sheet on a raised sheet stands less high. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-card:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) :is(.mk-card--elevated, .mk-stat-card, .mk-accordion, .mk-event-calendar) {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* An outlined card is a line drawn in the sheet with a blunt point. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-card--outlined:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--mk-border), 0 0 0 1px var(--mk-emboss-light);
+  }
+  /* --- Pressed in: wells ---------------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-card--filled, .mk-kanban__column, .mk-file-upload__dropzone, .mk-listbox, .mk-signature-pad__canvas, .mk-code, .mk-code-editor, .mk-diff, .mk-json-viewer, .mk-log-viewer):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-2);
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-press-2);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-file-upload__dropzone:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: var(--mk-emboss-edge);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-code, .mk-log-viewer, .mk-diff):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) > :first-child {
+    background-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-kanban__column-header:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-bottom-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-kanban__card:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* --- Tables: raised, with the head pressed in ----------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-table__scroll:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-card:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-table__scroll {
+    box-shadow: 0 0 0 1px var(--mk-border-subtle);
+  }
+  /* --- Buttons ---------------------------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button:not(.mk-button--link):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    transition: box-shadow var(--mk-duration-fast) var(--mk-ease-standard), background-color var(--mk-duration-fast) var(--mk-ease-standard), color var(--mk-duration-fast) var(--mk-ease-standard), border-color var(--mk-duration-fast) var(--mk-ease-standard);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--solid:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--solid:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button--soft, .mk-button--outline):not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button--soft, .mk-button--outline):not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--outline:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--outline:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover {
+    background-color: var(--_subtle);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--ghost:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover {
+    background-color: var(--mk-surface);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--ghost:not(:disabled):not(.mk-button--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button--link:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    color: var(--_subtle-text);
+  }
+  /* A held toggle of your own stays down. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button[aria-pressed=true]:not(.mk-button--solid):not(.mk-button--link):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button.mk-split-button__toggle:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-fab__button:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-cast);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-fab__button:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active:not(:disabled) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-numeric-keypad__key:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    transition: box-shadow var(--mk-duration-fast) var(--mk-ease-standard), background-color var(--mk-duration-fast) var(--mk-ease-standard), color var(--mk-duration-fast) var(--mk-ease-standard), border-color var(--mk-duration-fast) var(--mk-ease-standard);
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-numeric-keypad__key:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active:not(:disabled) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-numeric-keypad__echo:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* --- One of several: a raised piece in a pressed track --------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button-toggle-group:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    isolation: isolate;
+    padding: 4px;
+    border-radius: calc(var(--_radius) + 4px);
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  :where([data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button-toggle-group) {
+    width: fit-content;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button-toggle-group:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-button-toggle .mk-button-toggle__btn {
+    position: relative;
+    z-index: 1;
+    height: calc(var(--_h) - 8px);
+    margin: 0;
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: var(--_radius);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-button-toggle-group:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-button-toggle--selected .mk-button-toggle__btn {
+    background-color: var(--_main);
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-tabs--pill:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-tabs__list {
+    isolation: isolate;
+    border-radius: calc(var(--mk-radius-md) + 4px);
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-tabs--pill:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-tabs__tab {
+    z-index: 1;
+    border-radius: var(--mk-radius-md);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-tabs--pill:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-tabs__tab--active {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-tabs--line:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-tabs__indicator {
+    height: 3px;
+    border-radius: var(--mk-radius-pill);
+    box-shadow: var(--mk-emboss-rim);
+  }
+  :where([data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented) {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: calc(var(--mk-radius-md) + 4px);
+  }
+  :where([data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented__item) {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    padding-inline: 1.125rem;
+    border-radius: var(--mk-radius-md);
+    font: inherit;
+    font-weight: var(--mk-font-weight-semibold, 600);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented__item:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: var(--mk-text-muted);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented__item:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):is([aria-current]:not([aria-current=false]), [aria-pressed=true], [aria-selected=true], [aria-checked=true]) {
+    color: var(--mk-primary-subtle-text);
+    background-color: var(--mk-emboss-thumb);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* The selection slides once the component has measured where it belongs
+     (`mkSelectionLens`); until then the fills above stand in. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-segmented, .mk-lens-track):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    isolation: isolate;
+  }
+  :where([data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-segmented, .mk-lens-track)) {
+    position: relative;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, :where(.mk-tabs--pill) .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: var(--mk-lens-y) var(--mk-lens-r) var(--mk-lens-b) var(--mk-lens-x);
+    border-radius: var(--mk-lens-radius, var(--_radius, var(--mk-radius-md)));
+    pointer-events: none;
+    background-color: var(--_main, var(--mk-primary));
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+    transition: inset var(--mk-duration-normal) var(--mk-ease-emphasized);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-button-toggle--selected .mk-button-toggle__btn,
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-tabs__tab--active,
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-segmented__item {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-segmented[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
+    background-color: var(--mk-emboss-thumb);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-lens-track[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
+    z-index: -1;
+    background: var(--mk-lens-fill, var(--mk-primary-subtle));
+    box-shadow: var(--mk-lens-shadow, var(--mk-emboss-press-1));
+  }
+  /* --- Switch and sliders ---------------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-switch__track:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-border-strong) 70%, transparent), var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-switch--checked:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-switch__track {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-switch__thumb, .mk-slider__thumb, .mk-range-slider__thumb):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: #fff;
+    box-shadow: inset calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(-1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 2px rgba(52, 44, 66, 0.28), calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-x)) calc(1px * var(--mk-emboss-depth) * var(--mk-emboss-y)) 3px rgba(20, 16, 28, 0.42);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-slider__track, .mk-range-slider__track, .mk-progress-bar__track):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-3);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-slider__fill, .mk-range-slider__fill, .mk-progress-bar__fill):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  /* --- Checkbox and radio ------------------------------------------------ */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-checkbox__box, .mk-radio__control):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-width: 1px;
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* Square enough not to pass for a radio button. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-checkbox__box:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: 5px;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-checkbox--checked, .mk-checkbox--indeterminate):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-checkbox__box {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-radio__dot:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  /* --- Chips, pages, days, steps ---------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chip--selectable:not(.mk-chip--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    transition: box-shadow var(--mk-duration-fast) var(--mk-ease-standard), background-color var(--mk-duration-fast) var(--mk-ease-standard), color var(--mk-duration-fast) var(--mk-ease-standard), border-color var(--mk-duration-fast) var(--mk-ease-standard);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chip--selectable:not(.mk-chip--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(.mk-chip--selected) {
+    background-color: var(--mk-surface);
+    border-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chip--selectable:not(.mk-chip--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chip--selectable:not(.mk-chip--disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *).mk-chip--selected {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-pagination__btn--active, .mk-calendar__day--selected):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-stepper__marker:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-stepper__step--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-stepper__marker {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chat-message__bubble:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* --- Navigation -------------------------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-nav-item--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) > .mk-nav-item__link {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-app-shell__header:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-bottom-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* Parked off screen, a drawer must not cast its shadow back onto it. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-app-shell--mobile:not(.mk-app-shell--drawer-open):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-app-shell__sidebar {
+    box-shadow: none;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* --- Fields ------------------------------------------------------------ */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    --mk-border: var(--mk-emboss-edge);
+    background-color: var(--mk-surface-2);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field, .mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-mini-date):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(:focus-within, :disabled, [aria-disabled=true]) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-number-input__btn:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-number-input__btn:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover:not(:disabled) {
+    background-color: var(--mk-hover-overlay);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-org-chart__node, .mk-file-upload__item, .mk-chat-message__tool, .mk-chat-message__file, .mk-embed-block__card, .mk-media-gallery__tile, .mk-code-editor__frame, .mk-table--stacked .mk-table__row, .mk-transfer-list__list, .mk-avatar, .mk-avatar-group__overflow, .mk-carousel__viewport):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active:not(:disabled) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tour__btn--primary, .mk-log-viewer__follow, .mk-cta:not(.mk-cta--soft)):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tour__btn--primary, .mk-log-viewer__follow, .mk-cta:not(.mk-cta--soft)):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-cta--soft:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings__count--active, .mk-button-block__pill--active, .mk-image-block__align--active, .mk-month-picker__cell--selected, .mk-query-group__toggle--active, .mk-on-screen-keyboard__key--active):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array, .mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-surface-2);
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: var(--mk-emboss-edge);
+  }
+  /* The active half of a pressed pair is what stands up in it. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-query-group__toggle--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: var(--mk-radius-sm);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type=text], .mk-image-block__field input[type=url], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    --mk-border: var(--mk-emboss-edge);
+    background-color: var(--mk-surface-2);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type=text], .mk-image-block__field input[type=url], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):not(:focus, :focus-within, :disabled, [aria-disabled=true]) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-listbox__box, .mk-transfer-list__check, .mk-multi-select__check, .mk-media-gallery__check-box):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: 5px;
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-badge--soft, .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count, .mk-chat-message__system, .mk-card-number-input__brand):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-badge--solid, .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge, .mk-carousel__dot--active, .mk-timeline-item__dot, .mk-event-calendar__block, .mk-color-picker__swatch, .mk-color-picker__preset:not(.mk-color-picker__preset--active), .mk-file-upload__bar, .mk-loading-bar__fill, .mk-button-block__swatch):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tree__item--selected, .mk-listbox__option--selected, .mk-transfer-list__option--checked):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel__dot:not(.mk-carousel__dot--active), .mk-bottom-sheet__handle, .mk-on-screen-keyboard__space-bar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  /* Lines are scored into the sheet: one side in shade, one in light. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-divider:not(.mk-divider--vertical):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before,
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-divider:not(.mk-divider--vertical):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::after {
+    box-shadow: 0 1px 0 var(--mk-emboss-light);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-timeline-item__connector, .mk-stepper__connector, .mk-splitter__separator):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: 1px 1px 0 var(--mk-emboss-light);
+  }
+  /* A tinted sheet, the size of a card but not to be pressed. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-alert, .mk-banner__box, .mk-form-error-summary):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-alert--solid:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+  }
+  /* Dark pieces and coloured ones that float cast a shadow and nothing else:
+     the light edge of a sheet would draw a white line on them. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-tooltip, .mk-snackbar, .mk-rich-text__toolbar, .mk-chat__jump, .mk-log-viewer__follow):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-cast);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-rich-text__tool--active:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  /* The cropper's own range input: its parts cannot be listed together. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-image-cropper__range:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-slider-runnable-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-image-cropper__range:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-moz-range-track {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* Today, on the pressed head of the grid. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-event-calendar__col-head--today:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    color: var(--mk-primary-subtle-text);
+  }
+  /* The strip under a chat is the same sheet as the chat. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-chat__composer:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: transparent;
+  }
+  /* Quiet page numbers rise under the pointer, like ghost buttons. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-color: transparent;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):hover {
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-pagination__btn:not(.mk-pagination__btn--active, :disabled):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *):active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  /* --- Scrollbars: a bead in a groove ----------------------------------- */
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-track,
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) *:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-track {
+    border: 2px solid transparent;
+    border-radius: var(--mk-radius-pill);
+    background: var(--mk-surface-2) padding-box;
+    box-shadow: var(--mk-emboss-press-0);
+  }
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-thumb,
+  [data-mk-preset=emboss]:not([data-mk-contrast=high]) *:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::-webkit-scrollbar-thumb {
+    box-shadow: var(--mk-emboss-rim);
+  }
+  /* --- Lifted off the sheet ---------------------------------------------- */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-emboss-float);
+    border-color: transparent;
+    box-shadow: var(--mk-shadow-lg);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    --mk-surface: var(--mk-emboss-float);
+    background-color: var(--mk-emboss-float);
+    border-color: transparent;
+    box-shadow: var(--mk-shadow-xl);
+  }
+  /* Shut, it waits just off screen: no shadow back onto the page. */
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-drawer:not(.mk-drawer--open):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) .mk-drawer__panel {
+    box-shadow: none;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) :is(.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-carousel__arrow, .mk-carousel__playpause, .mk-media-gallery__actions, .mk-chart__tooltip):not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    background-color: var(--mk-emboss-float);
+    border-color: transparent;
+    box-shadow: var(--mk-shadow-lg);
+  }
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) .mk-menu-item:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *) {
+    border-radius: calc(var(--mk-radius-md) - var(--mk-space-1));
+  }
+}
+@media (not (prefers-contrast: more)) and (not (forced-colors: active)) and (prefers-reduced-motion: reduce) {
+  [data-mk-preset=emboss][data-mk-preset=emboss][data-mk-preset=emboss]:not([data-mk-contrast=high]) :is(.mk-button-toggle-group, .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]:not(:is([data-mk-contrast=high], :where([data-mk-preset=emboss]) [data-mk-preset]:not([data-mk-preset=emboss])) *)::before {
+    transition: none;
+  }
+}

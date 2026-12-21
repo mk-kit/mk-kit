@@ -1,0 +1,695 @@
+// mk-kit preset "emboss" — SCSS SOURCE.
+// The shipped `emboss.css` next to it is GENERATED: run `npm run build:theme`
+// (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
+
+@use 'emboss-components' as *;
+@use 'parts' as *;
+
+/* =========================================================================
+ * Emboss — one sheet of material under one lamp
+ * -------------------------------------------------------------------------
+ *   import '@mk-kit/ui/styles.css';
+ *   import '@mk-kit/ui/presets/emboss.css';
+ *   <html data-mk-preset="emboss">
+ *
+ * The page, the cards and the controls are the same sheet. Depth says what a
+ * thing does:
+ *   - RAISED: what you can press. Buttons, chips, thumbs, cards.
+ *   - PRESSED IN: what you fill, and what is chosen. Fields, tracks, code, the
+ *     current page, the current menu entry, a button while it is held.
+ *   - LIFTED OFF: what floats. Menus, dialogs, drawers, toasts.
+ *
+ * Depth never carries a state alone: whatever is chosen also takes the accent
+ * colour, fields and boxes keep an edge line, and focus is the usual ring.
+ *
+ * Extras:
+ *   .mk-emboss, .mk-deboss    the sheet raised, or pressed in, for your own
+ *                             panels and wells.
+ *   .mk-segmented, .mk-lens-track
+ *                             the sliding selection for your own switch or
+ *                             menu, with the `mkSelectionLens` directive.
+ *
+ * The accent is a warm red. So that it does not read as a warning, danger is a
+ * cooler crimson and warning a yellow brown.
+ *
+ * Tuning — override on the same element:
+ *   --mk-emboss-depth         1 as designed, 0 flat, up to about 2
+ *   --mk-emboss-x, --mk-emboss-y
+ *                             where shadows fall, -1 to 1 each. 1 and 1 (the
+ *                             default) is a lamp at the top left.
+ *   --mk-emboss-light, --mk-emboss-shade
+ *                             the lit and the shaded side
+ *   --mk-emboss-edge          the line around fields
+ *
+ * Text pairs are held to WCAG AA (`contrast-smoke.spec.ts`). The whole preset
+ * steps aside for `data-mk-contrast="high"`, `prefers-contrast: more` and
+ * forced colours, where shadows do not exist.
+ * ========================================================================= */
+
+$preset: "[data-mk-preset='emboss']:not([data-mk-contrast='high'])";
+$p: "[data-mk-preset='emboss'][data-mk-preset='emboss'][data-mk-preset='emboss']:not([data-mk-contrast='high'])";
+/* A subtree that asks for high contrast, or wears another preset inside this
+   one, is left alone. This preset inside another one is not. */
+$plain: ":not(:is([data-mk-contrast='high'], :where([data-mk-preset='emboss']) [data-mk-preset]:not([data-mk-preset='emboss'])) *)";
+
+@function dx($px) {
+  @return calc(#{$px} * var(--mk-emboss-depth) * var(--mk-emboss-x));
+}
+@function dy($px) {
+  @return calc(#{$px} * var(--mk-emboss-depth) * var(--mk-emboss-y));
+}
+@function soft($px) {
+  @return calc(#{$px} * var(--mk-emboss-depth));
+}
+/// The sheet pushed up by $d: lit on the lamp's side, shaded on the other.
+@function raise($d) {
+  @return #{dx(-$d)} #{dy(-$d)} #{soft($d * 2.2)} var(--mk-emboss-light), #{dx($d)} #{dy($d)} #{soft($d * 2.4)} var(--mk-emboss-shade);
+}
+/// The sheet pushed in by $d.
+@function press($d) {
+  @return inset #{dx($d)} #{dy($d)} #{soft($d * 2.2)} var(--mk-emboss-shade), inset #{dx(-$d)} #{dy(-$d)} #{soft($d * 2)} var(--mk-emboss-light);
+}
+
+$static: (
+  'radius-xs': 6px,
+  'radius-sm': 9px,
+  'radius-md': 12px,
+  'radius-lg': 18px,
+  'radius-xl': 24px,
+  'radius-2xl': 32px,
+
+  'emboss-depth': 1,
+  'emboss-x': 1,
+  'emboss-y': 1,
+
+  'emboss-raise-1': raise(2px),
+  'emboss-raise-2': raise(5px),
+  'emboss-raise-3': raise(9px),
+  'emboss-press-0': press(1px),
+  'emboss-press-1': press(1.5px),
+  'emboss-press-2': press(3px),
+  /* The cut edge of a coloured piece: one lit side, one shaded. It stays on the
+     rim, so the label keeps the contrast of the plain tone. */
+  'emboss-rim':
+    'inset #{dx(1px)} #{dy(1px)} 1px rgba(255, 255, 255, 0.4), inset #{dx(-1px)} #{dy(-1px)} 1px rgba(0, 0, 0, 0.24)',
+  'emboss-rim-in':
+    'inset #{dx(2px)} #{dy(2px)} #{soft(4px)} rgba(0, 0, 0, 0.42), inset #{dx(-1px)} #{dy(-1px)} 1px rgba(255, 255, 255, 0.24)',
+
+  /* Components that already have a shadow pick the relief up from here. */
+  'shadow-xs': raise(1px),
+  'shadow-sm': raise(2px),
+  'shadow-md': raise(5px),
+);
+
+$light: (
+  'bg': '#e7e6eb',
+  'surface': '#e7e6eb',
+  'surface-2': '#dfdde4',
+  'surface-3': '#d3d0da',
+  'surface-inverse': '#2a2632',
+  'overlay-scrim': 'rgba(52, 44, 66, 0.34)',
+
+  'text': '#221f2a',
+  'text-muted': '#494455',
+  'text-subtle': '#565166',
+  'text-inverse': '#ffffff',
+  'text-disabled': '#9a95a6',
+
+  'border': '#cbc7d3',
+  'border-strong': '#827c8f',
+  'border-subtle': '#d7d4dd',
+
+  'hover-overlay': 'rgba(52, 44, 66, 0.05)',
+  'active-overlay': 'rgba(52, 44, 66, 0.1)',
+  'selected-bg': '#efd6ce',
+  'selected-text': '#7d200d',
+
+  'primary': '#b8351b',
+  'primary-hover': '#a22d16',
+  'primary-active': '#882410',
+  'primary-contrast': '#ffffff',
+  'primary-subtle': '#efd6ce',
+  'primary-subtle-hover': '#e9c7bc',
+  'primary-subtle-text': '#7d200d',
+
+  'success': '#176b3a',
+  'success-hover': '#125a30',
+  'success-contrast': '#ffffff',
+  'success-subtle': '#d2e4d8',
+  'success-subtle-text': '#0f4f2a',
+
+  'warning': '#7a5200',
+  'warning-hover': '#654400',
+  'warning-contrast': '#ffffff',
+  'warning-subtle': '#eae0c4',
+  'warning-subtle-text': '#5a3d00',
+
+  'danger': '#a3123f',
+  'danger-hover': '#8c0e35',
+  'danger-contrast': '#ffffff',
+  'danger-text': '#960f39',
+  'danger-subtle': '#eed0da',
+  'danger-subtle-text': '#7c0c2f',
+
+  'info': '#1b5e86',
+  'info-hover': '#154d6f',
+  'info-contrast': '#ffffff',
+  'info-subtle': '#d0dfe9',
+  'info-subtle-text': '#134661',
+
+  'neutral-subtle': '#dbd8e1',
+  'neutral-subtle-hover': '#d0ccd8',
+  'neutral-subtle-text': '#37323f',
+
+  'focus-ring': '#b8351b',
+
+  'skeleton-base': '#d9d6df',
+  'skeleton-shine': '#e7e6eb',
+  'scrollbar-thumb': '#b3adbf',
+  'scrollbar-thumb-hover': '#8f889c',
+  'code-bg': '#dfdde4',
+
+  'emboss-light': 'rgba(255, 255, 255, 0.92)',
+  'emboss-shade': 'rgba(74, 62, 96, 0.26)',
+  'emboss-edge': '#aaa4b6',
+  'emboss-float': '#eeedf1',
+  'emboss-cast': '0 1px 2px rgba(52, 44, 66, 0.24), 0 10px 24px rgba(52, 44, 66, 0.28)',
+  'emboss-thumb': '#f3f2f5',
+  /* No lit halo around what floats: it would glow over whatever is below. */
+  'shadow-lg':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 14px 34px rgba(52, 44, 66, 0.28)',
+  'shadow-xl':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 30px 70px rgba(52, 44, 66, 0.36)',
+);
+
+$dark: (
+  'bg': '#2a2830',
+  'surface': '#2a2830',
+  'surface-2': '#24222a',
+  'surface-3': '#393643',
+  'surface-inverse': '#eeecf2',
+  'overlay-scrim': 'rgba(8, 7, 11, 0.55)',
+
+  'text': '#f7f5fa',
+  'text-muted': '#c4bfcf',
+  'text-subtle': '#aaa4b8',
+  'text-inverse': '#100d16',
+  'text-disabled': '#6b6677',
+
+  'border': '#3e3a48',
+  'border-strong': '#837d91',
+  'border-subtle': '#34313c',
+
+  'hover-overlay': 'rgba(255, 255, 255, 0.05)',
+  'active-overlay': 'rgba(255, 255, 255, 0.09)',
+  'selected-bg': '#4d2c24',
+  'selected-text': '#ffc9b9',
+
+  'primary': '#ff8b6c',
+  'primary-hover': '#ffa187',
+  'primary-active': '#ffb8a4',
+  'primary-contrast': '#300b02',
+  'primary-subtle': '#4d2c24',
+  'primary-subtle-hover': '#5b352b',
+  'primary-subtle-text': '#ffc9b9',
+
+  'success': '#5fcf92',
+  'success-hover': '#7cdba7',
+  'success-contrast': '#062414',
+  'success-subtle': '#21392d',
+  'success-subtle-text': '#a3e8c2',
+
+  'warning': '#e6bf4c',
+  'warning-hover': '#ecce74',
+  'warning-contrast': '#261b02',
+  'warning-subtle': '#3c3520',
+  'warning-subtle-text': '#f2da92',
+
+  'danger': '#f26d98',
+  'danger-hover': '#f589ac',
+  'danger-contrast': '#2e0514',
+  'danger-text': '#ff9dbb',
+  'danger-subtle': '#482432',
+  'danger-subtle-text': '#ffc0d2',
+
+  'info': '#6cb8e6',
+  'info-hover': '#8ac7ec',
+  'info-contrast': '#04202f',
+  'info-subtle': '#223749',
+  'info-subtle-text': '#b5dcf5',
+
+  'neutral-subtle': '#393643',
+  'neutral-subtle-hover': '#454150',
+  'neutral-subtle-text': '#d8d4e0',
+
+  'focus-ring': '#ff9f85',
+
+  'skeleton-base': '#34313c',
+  'skeleton-shine': '#403c4a',
+  'scrollbar-thumb': '#57515f',
+  'scrollbar-thumb-hover': '#767084',
+  'code-bg': '#24222a',
+
+  'emboss-light': 'rgba(255, 255, 255, 0.075)',
+  'emboss-shade': 'rgba(6, 5, 9, 0.52)',
+  'emboss-edge': '#57525f',
+  'emboss-float': '#322f3a',
+  'emboss-cast': '0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55)',
+  'emboss-thumb': '#4c4757',
+  'shadow-lg':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55)',
+  'shadow-xl':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.65)',
+);
+
+@mixin emit($tokens) {
+  @each $name, $value in $tokens {
+    --mk-#{$name}: #{$value};
+  }
+}
+
+/// A relief that changes is a finger on the sheet: short, no bounce.
+@mixin give($props: box-shadow) {
+  transition:
+    #{$props} var(--mk-duration-fast) var(--mk-ease-standard),
+    background-color var(--mk-duration-fast) var(--mk-ease-standard),
+    color var(--mk-duration-fast) var(--mk-ease-standard),
+    border-color var(--mk-duration-fast) var(--mk-ease-standard);
+}
+
+@media not (prefers-contrast: more) {
+  @media not (forced-colors: active) {
+    /* Light (default) + the theme-independent tokens. */
+    #{$preset} {
+      color-scheme: light;
+      @include emit($static);
+      @include emit($light);
+    }
+
+    /* Auto (OS) dark, unless explicitly overridden to light. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-mk-theme='light']) #{$preset},
+      :root:not([data-mk-theme='light'])#{$preset} {
+        color-scheme: dark;
+        @include emit($dark);
+      }
+    }
+
+    /* Explicit dark. */
+    [data-mk-theme='dark'] #{$preset},
+    #{$preset}[data-mk-theme='dark'] {
+      color-scheme: dark;
+      @include emit($dark);
+    }
+
+    // On paper a relief is a grey smudge: the lines of the base theme do better.
+    @media screen {
+      /* --- The sheet for your own markup ---------------------------------- */
+      :where(#{$preset} :is(.mk-emboss, .mk-deboss)) {
+        border-radius: var(--mk-radius-lg);
+      }
+      #{$preset} .mk-emboss#{$plain} {
+        background-color: var(--mk-surface);
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-2);
+      }
+      #{$preset} .mk-deboss#{$plain} {
+        background-color: var(--mk-surface-2);
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-press-2);
+      }
+
+      /* --- Raised: sheets that hold content ------------------------------- */
+      #{$p} :is(.mk-card--elevated, .mk-stat-card, .mk-accordion, .mk-profile-card, .mk-query-group, .mk-repeater__row, .mk-toolbar--bordered, .mk-block-editor, .mk-chat, .mk-event-calendar)#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-2);
+      }
+      /* A raised sheet on a raised sheet stands less high. */
+      #{$p} .mk-card#{$plain} :is(.mk-card--elevated, .mk-stat-card, .mk-accordion, .mk-event-calendar) {
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+      /* An outlined card is a line drawn in the sheet with a blunt point. */
+      #{$p} .mk-card--outlined#{$plain} {
+        border-color: transparent;
+        box-shadow:
+          inset 0 0 0 1px var(--mk-border),
+          0 0 0 1px var(--mk-emboss-light);
+      }
+
+      /* --- Pressed in: wells ---------------------------------------------- */
+      #{$p} :is(.mk-card--filled, .mk-kanban__column, .mk-file-upload__dropzone, .mk-listbox, .mk-signature-pad__canvas, #{$code})#{$plain} {
+        background-color: var(--mk-surface-2);
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-press-2);
+      }
+      #{$p} .mk-file-upload__dropzone#{$plain} {
+        border-color: var(--mk-emboss-edge);
+      }
+      #{$p} :is(.mk-code, .mk-log-viewer, .mk-diff)#{$plain} > :first-child {
+        background-color: transparent;
+      }
+      #{$p} .mk-kanban__column-header#{$plain} {
+        border-bottom-color: transparent;
+      }
+      #{$p} .mk-kanban__card#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+
+      /* --- Tables: raised, with the head pressed in ----------------------- */
+      #{$p} .mk-table__scroll#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-2);
+      }
+      #{$p} .mk-card#{$plain} .mk-table__scroll {
+        box-shadow: 0 0 0 1px var(--mk-border-subtle);
+      }
+
+      /* --- Buttons ---------------------------------------------------------- */
+      #{$p} .mk-button:not(.mk-button--link)#{$plain} {
+        @include give;
+      }
+      #{$p} .mk-button--solid:not(:disabled):not(.mk-button--disabled)#{$plain} {
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+        &:active {
+          box-shadow: var(--mk-emboss-rim-in);
+        }
+      }
+      #{$p} :is(.mk-button--soft, .mk-button--outline):not(:disabled):not(.mk-button--disabled)#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-1);
+        &:active {
+          box-shadow: var(--mk-emboss-press-1);
+        }
+      }
+      #{$p} .mk-button--outline:not(:disabled):not(.mk-button--disabled)#{$plain} {
+        background-color: var(--mk-surface);
+        &:hover {
+          background-color: var(--_subtle);
+        }
+      }
+      #{$p} .mk-button--ghost:not(:disabled):not(.mk-button--disabled)#{$plain} {
+        &:hover {
+          background-color: var(--mk-surface);
+          box-shadow: var(--mk-emboss-raise-1);
+        }
+        &:active {
+          box-shadow: var(--mk-emboss-press-1);
+        }
+      }
+      #{$p} .mk-button--link#{$plain} {
+        color: var(--_subtle-text);
+      }
+      /* A held toggle of your own stays down. */
+      #{$p} .mk-button[aria-pressed='true']:not(.mk-button--solid):not(.mk-button--link)#{$plain} {
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-button.mk-split-button__toggle#{$plain} {
+        border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
+      }
+      #{$p} .mk-fab__button#{$plain} {
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-cast);
+        &:active:not(:disabled) {
+          box-shadow: var(--mk-emboss-rim-in);
+        }
+      }
+      #{$p} .mk-numeric-keypad__key#{$plain} {
+        @include give;
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-1);
+        &:active:not(:disabled) {
+          box-shadow: var(--mk-emboss-press-1);
+        }
+      }
+      #{$p} .mk-numeric-keypad__echo#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-press-1);
+      }
+
+      /* --- One of several: a raised piece in a pressed track --------------- */
+      #{$p} .mk-button-toggle-group#{$plain} {
+        isolation: isolate;
+        padding: 4px;
+        border-radius: calc(var(--_radius) + 4px);
+        background-color: var(--mk-surface-2);
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      :where(#{$p} .mk-button-toggle-group) {
+        width: fit-content;
+      }
+      #{$p} .mk-button-toggle-group#{$plain} .mk-button-toggle .mk-button-toggle__btn {
+        position: relative;
+        z-index: 1;
+        height: calc(var(--_h) - 8px);
+        margin: 0;
+        background-color: transparent;
+        border-color: transparent;
+        border-radius: var(--_radius);
+      }
+      #{$p} .mk-button-toggle-group#{$plain} .mk-button-toggle--selected .mk-button-toggle__btn {
+        background-color: var(--_main);
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+      }
+      #{$p} .mk-tabs--pill#{$plain} .mk-tabs__list {
+        isolation: isolate;
+        border-radius: calc(var(--mk-radius-md) + 4px);
+        background-color: var(--mk-surface-2);
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-tabs--pill#{$plain} .mk-tabs__tab {
+        z-index: 1;
+        border-radius: var(--mk-radius-md);
+      }
+      #{$p} .mk-tabs--pill#{$plain} .mk-tabs__tab--active {
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+      }
+      #{$p} .mk-tabs--line#{$plain} .mk-tabs__indicator {
+        height: 3px;
+        border-radius: var(--mk-radius-pill);
+        box-shadow: var(--mk-emboss-rim);
+      }
+
+      :where(#{$p} .mk-segmented) {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: calc(var(--mk-radius-md) + 4px);
+      }
+      :where(#{$p} .mk-segmented__item) {
+        display: inline-flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.25rem;
+        padding-inline: 1.125rem;
+        border-radius: var(--mk-radius-md);
+        font: inherit;
+        font-weight: var(--mk-font-weight-semibold, 600);
+      }
+      #{$p} .mk-segmented#{$plain} {
+        background-color: var(--mk-surface-2);
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-segmented__item#{$plain} {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        background: transparent;
+        color: var(--mk-text-muted);
+        text-decoration: none;
+        cursor: pointer;
+        &:is([aria-current]:not([aria-current='false']), [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+          color: var(--mk-primary-subtle-text);
+          background-color: var(--mk-emboss-thumb);
+          box-shadow: var(--mk-emboss-raise-1);
+        }
+      }
+
+      /* The selection slides once the component has measured where it belongs
+         (`mkSelectionLens`); until then the fills above stand in. */
+      #{$p} :is(.mk-segmented, .mk-lens-track)#{$plain} {
+        isolation: isolate;
+      }
+      :where(#{$p} :is(.mk-segmented, .mk-lens-track)) {
+        position: relative;
+      }
+      #{$p} :is(.mk-button-toggle-group, :where(.mk-tabs--pill) .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain}::before {
+        content: '';
+        position: absolute;
+        z-index: 0;
+        inset: var(--mk-lens-y) var(--mk-lens-r) var(--mk-lens-b) var(--mk-lens-x);
+        border-radius: var(--mk-lens-radius, var(--_radius, var(--mk-radius-md)));
+        pointer-events: none;
+        background-color: var(--_main, var(--mk-primary));
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+        transition: inset var(--mk-duration-normal) var(--mk-ease-emphasized);
+      }
+      #{$p} :is(.mk-button-toggle-group, .mk-tabs--pill .mk-tabs__list, .mk-segmented)[data-mk-lens]#{$plain} {
+        .mk-button-toggle--selected .mk-button-toggle__btn,
+        .mk-tabs__tab--active,
+        .mk-segmented__item {
+          background-color: transparent;
+          background-image: none;
+          box-shadow: none;
+        }
+      }
+      #{$p} .mk-segmented[data-mk-lens]#{$plain}::before {
+        background-color: var(--mk-emboss-thumb);
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+      #{$p} .mk-lens-track[data-mk-lens]#{$plain}::before {
+        z-index: -1;
+        background: var(--mk-lens-fill, var(--mk-primary-subtle));
+        box-shadow: var(--mk-lens-shadow, var(--mk-emboss-press-1));
+      }
+
+      /* --- Switch and sliders ---------------------------------------------- */
+      #{$p} .mk-switch__track#{$plain} {
+        box-shadow:
+          inset 0 0 0 1px color-mix(in srgb, var(--mk-border-strong) 70%, transparent),
+          var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-switch--checked#{$plain} .mk-switch__track {
+        box-shadow: var(--mk-emboss-rim-in);
+      }
+      #{$p} :is(.mk-switch__thumb, .mk-slider__thumb, .mk-range-slider__thumb)#{$plain} {
+        background-color: #fff;
+        box-shadow:
+          inset #{dx(-1px)} #{dy(-1px)} 2px rgba(52, 44, 66, 0.28),
+          #{dx(1px)} #{dy(1px)} 3px rgba(20, 16, 28, 0.42);
+      }
+      #{$p} :is(.mk-slider__track, .mk-range-slider__track, .mk-progress-bar__track)#{$plain} {
+        background-color: var(--mk-surface-3);
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} :is(.mk-slider__fill, .mk-range-slider__fill, .mk-progress-bar__fill)#{$plain} {
+        box-shadow: var(--mk-emboss-rim);
+      }
+
+      /* --- Checkbox and radio ------------------------------------------------ */
+      #{$p} :is(.mk-checkbox__box, .mk-radio__control)#{$plain} {
+        border-width: 1px;
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      /* Square enough not to pass for a radio button. */
+      #{$p} .mk-checkbox__box#{$plain} {
+        border-radius: 5px;
+      }
+      #{$p} :is(.mk-checkbox--checked, .mk-checkbox--indeterminate)#{$plain} .mk-checkbox__box {
+        box-shadow: var(--mk-emboss-rim-in);
+      }
+      #{$p} .mk-radio__dot#{$plain} {
+        box-shadow: var(--mk-emboss-rim);
+      }
+
+      /* --- Chips, pages, days, steps ---------------------------------------- */
+      #{$p} .mk-chip--selectable:not(.mk-chip--disabled)#{$plain} {
+        @include give;
+        box-shadow: var(--mk-emboss-raise-1);
+        &:not(.mk-chip--selected) {
+          background-color: var(--mk-surface);
+          border-color: transparent;
+        }
+        &:active {
+          box-shadow: var(--mk-emboss-press-1);
+        }
+        &.mk-chip--selected {
+          box-shadow: var(--mk-emboss-rim-in);
+        }
+      }
+      #{$p} :is(.mk-pagination__btn--active, .mk-calendar__day--selected)#{$plain} {
+        box-shadow: var(--mk-emboss-rim-in);
+      }
+      #{$p} .mk-stepper__marker#{$plain} {
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-stepper__step--active#{$plain} .mk-stepper__marker {
+        box-shadow: var(--mk-emboss-rim), var(--mk-emboss-raise-1);
+      }
+      #{$p} .mk-chat-message__bubble#{$plain} {
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+
+      /* --- Navigation -------------------------------------------------------- */
+      #{$p} .mk-nav-item--active#{$plain} > .mk-nav-item__link {
+        box-shadow: var(--mk-emboss-press-1);
+      }
+      #{$p} .mk-app-shell__header#{$plain} {
+        border-bottom-color: transparent;
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+      /* Parked off screen, a drawer must not cast its shadow back onto it. */
+      #{$p} .mk-app-shell--mobile:not(.mk-app-shell--drawer-open)#{$plain} .mk-app-shell__sidebar {
+        box-shadow: none;
+      }
+      #{$p} .mk-app-shell:not(.mk-app-shell--mobile) .mk-app-shell__sidebar#{$plain} {
+        border-color: transparent;
+        box-shadow: var(--mk-emboss-raise-1);
+      }
+
+      /* --- Fields ------------------------------------------------------------ */
+      #{$p} :is(#{$fields}, #{$more-fields}, .mk-mini-date)#{$plain} {
+        --mk-border: var(--mk-emboss-edge);
+        background-color: var(--mk-surface-2);
+        &:not(:focus-within, :disabled, [aria-disabled='true']) {
+          box-shadow: var(--mk-emboss-press-1);
+        }
+      }
+      #{$p} .mk-number-input__btn#{$plain} {
+        background-color: transparent;
+        &:hover:not(:disabled) {
+          background-color: var(--mk-hover-overlay);
+        }
+      }
+
+      @include components($p, $plain);
+
+      /* --- Scrollbars: a bead in a groove ----------------------------------- */
+      #{$preset}#{$plain}::-webkit-scrollbar-track,
+      #{$preset} *#{$plain}::-webkit-scrollbar-track {
+        border: 2px solid transparent;
+        border-radius: var(--mk-radius-pill);
+        background: var(--mk-surface-2) padding-box;
+        box-shadow: var(--mk-emboss-press-0);
+      }
+      #{$preset}#{$plain}::-webkit-scrollbar-thumb,
+      #{$preset} *#{$plain}::-webkit-scrollbar-thumb {
+        box-shadow: var(--mk-emboss-rim);
+      }
+
+      /* --- Lifted off the sheet ---------------------------------------------- */
+      #{$p} :is(#{$small-panels})#{$plain} {
+        background-color: var(--mk-emboss-float);
+        border-color: transparent;
+        box-shadow: var(--mk-shadow-lg);
+      }
+      #{$p} :is(#{$large-panels})#{$plain} {
+        --mk-surface: var(--mk-emboss-float);
+        background-color: var(--mk-emboss-float);
+        border-color: transparent;
+        box-shadow: var(--mk-shadow-xl);
+      }
+      /* Shut, it waits just off screen: no shadow back onto the page. */
+      #{$p} .mk-drawer:not(.mk-drawer--open)#{$plain} .mk-drawer__panel {
+        box-shadow: none;
+      }
+      #{$p} :is(#{$small-panels}, #{$large-panels})#{$plain} :is(#{$clear}) {
+        background-color: transparent;
+        box-shadow: none;
+      }
+      #{$p} :is(#{$floats})#{$plain} {
+        background-color: var(--mk-emboss-float);
+        border-color: transparent;
+        box-shadow: var(--mk-shadow-lg);
+      }
+      #{$p} .mk-menu-item#{$plain} {
+        border-radius: calc(var(--mk-radius-md) - var(--mk-space-1));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #{$p} :is(.mk-button-toggle-group, .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain}::before {
+        transition: none;
+      }
+    }
+  }
+}

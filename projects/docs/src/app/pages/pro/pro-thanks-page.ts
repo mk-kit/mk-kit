@@ -69,7 +69,7 @@ interface IssuedKey {
   `,
   styles: [
     `
-      .pro-eyebrow { margin: 0 0 var(--mk-space-2); font-size: var(--mk-font-size-sm); font-weight: var(--mk-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk-primary); }
+      .pro-eyebrow { margin: 0 0 var(--mk-space-2); font-size: var(--mk-font-size-sm); font-weight: var(--mk-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk-primary-subtle-text); }
       .pk-loading { display: flex; align-items: center; gap: var(--mk-space-3); color: var(--mk-text-muted); padding: var(--mk-space-6) 0; }
       .pk-key, .pk-code { margin: var(--mk-space-3) 0; padding: var(--mk-space-4); background: var(--mk-code-bg); border: 1px solid var(--mk-border); border-radius: var(--mk-radius-lg); font-family: var(--mk-font-mono); font-size: var(--mk-font-size-sm); line-height: var(--mk-line-height-normal); color: var(--mk-text); overflow-x: auto; }
       .pk-key { white-space: pre-wrap; overflow-wrap: anywhere; }

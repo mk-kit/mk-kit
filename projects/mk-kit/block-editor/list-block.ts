@@ -100,7 +100,7 @@ import { MkRichTextEngine, type MkRichTextSplit } from '@mk-kit/ui/rich-text';
         font-weight: var(--mk-font-weight-medium);
         cursor: pointer;
       }
-      .mk-list-block__opt:hover {
+      .mk-list-block__opt:not(.mk-list-block__opt--active):hover {
         background: var(--mk-hover-overlay);
       }
       .mk-list-block__opt--active {

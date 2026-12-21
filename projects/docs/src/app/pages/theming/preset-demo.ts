@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import {
   MkButton,
   MkButtonToggle,
@@ -17,11 +17,11 @@ import {
 } from '@mk-kit/ui';
 
 /**
- * The `glass` preset over something worth looking through. Wears the preset on
+ * A preset at work: glass over something worth looking through, emboss on its sheet. Wears the preset on
  * its own subtree, so it shows the material whichever style the site is in.
  */
 @Component({
-  selector: 'docs-glass-demo',
+  selector: 'docs-preset-demo',
   imports: [
     MkButton,
     MkButtonToggle,
@@ -42,12 +42,14 @@ import {
     <div
       class="stage"
       role="group"
-      aria-label="Glass preset demo"
-      [attr.data-mk-preset]="theme.isHighContrast() ? null : 'glass'"
+      [attr.aria-label]="preset() + ' preset demo'"
+      [attr.data-mk-preset]="theme.isHighContrast() ? null : preset()"
     >
-      <div class="scene" aria-hidden="true"></div>
+      @if (preset() === 'glass') {
+        <div class="scene" aria-hidden="true"></div>
+      }
 
-      <div class="bar mk-glass">
+      <div class="bar" [class]="panel()">
         <mk-button-toggle-group size="sm" aria-label="Range" [(value)]="range">
           <mk-button-toggle value="day">Day</mk-button-toggle>
           <mk-button-toggle value="week">Week</mk-button-toggle>
@@ -65,7 +67,7 @@ import {
       </div>
 
       <div class="panes">
-        <div class="pane mk-glass">
+        <div class="pane" [class]="panel()">
           <p class="pane__title">Living room</p>
           <div class="pane__row">
             <mk-switch [(checked)]="lights">Lights</mk-switch>
@@ -80,7 +82,7 @@ import {
           </div>
         </div>
 
-        <div class="pane mk-glass">
+        <div class="pane" [class]="panel()">
           <mk-tabs variant="pill" [(selectedIndex)]="tab">
             <mk-tab label="Buttons">
               <div class="pane__buttons">
@@ -118,6 +120,9 @@ import {
       overflow: clip;
       color: var(--mk-text);
       font-family: var(--mk-font-sans);
+    }
+    .stage[data-mk-preset='emboss'] {
+      background: var(--mk-surface);
     }
     /* Crisp shapes, not a soft gradient: blur only shows over an edge. */
     .scene {
@@ -178,7 +183,9 @@ import {
     }
   `,
 })
-export class GlassDemo {
+export class PresetDemo {
+  readonly preset = input.required<'glass' | 'emboss'>();
+  protected readonly panel = computed(() => (this.preset() === 'glass' ? 'mk-glass' : 'mk-emboss'));
   protected readonly theme = inject(MkThemeService);
   protected readonly range = signal<unknown>('week');
   protected readonly lights = signal(true);

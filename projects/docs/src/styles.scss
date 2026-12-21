@@ -9,6 +9,7 @@
 /* Presets are opt-in per subtree (data-mk-preset) — see /theming. */
 @import '../../mk-kit/src/styles/presets/momentum.css';
 @import '../../mk-kit/src/styles/presets/glass.css';
+@import '../../mk-kit/src/styles/presets/emboss.css';
 
 /* AZ Widgets (contact form, consent banner) pick these up through their
    Shadow DOM, so they follow the docs theme incl. dark mode. */
@@ -97,7 +98,7 @@ body {
 }
 
 .docs-page a {
-  color: var(--mk-primary);
+  color: var(--mk-primary-subtle-text);
   /* Underlined by default: links inside running text must be distinguishable
      without colour (axe link-in-text-block, WCAG 1.4.1). Card/chip-style links
      opt out with their own `text-decoration: none`. */
@@ -177,6 +178,48 @@ code.docs-inline {
 .docs-props td code {
   font-family: var(--mk-font-mono);
   color: var(--mk-primary-subtle-text);
+}
+
+/* Emboss style of the docs themselves ------------------------------------ */
+:root[data-mk-preset='emboss']:not([data-mk-contrast='high']) {
+  .home .band {
+    border: 0;
+  }
+  .home .tile,
+  .cix-card,
+  .docs-example {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+  }
+  .home .wall {
+    border: 0;
+    background: var(--mk-surface);
+  }
+  .docs-nav__link--active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  .docs-nav__link--active::before {
+    content: none;
+  }
+  .docs-page a:not([class*='mk-']) {
+    color: var(--mk-primary-subtle-text);
+  }
+}
+
+/* The scenes of the examples move by the springs of the glass preset. A sheet
+   has none: the same names stand for its plain easing. */
+[data-mk-preset='emboss'] {
+  --mk-glass-spring: var(--mk-ease-emphasized);
+  --mk-glass-flow: var(--mk-ease-emphasized);
+  --mk-glass-jelly: var(--mk-ease-emphasized);
+  --mk-glass-flow-lead: var(--mk-duration-normal);
+  --mk-glass-flow-trail: var(--mk-duration-slow);
+  --mk-glass-well: var(--mk-surface-2);
+}
+/* A panel that floats over an embossed scene. */
+.docs-lifted {
+  background-color: var(--mk-emboss-float, var(--mk-surface));
+  box-shadow: var(--mk-shadow-lg);
 }
 
 /* Glass style of the docs themselves ------------------------------------- */

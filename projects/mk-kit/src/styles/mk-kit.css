@@ -169,8 +169,9 @@
   /* Backdrops / misc */
   --mk-skeleton-base: #e8ebee;
   --mk-skeleton-shine: #f4f6f8;
-  --mk-scrollbar-thumb: #cbd1d9;
-  --mk-scrollbar-thumb-hover: #adb5c0;
+  --mk-scrollbar-size: 11px;
+  --mk-scrollbar-thumb: #b4bcc7;
+  --mk-scrollbar-thumb-hover: #8d97a5;
   --mk-code-bg: #f1f3f5;
   /* Categorical chart palette — validated colorblind-safe, fixed order.
      Assign by series index, never cycle a 9th hue (fold into "Other"). */
@@ -252,8 +253,8 @@
     --mk-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.45);
     --mk-skeleton-base: #232b34;
     --mk-skeleton-shine: #2f3945;
-    --mk-scrollbar-thumb: #3a444f;
-    --mk-scrollbar-thumb-hover: #4b545f;
+    --mk-scrollbar-thumb: #46515e;
+    --mk-scrollbar-thumb-hover: #66727f;
     --mk-code-bg: #1e252e;
     --mk-chart-1: #6366f1;
     --mk-chart-2: #16a34a;
@@ -325,8 +326,8 @@
   --mk-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.45);
   --mk-skeleton-base: #232b34;
   --mk-skeleton-shine: #2f3945;
-  --mk-scrollbar-thumb: #3a444f;
-  --mk-scrollbar-thumb-hover: #4b545f;
+  --mk-scrollbar-thumb: #46515e;
+  --mk-scrollbar-thumb-hover: #66727f;
   --mk-code-bg: #1e252e;
   --mk-chart-1: #6366f1;
   --mk-chart-2: #16a34a;
@@ -977,29 +978,47 @@ body.mk-app {
   outline-offset: var(--mk-focus-ring-offset);
 }
 
-/* Themed scrollbars (progressive enhancement) */
-.mk-app * {
-  scrollbar-color: var(--mk-scrollbar-thumb) transparent;
-  scrollbar-width: thin;
-}
+/* Themed scrollbars, for everything inside `.mk-app` or a preset, and for the
+   page itself when one of them is on <html> or <body>. Colours and width come
+   from the `--mk-scrollbar-*` tokens, so every theme and preset carries its own.
 
-.mk-app *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+   Where a scrollbar can be drawn (Chrome, Edge, Safari): a pill with room around
+   it, which fills out under the pointer. The standard properties must stay away
+   there: setting them makes Chrome ignore the drawn one. */
+@supports not selector(::-webkit-scrollbar) {
+  :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *) {
+    scrollbar-color: var(--mk-scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+  html:has(> body:is(.mk-app, [data-mk-preset])) {
+    scrollbar-color: var(--mk-scrollbar-thumb) transparent;
+  }
 }
-
-.mk-app *::-webkit-scrollbar-thumb {
-  background: var(--mk-scrollbar-thumb);
-  border-radius: var(--mk-radius-pill);
-  border: 2px solid transparent;
-  background-clip: content-box;
+@media not (forced-colors: active) {
+  :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)::-webkit-scrollbar,
+  html:has(> body:is(.mk-app, [data-mk-preset]))::-webkit-scrollbar {
+    width: var(--mk-scrollbar-size);
+    height: var(--mk-scrollbar-size);
+  }
+  :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)::-webkit-scrollbar-track, :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)::-webkit-scrollbar-corner,
+  html:has(> body:is(.mk-app, [data-mk-preset]))::-webkit-scrollbar-track,
+  html:has(> body:is(.mk-app, [data-mk-preset]))::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)::-webkit-scrollbar-thumb,
+  html:has(> body:is(.mk-app, [data-mk-preset]))::-webkit-scrollbar-thumb {
+    min-width: 2rem;
+    min-height: 2rem;
+    border: 3px solid transparent;
+    border-radius: var(--mk-radius-pill);
+    background: var(--mk-scrollbar-thumb) padding-box;
+  }
+  :is(.mk-app, .mk-app *, [data-mk-preset], [data-mk-preset] *)::-webkit-scrollbar-thumb:is(:hover, :active),
+  html:has(> body:is(.mk-app, [data-mk-preset]))::-webkit-scrollbar-thumb:is(:hover, :active) {
+    border-width: 2px;
+    background-color: var(--mk-scrollbar-thumb-hover);
+  }
 }
-
-.mk-app *::-webkit-scrollbar-thumb:hover {
-  background: var(--mk-scrollbar-thumb-hover);
-  background-clip: content-box;
-}
-
 /* Body-level overlay chrome.
  *
  * These MUST live in the global sheet rather than a component stylesheet.

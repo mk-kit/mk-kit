@@ -163,7 +163,7 @@ import { DocsExample } from '../../shared/docs-example';
             @for (c of slides; track c.title) {
               <div mkCarouselSlide [style.background]="c.bg" style="padding: var(--mk-space-8) var(--mk-space-4); text-align: center; color: var(--mk-primary-contrast);">
                 <h3 style="margin: 0 0 var(--mk-space-1); color: inherit;">{{ c.title }}</h3>
-                <p style="margin: 0; opacity: 0.85; color: inherit;">{{ c.body }}</p>
+                <p style="margin: 0; color: inherit;">{{ c.body }}</p>
               </div>
             }
           </mk-carousel>

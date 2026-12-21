@@ -10,6 +10,7 @@ import {
   output,
 } from '@angular/core';
 import { MK_I18N } from '@mk-kit/ui/core';
+import { mkEstimateLabelPx } from './chart-labels';
 import { mkChartAutoWidth } from './chart-autowidth';
 import { mkChartTapPin } from './chart-tap-pin';
 import {
@@ -48,15 +49,6 @@ interface Band {
   /** SVG transform when the axis is tilted; `null` when labels sit flat. */
   transform: string | null;
 }
-
-/**
- * Rough width of a label in px at the axis font-size (11px). Measuring for
- * real needs a laid-out DOM and a synchronous read per label per frame; a
- * per-character estimate is deterministic, testable, and only has to be good
- * enough to decide "do these collide".
- */
-const CHAR_PX = 6.2;
-const estimateLabelPx = (label: string) => label.length * CHAR_PX;
 
 /**
  * Fraction of its band a label may fill before `auto` tilts the axis.
@@ -155,7 +147,7 @@ export class MkBarChart {
 
   /** Widest category label, in estimated px. */
   private readonly widestLabelPx = computed(() =>
-    this.categories().reduce((w, c) => Math.max(w, estimateLabelPx(c)), 0),
+    this.categories().reduce((w, c) => Math.max(w, mkEstimateLabelPx(c)), 0),
   );
 
   /**

@@ -83,6 +83,22 @@ describe('MkFocusTrap focus restore', () => {
     trigger.remove();
   });
 
+  it('leaves the focus with a surface that was opened in its place', async () => {
+    const button = () => document.body.appendChild(document.createElement('button'));
+    const [trigger, next, root] = [button(), button(), document.createElement('div')];
+    document.body.appendChild(root).innerHTML = '<button type="button">inside</button>';
+    trigger.focus();
+
+    const trap = new MkFocusTrap(root);
+    trap.activate();
+    trap.release();
+    next.focus();
+    await new Promise((r) => requestAnimationFrame(r));
+
+    expect(document.activeElement).toBe(next);
+    [trigger, next, root].forEach((el) => el.remove());
+  });
+
   it('does not throw when the trigger was disconnected while trapped', async () => {
     const trigger = document.createElement('button');
     document.body.appendChild(trigger);

@@ -38,7 +38,7 @@ import { SITE } from '../../site.config';
   `,
   styles: [
     `
-      .pro-eyebrow { margin: 0 0 var(--mk-space-2); font-size: var(--mk-font-size-sm); font-weight: var(--mk-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk-primary); }
+      .pro-eyebrow { margin: 0 0 var(--mk-space-2); font-size: var(--mk-font-size-sm); font-weight: var(--mk-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk-primary-subtle-text); }
       .pk-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--mk-space-3); max-width: 32rem; margin: var(--mk-space-4) 0 var(--mk-space-5); }
       .pk-form mk-form-field { flex: 1; min-width: 16rem; }
     `,

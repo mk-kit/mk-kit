@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,7 +21,7 @@ import {
   type MkAccentKey,
 } from '@mk-kit/ui';
 import { DocsStyleService } from '../../shared/docs-style';
-import { GlassDemo } from './glass-demo';
+import { PresetDemo } from './preset-demo';
 
 interface TokenRow {
   name: string;
@@ -33,7 +34,7 @@ interface TokenGroup {
 
 @Component({
   selector: 'docs-theming-page',
-  imports: [MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, GlassDemo],
+  imports: [RouterLink, MkButton, MkCard, MkBadge, MkAlert, MkSwitch, MkProgressBar, PresetDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -178,7 +179,12 @@ interface TokenGroup {
         back, the selection slides between segments and tabs, and a switch or
         slider thumb turns clear while you hold it.
       </p>
-      <docs-glass-demo />
+      <docs-preset-demo preset="glass" />
+      <p>
+        <a routerLink="/examples/liquid-glass">The liquid glass example</a> is a
+        whole screen made of it, with controls to tune the springs and the
+        material.
+      </p>
       <p>
         Put it on <code class="docs-inline">&lt;html&gt;</code>, because dialogs
         and toasts render under <code class="docs-inline">&lt;body&gt;</code>.
@@ -235,6 +241,53 @@ interface TokenGroup {
           <strong>No refraction.</strong> Bending the backdrop at the rim needs
           an SVG filter that only Chromium renders, so the rim is drawn with
           light instead and looks the same in every browser.
+        </li>
+      </ul>
+
+      <h3>emboss</h3>
+      <p>
+        The page, the cards and the controls are one matte sheet under one lamp,
+        and depth says what a thing does. <strong>Raised</strong> is what you
+        press: buttons, chips, thumbs, cards. <strong>Pressed in</strong> is what
+        you fill or what is chosen: fields, tracks, code, the current page.
+        <strong>Lifted off</strong> is what floats: menus, dialogs, toasts. The
+        accent is a warm red.
+      </p>
+      <docs-preset-demo preset="emboss" />
+      <p>
+        <a routerLink="/examples/emboss">The emboss example</a> is the same screen
+        as the glass one, with a lamp to turn. Or try it on this whole site:
+      </p>
+      <div class="tp-toggle">
+        <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.style() === 'emboss' ? 'default' : 'emboss')">
+          {{ docsStyle.style() === 'emboss' ? 'Turn emboss off' : 'Turn emboss on' }}
+        </button>
+      </div>
+      <pre class="tp-code"><code>{{ embossCode }}</code></pre>
+      <ul>
+        <li>
+          <strong>Never depth alone.</strong> What is chosen also takes the accent
+          colour, fields and boxes keep an edge line and focus keeps its ring.
+          Text pairs are held to WCAG AA in light and dark.
+        </li>
+        <li>
+          <strong>One lamp.</strong>
+          <code class="docs-inline">--mk-emboss-x</code> and
+          <code class="docs-inline">--mk-emboss-y</code> (−1 to 1) say where
+          shadows fall, <code class="docs-inline">--mk-emboss-depth</code> how deep
+          they are: 1 as designed, 0 flat. Set them on the element that carries
+          <code class="docs-inline">data-mk-preset</code>.
+        </li>
+        <li>
+          <strong>Your own panels.</strong>
+          <code class="docs-inline">class="mk-emboss"</code> is the sheet raised,
+          <code class="docs-inline">class="mk-deboss"</code> the sheet pressed in.
+          Keep them on the page colour: on a photo or a coloured band the relief
+          does not read.
+        </li>
+        <li>
+          <strong>Steps aside</strong> for high contrast and forced colours; on
+          paper the component relief is left out.
         </li>
       </ul>
 
@@ -312,7 +365,7 @@ interface TokenGroup {
           [style.--mk-radius-md]="radius() + 'px'"
           [style.--mk-radius-lg]="radius() * 1.4 + 'px'"
           [style.--mk-font-size-md]="fontSize() + 'px'"
-          [style.--mk-surface]="surface()"
+          [style.--mk-surface]="surface() === '#ffffff' ? null : surface()"
         >
           <mk-card variant="elevated">
             <div class="tp-preview__head">
@@ -501,6 +554,19 @@ this.theme.toggleContrast();   // flip normal <-> high
 <!-- or just one region -->
 <section data-mk-preset="momentum">…</section>`;
 
+  protected readonly embossCode = `/* styles.css */
+@import '@mk-kit/ui/styles.css';
+@import '@mk-kit/ui/presets/emboss.css';
+
+<html data-mk-preset="emboss">
+
+/* A lamp at the top right, shadows half as deep */
+[data-mk-preset='emboss'] {
+  --mk-emboss-x: -1;
+  --mk-emboss-y: 1;
+  --mk-emboss-depth: 0.5;
+}`;
+
   protected readonly glassCode = `/* styles.css */
 @import '@mk-kit/ui/styles.css';
 @import '@mk-kit/ui/presets/glass.css';
@@ -616,6 +682,7 @@ providers: [provideMkGlassLight()]
       tokens: [
         { name: '--mk-skeleton-base / -shine', desc: 'Skeleton placeholder base & shimmer highlight' },
         { name: '--mk-scrollbar-thumb / -hover', desc: 'Themed scrollbar thumb (rest & hover)' },
+        { name: '--mk-scrollbar-size', desc: 'Room a scrollbar takes; Chrome, Edge and Safari' },
         { name: '--mk-code-bg', desc: 'Background of code blocks & the code editor' },
       ],
     },

@@ -143,7 +143,7 @@ const ANSWERS: Array<{ match: RegExp; text: string; tool?: { name: string; summa
       font-family: var(--mk-font-mono);
       font-size: var(--mk-font-size-sm);
     }
-    .transcript-line--own { color: var(--mk-primary); }
+    .transcript-line--own { color: var(--mk-primary-subtle-text); }
     .transcript-who {
       display: inline-block;
       min-width: 4rem;

@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { providePresetOverlays } from './shared/preset-overlays';
+import { provideMkGlassRefraction } from '@mk-kit/ui';
 
 export const routes: Routes = [
   {
@@ -208,6 +210,21 @@ export const routes: Routes = [
     title: 'Dashboard example — mk-kit',
     loadComponent: () =>
       import('./pages/dashboard/dashboard-page').then((m) => m.DashboardPage),
+  },
+  {
+    path: 'examples/liquid-glass',
+    title: 'Liquid glass for Angular, live example — mk-kit',
+    // Labels bend under a travelling lens on this page only, until it is checked everywhere.
+    providers: [provideMkGlassRefraction(), providePresetOverlays()],
+    loadComponent: () =>
+      import('./pages/liquid-glass/liquid-glass-page').then((m) => m.LiquidGlassPage),
+  },
+  {
+    path: 'examples/emboss',
+    title: 'Embossed soft UI for Angular, live example — mk-kit',
+    providers: [providePresetOverlays()],
+    loadComponent: () =>
+      import('./pages/emboss/emboss-page').then((m) => m.EmbossPage),
   },
   {
     path: 'examples/data-table',

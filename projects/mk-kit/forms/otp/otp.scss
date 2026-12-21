@@ -2,12 +2,16 @@
 
 :host {
   display: inline-flex;
+  max-width: 100%;
   gap: var(--mk-space-2);
   font-family: var(--mk-font-sans);
 }
 
 .mk-otp__cell {
+  box-sizing: border-box;
   width: 2.75rem;
+  /* a narrow card gets narrower cells, not a cut-off code */
+  min-width: 0;
   height: 3rem;
   padding: 0;
   text-align: center;

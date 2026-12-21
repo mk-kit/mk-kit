@@ -6,12 +6,14 @@ export const DOCS_AMBIENT_STORAGE_KEY = 'mk-kit-docs-ambient';
 const PRESET_ATTR = 'data-mk-preset';
 const AMBIENT_ATTR = 'data-mk-ambient';
 
-export type DocsStyle = 'default' | 'glass';
+/** `default` is the library without a preset, "Classic" on the page. */
+export type DocsStyle = 'default' | 'glass' | 'emboss';
 export type DocsAmbient = 'drift' | 'still';
 
 /**
- * Which theme preset the docs site itself wears. Docs-only: an app normally
- * ships with one preset, written straight into its index.html.
+ * Which theme preset the docs site itself wears: glass, unless the reader
+ * chose the classic look. Docs-only: an app normally ships with one preset,
+ * written straight into its index.html.
  */
 @Injectable({ providedIn: 'root' })
 export class DocsStyleService {
@@ -50,9 +52,10 @@ export class DocsStyleService {
   }
 
   private apply(): void {
-    const glass = this._style() === 'glass';
-    if (glass) this.root.setAttribute(PRESET_ATTR, 'glass');
-    else this.root.removeAttribute(PRESET_ATTR);
+    const style = this._style();
+    const glass = style === 'glass';
+    if (style === 'default') this.root.removeAttribute(PRESET_ATTR);
+    else this.root.setAttribute(PRESET_ATTR, style);
     if (glass && this._ambient() === 'drift') this.root.setAttribute(AMBIENT_ATTR, 'drift');
     else this.root.removeAttribute(AMBIENT_ATTR);
   }
@@ -67,9 +70,10 @@ export class DocsStyleService {
 
   private read(): DocsStyle {
     try {
-      return localStorage.getItem(DOCS_STYLE_STORAGE_KEY) === 'glass' ? 'glass' : 'default';
+      const stored = localStorage.getItem(DOCS_STYLE_STORAGE_KEY);
+      return stored === 'default' || stored === 'emboss' ? stored : 'glass';
     } catch {
-      return 'default';
+      return 'glass';
     }
   }
 }

@@ -393,7 +393,7 @@ const INDEX: ReadonlyArray<IndexGroup> = [
         font-family: var(--mk-font-mono);
         font-size: var(--mk-font-size-sm);
         font-weight: var(--mk-font-weight-semibold);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         overflow-wrap: anywhere;
       }
       .cix-card__desc {

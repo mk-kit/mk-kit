@@ -310,7 +310,7 @@ const STATUS_LABEL: Record<ProWidget['status'], string> = {
         font-weight: var(--mk-font-weight-semibold);
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .pro-actions {
         display: flex;

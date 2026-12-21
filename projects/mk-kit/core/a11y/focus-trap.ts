@@ -73,7 +73,12 @@ export class MkFocusTrap {
       // trigger button synchronously hands the same key's `keypress` to that
       // button, which re-activates it — the dialog pops right back up.
       const restore = () => {
-        if (previous.isConnected && !this.active) previous.focus?.();
+        if (!previous.isConnected || this.active) return;
+        // Something else took the focus since, a drawer that a palette command
+        // opened for one: pulling it back would leave that surface without keys.
+        const { activeElement, body } = this.root.ownerDocument;
+        if (activeElement && activeElement !== body && !this.root.contains(activeElement)) return;
+        previous.focus?.();
       };
       if (typeof requestAnimationFrame === 'function') requestAnimationFrame(restore);
       else restore();

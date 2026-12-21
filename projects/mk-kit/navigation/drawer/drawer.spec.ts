@@ -126,6 +126,22 @@ describe('MkDrawer', () => {
     expect(host.open()).toBe(true);
   });
 
+  it('closes on Escape when the focus was lost to the body', async () => {
+    const { fixture, host } = mount();
+    await openDrawer(fixture, host);
+    const press = (on: HTMLElement) =>
+      on.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    // somebody else's Escape, a dialog above the drawer for one
+    const other = document.body.appendChild(document.createElement('button'));
+    press(other);
+    other.remove();
+    expect(host.open()).toBe(true);
+
+    press(document.body);
+    expect(host.open()).toBe(false);
+  });
+
   it('renders no backdrop when hasBackdrop is off', () => {
     const { fixture, el, host } = mount();
     host.hasBackdrop.set(false);

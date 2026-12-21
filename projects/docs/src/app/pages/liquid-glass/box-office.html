@@ -1,0 +1,81 @@
+<div
+  #stage
+  class="office"
+  role="group"
+  [attr.aria-label]="'Box office, a dashboard demo in ' + look.preset"
+  [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset"
+  [attr.data-mk-press]="look.ink() ? 'ink' : null"
+  [style]="look.tokens()"
+>
+  @if (look.backdrop(); as kind) {
+    <docs-glass-backdrop [kind]="kind" [playing]="look.playing()" />
+  }
+  <div #page class="page" tabindex="-1">
+    @switch (office.view()) {
+      @case ('Overview') { <docs-office-overview /> }
+      @case ('Orders') { <docs-office-orders /> }
+      @case ('Calendar') { <docs-office-calendar /> }
+      @case ('Settings') { <docs-office-settings /> }
+    }
+  </div>
+
+  <header docsPane class="top">
+    @for (view of [office.view()]; track view) {
+      <p class="top__title">{{ view }}</p>
+    }
+    <button type="button" class="jump" (click)="finding.set(true)">
+      <mk-icon name="search" size="sm" /> <span class="jump__text">Search or jump to</span>
+    </button>
+    <mk-notification-center [(notifications)]="office.notifications" />
+    <button type="button" class="me" aria-label="Iga Zawada, account" [mkMenuTriggerFor]="account">
+      <mk-avatar name="Iga Zawada" size="sm" status="online" />
+    </button>
+    <mk-menu #account>
+      <mk-menu-item (action)="show('Settings')"><mk-icon mkMenuItemIcon name="settings" /> Settings</mk-menu-item>
+      <mk-menu-item (action)="office.say('You are off shift. This is a demo, so you stay signed in.')"><mk-icon mkMenuItemIcon name="log-out" /> End the shift</mk-menu-item>
+    </mk-menu>
+  </header>
+
+  <nav docsPane class="rail" aria-label="Box office">
+    <div class="rail__track mk-lens-track" mkSelectionLens>
+      @for (item of views; track item.name) {
+        <button
+          type="button"
+          class="rail__item"
+          [attr.aria-current]="item.name === office.view() ? 'page' : null"
+          (click)="show(item.name)"
+        >
+          <mk-icon size="sm" [name]="item.icon" />
+          {{ item.name }}
+          @if (item.name === 'Orders' && office.pending()) {
+            <span class="rail__count">{{ office.pending() }}<span class="mk-visually-hidden"> not paid</span></span>
+          }
+        </button>
+      }
+    </div>
+  </nav>
+</div>
+
+<!-- Beside the stage, not in it: these cover the whole window. -->
+<div [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset" [style]="look.tokens()">
+  <mk-command-palette placeholder="A view, an order or an action" [hotkey]="false" [commands]="commands()" [(open)]="finding" />
+  <mk-drawer size="23rem" [heading]="shownOrder()?.id ?? ''" [open]="!!office.opened()" (openChange)="$event || office.opened.set(null)">
+    @if (shownOrder(); as order) {
+      <div class="order">
+        <docs-poster class="order__art" [art]="order.posterId" />
+        <mk-description-list divided>
+          <mk-desc-item term="Guest">{{ order.guest }}</mk-desc-item>
+          <mk-desc-item term="Email">{{ order.email }}</mk-desc-item>
+          <mk-desc-item term="Event">{{ order.event }}</mk-desc-item>
+          <mk-desc-item term="Seats">{{ order.seats }}</mk-desc-item>
+          <mk-desc-item term="Total">{{ euro(order.total) }}</mk-desc-item>
+          <mk-desc-item term="Status">{{ order.status }}</mk-desc-item>
+        </mk-description-list>
+      </div>
+    }
+    <div mkDrawerFooter class="order__actions">
+      <button mkButton (click)="office.send([shownOrder()!])"><mk-icon name="mail" size="sm" /> Send tickets</button>
+      <button mkButton variant="soft" tone="danger" [disabled]="shownOrder()?.status === 'Refunded'" (click)="office.refund([shownOrder()!])"><mk-icon name="undo" size="sm" /> Refund</button>
+    </div>
+  </mk-drawer>
+</div>

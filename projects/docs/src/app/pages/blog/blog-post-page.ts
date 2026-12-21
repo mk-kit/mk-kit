@@ -172,7 +172,7 @@ const SITE_URL = 'https://mk-kit.dev';
         color: inherit;
       }
       .blog-post__nav-link:hover {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .blog-post__nav-link--right {
         text-align: end;

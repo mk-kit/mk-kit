@@ -1,0 +1,39 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-3) var(--mk-space-5);
+}
+.bench {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-6) var(--mk-space-10);
+  margin-block: var(--mk-space-6);
+  padding: var(--mk-space-6);
+  border-radius: 32px;
+  background: var(--mk-surface);
+  color: var(--mk-text);
+}
+.knobs {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--mk-space-5);
+}
+.hint {
+  margin: 0;
+}
+.knob {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--mk-space-1) var(--mk-space-3);
+  color: var(--mk-text-muted);
+  font-size: var(--mk-font-size-sm);
+}
+.knob mk-slider {
+  grid-column: 1 / -1;
+}
+output {
+  color: var(--mk-text);
+  font-variant-numeric: tabular-nums;
+}

@@ -44,6 +44,8 @@
   height: calc(100vh - var(--mk-header-height));
   height: calc(100dvh - var(--mk-header-height));
   overflow-y: auto;
+  /* The end of the list is not the start of scrolling the page. */
+  overscroll-behavior: contain;
   transition: width var(--mk-duration-normal) var(--mk-ease-emphasized);
 }
 

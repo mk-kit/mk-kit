@@ -71,7 +71,7 @@ describe('App', () => {
     const groups = [...panel.querySelectorAll('mk-button-toggle-group')].map((g) =>
       g.getAttribute('aria-label'),
     );
-    expect(groups).toEqual(['Theme', 'Style', 'Contrast', 'Density']);
+    expect(groups).toEqual(['Theme', 'Style', 'Backdrop', 'Contrast', 'Density']);
 
     // Picking a value applies it through the theme service.
     const dark = [...panel.querySelectorAll('mk-button-toggle button')].find(
@@ -105,13 +105,19 @@ describe('App', () => {
         await fixture.whenStable();
       };
 
+      expect(root.getAttribute('data-mk-preset')).toBe('glass');
+
+      await pick('Emboss');
+      expect(root.getAttribute('data-mk-preset')).toBe('emboss');
+      expect(root.hasAttribute('data-mk-ambient')).toBe(false);
+
+      await pick('Classic');
+      expect(root.hasAttribute('data-mk-preset')).toBe(false);
+      expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('default');
+
       await pick('Glass');
       expect(root.getAttribute('data-mk-preset')).toBe('glass');
       expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('glass');
-
-      await pick('Default');
-      expect(root.hasAttribute('data-mk-preset')).toBe(false);
-      expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('default');
     });
 
     it('offers a moving or still backdrop only with glass, and remembers it', async () => {
@@ -132,10 +138,10 @@ describe('App', () => {
     });
 
     it('restores the remembered style on load', async () => {
-      localStorage.setItem(DOCS_STYLE_STORAGE_KEY, 'glass');
+      localStorage.setItem(DOCS_STYLE_STORAGE_KEY, 'default');
       const fixture = TestBed.createComponent(App);
       await fixture.whenStable();
-      expect(root.getAttribute('data-mk-preset')).toBe('glass');
+      expect(root.hasAttribute('data-mk-preset')).toBe(false);
     });
   });
 });

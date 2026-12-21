@@ -109,8 +109,8 @@
   --mk-shadow-xl: 0 32px 70px rgba(22, 22, 31, 0.4);
   --mk-skeleton-base: #ececf2;
   --mk-skeleton-shine: #f7f7fb;
-  --mk-scrollbar-thumb: #ececf2;
-  --mk-scrollbar-thumb-hover: #d6d6e0;
+  --mk-scrollbar-thumb: #c6c6d4;
+  --mk-scrollbar-thumb-hover: #a2a2b5;
   --mk-code-bg: #f4f4f9;
   --mk-chart-1: #5b4fe0;
   --mk-chart-2: #1faa6e;
@@ -184,8 +184,8 @@
     --mk-shadow-xl: 0 32px 70px rgba(0, 0, 0, 0.65);
     --mk-skeleton-base: #23232f;
     --mk-skeleton-shine: #2e2e3c;
-    --mk-scrollbar-thumb: #2a2a38;
-    --mk-scrollbar-thumb-hover: #3a3a4c;
+    --mk-scrollbar-thumb: #454559;
+    --mk-scrollbar-thumb-hover: #65657d;
     --mk-code-bg: #23232f;
     --mk-chart-1: #8478f2;
     --mk-chart-2: #2fc07f;
@@ -258,8 +258,8 @@
   --mk-shadow-xl: 0 32px 70px rgba(0, 0, 0, 0.65);
   --mk-skeleton-base: #23232f;
   --mk-skeleton-shine: #2e2e3c;
-  --mk-scrollbar-thumb: #2a2a38;
-  --mk-scrollbar-thumb-hover: #3a3a4c;
+  --mk-scrollbar-thumb: #454559;
+  --mk-scrollbar-thumb-hover: #65657d;
   --mk-code-bg: #23232f;
   --mk-chart-1: #8478f2;
   --mk-chart-2: #2fc07f;

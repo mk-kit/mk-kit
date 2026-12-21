@@ -46,7 +46,9 @@ import {
   type MkTableColumn,
 } from '@mk-kit/ui';
 import { version as uiVersion } from '../../../../../mk-kit/package.json';
+import { HomeLook } from './home-look';
 import { SITE } from '../../site.config';
+import { DocsStyleService } from '../../shared/docs-style';
 import { openInStackBlitz, starterApp } from '../../shared/stackblitz';
 
 interface Feature {
@@ -106,6 +108,7 @@ interface Mapping {
 @Component({
   selector: 'docs-home-page',
   imports: [
+    HomeLook,
     RouterLink,
     MkAvatar,
     MkAvatarGroup,
@@ -146,6 +149,8 @@ interface Mapping {
     '[style.--mk-primary-subtle]': 'derived().subtle',
     '[style.--mk-primary-subtle-hover]': 'derived().subtleHover',
     '[style.--mk-primary-subtle-text]': 'derived().subtleText',
+    // Every swatch takes white; a preset may expect a dark label here.
+    'style': '--mk-primary-contrast: #ffffff',
     '[style.--mk-chart-1]': 'brand().color',
   },
   template: `
@@ -196,6 +201,14 @@ interface Mapping {
 
           <!-- Live demo assembled from real components -->
           <div class="hero__demo">
+            <div class="style-pick">
+              <span aria-hidden="true">Style</span>
+              <mk-button-toggle-group size="sm" tone="neutral" aria-label="Style of this site" [value]="docsStyle.style()" (valueChange)="setStyle($event)">
+                <mk-button-toggle value="glass">Glass</mk-button-toggle>
+                <mk-button-toggle value="emboss">Emboss</mk-button-toggle>
+                <mk-button-toggle value="default">Classic</mk-button-toggle>
+              </mk-button-toggle-group>
+            </div>
             <mk-card variant="elevated" class="demo">
               <div class="demo__head">
                 <div>
@@ -213,7 +226,7 @@ interface Mapping {
                         [attr.aria-label]="p.name"
                         [class.swatch--active]="brand().name === p.name"
                         [style.background]="p.color"
-                        (click)="brand.set(p)"
+                        (click)="picked.set(p)"
                       ></button>
                     }
                   </div>
@@ -378,6 +391,50 @@ interface Mapping {
             </a>
           </p>
         </div>
+      </section>
+
+      <!-- ───────────────────────── Glass ───────────────────────── -->
+      <section class="wrap section" aria-labelledby="glass-title">
+        <div class="section__head">
+          <p class="eyebrow">The glass preset</p>
+          <h2 class="section__title" id="glass-title">The same components, in liquid glass</h2>
+          <p class="section__lead">
+            One attribute turns on the glass preset, which this site wears too: panes that blur what is behind them, and
+            controls that stretch and settle as you use them. Pick a background and try it.
+          </p>
+        </div>
+        @defer (on viewport) {
+          <docs-home-look look="glass" />
+        } @placeholder {
+          <div class="glass-hold"></div>
+        }
+        <p class="section__foot">
+          <a mkButton variant="outline" tone="neutral" routerLink="/examples/liquid-glass">
+            See the dashboard and the forms →
+          </a>
+        </p>
+      </section>
+
+      <!-- ───────────────────────── Emboss ───────────────────────── -->
+      <section class="wrap section" aria-labelledby="emboss-title">
+        <div class="section__head">
+          <p class="eyebrow">The emboss preset</p>
+          <h2 class="section__title" id="emboss-title">And pressed out of one sheet</h2>
+          <p class="section__lead">
+            Another attribute, another material: what you press is raised, what you fill or choose is pressed in, and
+            one lamp lights it all. Turn it and the shadows follow.
+          </p>
+        </div>
+        @defer (on viewport) {
+          <docs-home-look look="emboss" />
+        } @placeholder {
+          <div class="glass-hold glass-hold--sheet"></div>
+        }
+        <p class="section__foot">
+          <a mkButton variant="outline" tone="neutral" routerLink="/examples/emboss">
+            See the dashboard and the forms →
+          </a>
+        </p>
       </section>
 
       <!-- ───────────────────────── Index ───────────────────────── -->
@@ -696,7 +753,7 @@ interface Mapping {
         font-size: var(--mk-font-size-xs);
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         margin: 0 0 var(--mk-space-3);
       }
       .section__head {
@@ -719,6 +776,16 @@ interface Mapping {
       }
       .section__foot {
         margin: var(--mk-space-8) 0 0;
+      }
+
+      .glass-hold {
+        min-height: 34rem;
+        border-radius: 32px;
+        background: #2743c9;
+      }
+      /* An embossed sheet has no picture to stand in for. */
+      .glass-hold--sheet {
+        background: var(--mk-surface-2);
       }
 
       /* Hero ------------------------------------------------------------- */
@@ -780,7 +847,7 @@ interface Mapping {
         margin: 0 0 var(--mk-space-5);
       }
       .hero__accent {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         transition: color var(--mk-duration-normal) var(--mk-ease-standard);
       }
       .hero__lead {
@@ -822,6 +889,15 @@ interface Mapping {
       .demo {
         display: block;
         padding: var(--mk-space-5);
+      }
+      .style-pick {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--mk-space-3);
+        margin-bottom: var(--mk-space-3);
+        color: var(--mk-text-muted);
+        font-size: var(--mk-font-size-sm);
       }
       .demo__head {
         display: flex;
@@ -968,7 +1044,7 @@ interface Mapping {
         font-family: var(--mk-font-mono);
         font-size: var(--mk-font-size-xl);
         font-weight: var(--mk-font-weight-bold);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
         font-variant-numeric: tabular-nums;
       }
       .index__title {
@@ -1047,7 +1123,7 @@ interface Mapping {
       .migrate__note a {
         display: block;
         margin-top: var(--mk-space-2);
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .migrate__note code {
         font-family: var(--mk-font-mono);
@@ -1224,7 +1300,7 @@ interface Mapping {
         text-underline-offset: 3px;
       }
       .creator__points a:hover {
-        color: var(--mk-primary);
+        color: var(--mk-primary-subtle-text);
       }
       .creator__footer {
         display: flex;
@@ -1400,6 +1476,7 @@ export class HomePage {
   }
 
   protected readonly theme = inject(MkThemeService);
+  protected readonly docsStyle = inject(DocsStyleService);
   private readonly toast = inject(MkToastService);
 
   private readonly document = inject(DOCUMENT);
@@ -1418,8 +1495,13 @@ export class HomePage {
     { name: 'Rose', color: '#e11d48' },
     { name: 'Amber', color: '#d97706' },
     { name: 'Slate', color: '#334155' },
+    { name: 'Warm red', color: '#b8351b' },
   ];
-  protected readonly brand = signal<BrandPreset>(this.presets[0]);
+  /** Until a swatch is picked, the page wears the accent of its style. */
+  protected readonly picked = signal<BrandPreset | null>(null);
+  protected readonly brand = computed(
+    () => this.picked() ?? this.presets[this.docsStyle.style() === 'emboss' ? 5 : 0],
+  );
   /** Derived so the swap holds in both light and dark themes. */
   protected readonly derived = computed(() => {
     const c = this.brand().color;
@@ -1428,9 +1510,13 @@ export class HomePage {
       active: `color-mix(in srgb, ${c} 78%, var(--mk-text))`,
       subtle: `color-mix(in srgb, ${c} 14%, var(--mk-surface))`,
       subtleHover: `color-mix(in srgb, ${c} 22%, var(--mk-surface))`,
-      subtleText: `color-mix(in srgb, ${c} 70%, var(--mk-text))`,
+      subtleText: `color-mix(in srgb, ${c} ${this.theme.isDark() ? 45 : 70}%, var(--mk-text))`,
     };
   });
+
+  protected setStyle(style: unknown): void {
+    if (style === 'glass' || style === 'emboss' || style === 'default') this.docsStyle.set(style);
+  }
 
   protected setDark(dark: boolean): void {
     this.theme.setTheme(dark ? 'dark' : 'light');

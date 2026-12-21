@@ -54,7 +54,7 @@
         [attr.x]="plot().x + (categories().length > 1 ? (i * plot().w) / (categories().length - 1) : plot().w / 2)"
         [attr.y]="height() - 10"
       >
-        {{ cat }}
+        {{ i % labelStep() === 0 ? cat : '' }}
       </text>
     }
 

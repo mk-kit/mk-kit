@@ -1,0 +1,253 @@
+:host {
+  display: block;
+  margin-block: var(--mk-space-6);
+}
+.office {
+  --music: var(--mk-chart-1);
+  --film: var(--mk-chart-2);
+  /* under white labels */
+  --music-ink: color-mix(in srgb, var(--mk-chart-1) 85%, #000);
+  --film-ink: color-mix(in srgb, var(--mk-chart-2) 68%, #000);
+  position: relative;
+  /* above the "On this page" rail, which overlaps wide content */
+  z-index: 1;
+  container: office / inline-size;
+  height: 46rem;
+  border-radius: 32px;
+  overflow: clip;
+  color: var(--mk-text);
+  font-family: var(--mk-font-sans);
+}
+.page {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  container: page / inline-size;
+  padding: 5.75rem 1rem 5rem 7.25rem;
+  overflow: hidden auto;
+  outline: none;
+  scroll-padding-top: 6rem;
+}
+
+/* --- the bar on top ------------------------------------------------------ */
+.top {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--mk-space-3);
+  height: 3.75rem;
+  padding: 0 0.75rem 0 1.5rem;
+  border-radius: 1.875rem;
+  background-color: var(--mk-surface);
+}
+.office .top__title {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mk-text);
+  font-size: var(--mk-font-size-lg);
+  font-weight: var(--mk-font-weight-bold);
+  letter-spacing: var(--mk-letter-spacing-tight);
+  animation: name var(--mk-duration-slow) var(--mk-glass-spring, ease-out);
+}
+@keyframes name {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+    filter: blur(5px);
+  }
+}
+.jump {
+  display: flex;
+  align-items: center;
+  gap: var(--mk-space-2);
+  box-sizing: border-box;
+  width: 15rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mk-glass-well, var(--mk-surface-3));
+  color: var(--mk-text-muted);
+  font: inherit;
+  font-size: var(--mk-font-size-sm);
+  cursor: pointer;
+  transition: scale var(--mk-duration-normal) var(--mk-glass-spring, ease-out);
+}
+.jump:active {
+  scale: 0.97;
+}
+.me {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.jump:focus-visible,
+.me:focus-visible,
+.rail__item:focus-visible {
+  outline: 2px solid var(--mk-focus-ring);
+  outline-offset: 2px;
+}
+
+/* --- the places ---------------------------------------------------------- */
+.rail {
+  position: absolute;
+  inset: 5.75rem auto auto 1rem;
+  z-index: 1;
+  padding: 0.375rem;
+  border-radius: 26px;
+  background-color: var(--mk-surface);
+}
+.rail__track {
+  --mk-lens-radius: 20px;
+  display: grid;
+  gap: 0.25rem;
+}
+.rail__item {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  place-content: center;
+  place-items: center;
+  width: 4.75rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--mk-text-muted);
+  font: 600 0.75rem/1 var(--mk-font-sans);
+  cursor: pointer;
+  transition:
+    color var(--mk-duration-fast) var(--mk-ease-standard),
+    scale var(--mk-duration-normal) var(--mk-glass-spring, ease-out);
+}
+.rail__item:hover {
+  color: var(--mk-text);
+}
+.rail__item:active {
+  scale: 0.94;
+}
+.rail__item[aria-current] {
+  color: var(--mk-primary-subtle-text);
+}
+/* Without the preset (high contrast) there is no lens to show the place. */
+.office:not([data-mk-preset]) .rail__item[aria-current] {
+  background: var(--mk-primary);
+  color: var(--mk-primary-contrast);
+}
+.rail__count {
+  position: absolute;
+  inset: 0.375rem 0.5rem auto auto;
+  min-width: 1.125rem;
+  padding: 0.1875rem 0.25rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--mk-primary);
+  color: var(--mk-primary-contrast);
+  font-size: 0.6875rem;
+}
+
+/* The site's own h2 has a rule under it. */
+:host ::ng-deep .mk-drawer__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* --- one order ----------------------------------------------------------- */
+.order {
+  display: grid;
+  gap: var(--mk-space-5);
+}
+.order__art {
+  justify-self: center;
+  width: 9rem;
+  box-shadow: 0 18px 32px -14px rgb(0 0 0 / 0.5);
+}
+.order__actions {
+  display: flex;
+  gap: var(--mk-space-2);
+}
+
+/* --- narrow: the places move to the bottom ------------------------------- */
+@container office (max-width: 44rem) {
+  .page {
+    --tray: 0.25rem;
+    padding: 5.25rem 0.75rem 6rem;
+    scrollbar-width: none;
+  }
+  .top {
+    inset: 0.75rem 0.75rem auto;
+  }
+  .jump {
+    justify-content: center;
+    width: 2.5rem;
+    padding: 0;
+  }
+  .jump__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rail {
+    inset: auto 0.75rem 0.75rem;
+    border-radius: 999px;
+  }
+  .rail__track {
+    --mk-lens-radius: 999px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .rail__item {
+    width: auto;
+    height: 3.25rem;
+    border-radius: 999px;
+  }
+}
+
+/* --- on a sheet: nothing scrolls under the bar, it would show through the relief */
+.office[data-mk-preset='emboss'] {
+  background: var(--mk-surface);
+  .page {
+    inset: 4.75rem 0 0 6.5rem;
+    padding: 1.25rem 1.25rem 2rem 1rem;
+    scroll-padding-top: 1rem;
+    mask-image: linear-gradient(transparent, #000 1rem);
+  }
+  .jump {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+}
+@container office (max-width: 44rem) {
+  .office[data-mk-preset='emboss'] .page {
+    inset: 4.5rem 0 4.75rem;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top__title,
+  .jump,
+  .rail__item {
+    animation: none;
+    transition: none;
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .top,
+  .rail {
+    border: 1px solid currentColor;
+  }
+}

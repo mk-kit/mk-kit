@@ -1,0 +1,145 @@
+<div
+  #stage
+  class="stage"
+  role="group"
+  [attr.aria-label]="'Poster wall, a demo in ' + look.preset"
+  [attr.data-mk-preset]="theme.isHighContrast() ? null : look.preset"
+  [attr.data-mk-press]="look.ink() ? 'ink' : null"
+  [class.stage--dim]="!lit()"
+  [style]="look.tokens()"
+  [style.--wall]="active().wall"
+>
+  <div #wall class="wall">
+    @for (poster of shown(); track poster.id) {
+      <button
+        #card
+        type="button"
+        class="poster"
+        data-poster
+        animate.enter="poster--in"
+        [style.--i]="$index"
+        [attr.aria-label]="poster.title + ', ' + poster.kind"
+        [attr.aria-pressed]="poster.id === activeId()"
+        (click)="choose(poster.id, card)"
+      >
+        <docs-poster [art]="poster.id" />
+      </button>
+    } @empty {
+      <p class="nothing">
+        {{ searching() ? 'No poster has that in its title.' : 'Nothing saved yet. Choose a poster and press the heart.' }}
+      </p>
+    }
+  </div>
+
+  <aside docsPane="float" class="guide" aria-label="Chosen poster">
+    <div class="guide__head">
+      @for (poster of [active()]; track poster.id) {
+        <div class="guide__text">
+          <p class="guide__title">
+            <span class="mk-visually-hidden">{{ poster.title }}</span>
+            @for (letter of poster.title.split(''); track $index) {
+              <span aria-hidden="true" class="letter" [style.--i]="$index">{{ letter }}</span>
+            }
+          </p>
+          <p class="guide__note">{{ poster.note }}</p>
+        </div>
+      }
+      <button
+        mkButton
+        iconOnly
+        variant="soft"
+        [tone]="saved().has(activeId()) ? 'danger' : 'neutral'"
+        class="heart"
+        aria-label="Saved"
+        [attr.aria-pressed]="saved().has(activeId())"
+        (click)="toggleSaved()"
+      >
+        <mk-icon name="heart" size="sm" />
+      </button>
+    </div>
+
+    <div class="guide__play">
+      <button mkButton iconOnly [attr.aria-label]="playing() ? 'Pause the audio guide' : 'Play the audio guide'" (click)="playing.set(!playing())">
+        <mk-icon [name]="playing() ? 'pause' : 'play'" size="sm" />
+      </button>
+      <mk-slider aria-label="Audio guide position, seconds" [max]="active().length" [(value)]="at" />
+      <docs-rolling-number class="guide__clock" [value]="clock()" />
+    </div>
+
+    <div class="guide__more">
+      <mk-switch size="sm" [(checked)]="lit">Wall light</mk-switch>
+      @if (canBend && look.loupe()) {
+        <mk-switch size="sm" [(checked)]="loupeOn">Loupe</mk-switch>
+      }
+    </div>
+  </aside>
+
+  @if (canBend && loupeOn() && look.loupe()?.depth && !theme.isHighContrast()) {
+    <button
+      type="button"
+      class="loupe"
+      animate.enter="loupe--in"
+      aria-label="Loupe. Drag it, or move it with the arrow keys"
+      [docsLens]="look.loupe()"
+      [class.loupe--held]="held()"
+      [style.left.%]="loupe().x * 100"
+      [style.top.%]="loupe().y * 100"
+      [style.scale]="stretch()"
+      (pointerdown)="grab($event)"
+      (pointermove)="drag($event)"
+      (pointerup)="drop($event)"
+      (pointercancel)="drop($event)"
+      (keydown)="nudge($event)"
+    ></button>
+  }
+
+  <div class="dock" [class.dock--search]="searching()">
+    <div class="pane" docsPane="float" [class.mk-glass--clear]="look.preset === 'glass'" [docsLens]="look.pane()">
+      <div class="mk-segmented places" mkSelectionLens role="group" aria-label="Show">
+        @for (p of places; track p.name) {
+          <button
+            type="button"
+            class="mk-segmented__item place"
+            [attr.aria-pressed]="p.name === place()"
+            [attr.aria-label]="searching() ? 'Close search, back to ' + p.name : p.name"
+            [attr.inert]="searching() && p.name !== place() ? '' : null"
+            (click)="show(p.name)"
+          >
+            <mk-icon [name]="p.icon" size="sm" />
+            <span class="place__name">{{ p.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="pane finder" docsPane="float" [class.mk-glass--clear]="look.preset === 'glass'" role="search" [docsLens]="look.pane()" (keydown.escape)="searching() && closeSearch()">
+      <button
+        #finder
+        type="button"
+        class="finder__btn"
+        [attr.aria-label]="searching() ? 'Close search' : 'Search posters'"
+        [attr.aria-expanded]="searching()"
+        (click)="toggleSearch()"
+      >
+        @if (searching()) {
+          <mk-icon class="finder__icon" name="close" size="sm" />
+        } @else {
+          <mk-icon class="finder__icon" name="search" size="sm" />
+        }
+      </button>
+      <input
+        #field
+        type="search"
+        class="finder__field"
+        placeholder="Poster title"
+        aria-label="Poster title"
+        autocomplete="off"
+        [value]="query()"
+        [attr.inert]="searching() ? null : ''"
+        (input)="search(field.value)"
+      />
+    </div>
+  </div>
+
+  <p class="mk-visually-hidden" role="status">{{ shown().length }} posters</p>
+</div>
