@@ -6,6 +6,21 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ## [Unreleased]
 
+## [0.63.1] — 2026-12-21
+
+### Fixed
+
+- **`mk-app-shell` with server rendering or prerendering:** on a phone the desktop sidebar
+  covered the content until the app started, and a long page could take seconds to lay out in
+  the column that was left. A media query now keeps the sidebar out of screens up to 1024px
+  until then (`mk-app-shell--server` on the host, server output only).
+
+### Changed
+
+- **Docs: every page is prerendered.** The text of all pages, the blog posts, the changelog
+  and the API reference is in the HTML, for readers on slow connections, search engines and
+  AI assistants that do not run JavaScript. The app then takes over that HTML.
+
 ## [0.63.0] — 2026-12-21
 
 ### Added

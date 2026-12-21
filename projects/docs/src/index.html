@@ -78,9 +78,13 @@
           var style = localStorage.getItem('mk-kit-docs-style');
           if (style !== 'default' && style !== 'emboss') style = 'glass';
           var root = document.documentElement;
-          if (style !== 'default') root.setAttribute('data-mk-preset', style);
+          // The prerendered page wears the default look.
+          if (style === 'default') root.removeAttribute('data-mk-preset');
+          else root.setAttribute('data-mk-preset', style);
           if (style === 'glass' && localStorage.getItem('mk-kit-docs-ambient') !== 'still') {
             root.setAttribute('data-mk-ambient', 'drift');
+          } else {
+            root.removeAttribute('data-mk-ambient');
           }
         } catch (e) {}
       })();

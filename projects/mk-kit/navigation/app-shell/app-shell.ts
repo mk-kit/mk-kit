@@ -43,12 +43,14 @@ const MOBILE_BREAKPOINT = 1024;
     class: 'mk-app-shell',
     '[class.mk-app-shell--collapsed]': 'sidebarCollapsed() && !isMobile()',
     '[class.mk-app-shell--mobile]': 'isMobile()',
+    '[class.mk-app-shell--server]': '!isBrowser',
     '[class.mk-app-shell--drawer-open]': 'isMobile() && sidebarOpen()',
   },
 })
 export class MkAppShell {
   private readonly document = inject(DOCUMENT);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** The server cannot know the width, so there a media query hides the sidebar. */
+  protected readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   protected readonly i18n = inject(MK_I18N);
 
   private readonly sidebarRef =

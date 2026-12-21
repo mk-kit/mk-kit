@@ -16,12 +16,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { MkAlert, MkButton, MkMarkdown, MkSpinner, MkTag } from '@mk-kit/ui';
 import { BLOG_POSTS, findPost, formatPostDate, readingMinutes } from './blog';
+import { DocsData } from '../../shared/docs-data';
 
 const SITE_URL = 'https://mk-kit.dev';
+const fileOf = (slug: string) => `/blog/${slug}.md`;
 
 /**
- * `/blog/:slug` — fetches `public/blog/<slug>.md` in the browser and renders
- * it with the library's own `<mk-markdown>`. Sets the document title, the
+ * `/blog/:slug` — loads `public/blog/<slug>.md` (`DocsData`) and renders it with the library's own `<mk-markdown>`. Sets the document title, the
  * description / Open Graph tags and the canonical link for the post (the
  * static per-post HTML written by `scripts/gen-blog.mjs` carries the same
  * values for crawlers that do not run JavaScript). Unknown slugs redirect to
@@ -190,6 +191,7 @@ export class BlogPostPage implements OnDestroy {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
+  private readonly data = inject(DocsData);
 
   private readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('slug'))), {
     initialValue: this.route.snapshot.paramMap.get('slug'),
@@ -215,8 +217,7 @@ export class BlogPostPage implements OnDestroy {
     this.meta.getTag('name="description"')?.getAttribute('content') ?? '';
 
   constructor() {
-    // afterNextRender only runs in the browser, so the fetch never executes
-    // during SSR / prerender (there is no `fetch` there and nothing to show).
+    // The first page has its text already (see withFile); the rest load in the browser.
     afterNextRender(() => this.inBrowser.set(true));
 
     effect(() => {
@@ -227,6 +228,11 @@ export class BlogPostPage implements OnDestroy {
         return;
       }
       this.applyHead(post.title, post.summary, `${SITE_URL}/blog/${post.slug}`);
+      const ready = this.data.peek(fileOf(post.slug));
+      if (ready !== undefined) {
+        this.show(ready);
+        return;
+      }
       if (!this.inBrowser()) return;
       untracked(() => void this.load(post.slug));
     });
@@ -239,16 +245,18 @@ export class BlogPostPage implements OnDestroy {
   private async load(slug: string): Promise<void> {
     this.state.set('loading');
     try {
-      const res = await fetch(`/blog/${slug}.md`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
+      const text = await this.data.load(fileOf(slug));
       // A stale slug (reader navigated on) must not overwrite the newer post.
       if (this.slug() !== slug) return;
-      this.source.set(text);
-      this.state.set('ready');
+      this.show(text);
     } catch {
       if (this.slug() === slug) this.state.set('error');
     }
+  }
+
+  private show(text: string): void {
+    this.source.set(text);
+    this.state.set('ready');
   }
 
   private applyHead(title: string, description: string, url: string, type = 'article'): void {

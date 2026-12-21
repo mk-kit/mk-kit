@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, PendingTasks, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -15,11 +15,12 @@ export class DocsPageHead {
   private readonly router = inject(Router);
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
+  private readonly tasks = inject(PendingTasks);
 
   start(): void {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
-      .subscribe((e) => void this.update(pathOf(e.urlAfterRedirects)));
+      .subscribe((e) => this.tasks.run(() => this.update(pathOf(e.urlAfterRedirects))));
   }
 
   private async update(path: string): Promise<void> {

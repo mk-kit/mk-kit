@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MkAlert, MkInput, MkMarkdown, MkSpinner } from '@mk-kit/ui';
+import { DocsData } from '../../shared/docs-data';
 
 /* ------------------------------------------------------------------------ */
 /* Shape of projects/docs/public/api.json (see scripts/gen-api.mjs)          */
@@ -790,6 +791,7 @@ export class ApiPage {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
+  private readonly data = inject(DocsData);
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly doc = signal<ApiDoc | null>(null);
   protected readonly query = signal('');
@@ -858,16 +860,21 @@ export class ApiPage {
       );
     });
 
-    afterNextRender(() => {
-      fetch('/api.json')
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((d: ApiDoc) => {
-          this.doc.set(d);
-          if (!d.entries.some((e) => e.name === this.entry())) this.entry.set(d.entries[0].name);
-          this.state.set('ready');
-        })
-        .catch(() => this.state.set('error'));
-    });
+    const ready = this.data.peek('/api.json');
+    if (ready !== undefined) {
+      this.show(ready);
+    } else {
+      afterNextRender(() => {
+        this.data.load('/api.json').then((text) => this.show(text)).catch(() => this.state.set('error'));
+      });
+    }
+  }
+
+  private show(json: string): void {
+    const d = JSON.parse(json) as ApiDoc;
+    this.doc.set(d);
+    if (!d.entries.some((e) => e.name === this.entry())) this.entry.set(d.entries[0].name);
+    this.state.set('ready');
   }
 
   /** Same-page navigation for entry chips and search hits (plain hrefs stay crawlable). */

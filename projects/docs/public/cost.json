@@ -1,6 +1,6 @@
 {
  "package": "@mk-kit/ui",
- "version": "0.63.0",
+ "version": "0.63.1",
  "method": "esbuild",
  "externals": [
   "@angular/*",
@@ -9,9 +9,9 @@
  ],
  "esbuild": "0.28.2",
  "total": {
-  "raw": 3186471,
-  "min": 1794239,
-  "brotli": 341384,
+  "raw": 3186751,
+  "min": 1794397,
+  "brotli": 341370,
   "budgetKiB": 3856
  },
  "entries": [
@@ -1882,7 +1882,7 @@
      "selector": "mk-phone-input",
      "docs": "/components/phone-postal",
      "own": 6926,
-     "size": 15088
+     "size": 15080
     },
     {
      "name": "MkI18nInput",
@@ -1898,7 +1898,7 @@
      "selector": "mk-cascader",
      "docs": "/components/selection",
      "own": 6515,
-     "size": 14217
+     "size": 14212
     },
     {
      "name": "MkMultiSelect",
@@ -1906,7 +1906,7 @@
      "selector": "mk-multi-select",
      "docs": "/components/selection",
      "own": 6490,
-     "size": 15799
+     "size": 15780
     },
     {
      "name": "MkListbox",
@@ -1930,7 +1930,7 @@
      "selector": "mk-autocomplete",
      "docs": "/components/selection",
      "own": 5893,
-     "size": 13869
+     "size": 13862
     },
     {
      "name": "MkCodeEditor",
@@ -2129,7 +2129,7 @@
      "selector": "textarea[mkMention], input[mkMention]",
      "docs": "/components/selection#mention",
      "own": 3799,
-     "size": 10913
+     "size": 10915
     },
     {
      "name": "MkRadioGroup",
@@ -2192,7 +2192,7 @@
      "kind": "component",
      "selector": "mk-mention-panel",
      "own": 1929,
-     "size": 9160
+     "size": 9163
     },
     {
      "name": "mkPostalCodeValidator",
@@ -2978,9 +2978,9 @@
    "name": "navigation",
    "import": "@mk-kit/ui/navigation",
    "file": "mk-kit-ui-navigation.mjs",
-   "raw": 273776,
-   "min": 144566,
-   "brotli": 23805,
+   "raw": 274056,
+   "min": 144724,
+   "brotli": 23791,
    "budgetKiB": 320,
    "items": [
     {
@@ -3068,8 +3068,8 @@
      "kind": "component",
      "selector": "mk-app-shell",
      "docs": "/components/navigation",
-     "own": 2188,
-     "size": 7675
+     "own": 2219,
+     "size": 7689
     },
     {
      "name": "MkFab",

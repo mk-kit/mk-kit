@@ -3,6 +3,7 @@ import {
   Component,
   afterNextRender,
   computed,
+  inject,
   signal,
 } from '@angular/core';
 import {
@@ -16,6 +17,7 @@ import {
   MkTableColumn,
 } from '@mk-kit/ui';
 import { CostDoc, CostRow, buildRows, filterRows, formatKiB, formatPercent } from './cost';
+import { DocsData } from '../../shared/docs-data';
 
 /**
  * Bundle cost — what every entry point and every export of `@mk-kit/ui`
@@ -237,6 +239,7 @@ import { CostDoc, CostRow, buildRows, filterRows, formatKiB, formatPercent } fro
   ],
 })
 export class CostPage {
+  private readonly data = inject(DocsData);
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly doc = signal<CostDoc | null>(null);
   protected readonly query = signal('');
@@ -321,14 +324,19 @@ export class CostPage {
   }
 
   constructor() {
-    afterNextRender(() => {
-      fetch('/cost.json')
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((d: CostDoc) => {
-          this.doc.set(d);
-          this.state.set('ready');
-        })
-        .catch(() => this.state.set('error'));
-    });
+    const ready = this.data.peek('/cost.json');
+    if (ready !== undefined) {
+      this.show(ready);
+    } else {
+      afterNextRender(() => {
+        this.data.load('/cost.json').then((text) => this.show(text)).catch(() => this.state.set('error'));
+      });
+    }
+  }
+
+  private show(json: string): void {
+    const d = JSON.parse(json) as CostDoc;
+    this.doc.set(d);
+    this.state.set('ready');
   }
 }

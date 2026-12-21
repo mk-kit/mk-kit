@@ -34,6 +34,13 @@
 .docs-header__menu {
   margin-inline-end: var(--mk-space-1);
 }
+/* Hidden by width, not by the shell's isMobile(): the prerendered page has to
+   have the button before the app starts. Same width as mk-app-shell. */
+@media (min-width: 1025px) {
+  .docs-header__left .docs-header__menu {
+    display: none;
+  }
+}
 
 .docs-brand {
   display: inline-flex;
