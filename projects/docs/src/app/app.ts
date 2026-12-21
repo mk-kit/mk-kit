@@ -24,6 +24,7 @@ import {
   type MkThemePreference,
 } from '@mk-kit/ui';
 import { type DocsAmbient, type DocsStyle, DocsStyleService } from './shared/docs-style';
+import { DocsPageHead } from './shared/page-head';
 import { DocsToc } from './shared/docs-toc';
 import { version as uiVersion } from '../../../mk-kit/package.json';
 import { SITE } from './site.config';
@@ -76,6 +77,10 @@ export class App {
   );
   protected readonly theme = inject(MkThemeService);
   protected readonly docsStyle = inject(DocsStyleService);
+
+  constructor() {
+    inject(DocsPageHead).start();
+  }
 
   protected readonly sections: NavSection[] = [
     {
