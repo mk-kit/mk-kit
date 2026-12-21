@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { withFile } from './shared/docs-data';
 import { providePresetOverlays } from './shared/preset-overlays';
 import { provideMkGlassRefraction } from '@mk-kit/ui';
 
@@ -450,11 +451,13 @@ export const routes: Routes = [
   },
   {
     path: 'api',
+    resolve: { file: withFile('/api.json') },
     title: 'API reference — mk-kit',
     loadComponent: () => import('./pages/api/api-page').then((m) => m.ApiPage),
   },
   {
     path: 'cost',
+    resolve: { file: withFile('/cost.json') },
     title: 'Bundle cost — mk-kit',
     loadComponent: () => import('./pages/cost/cost-page').then((m) => m.CostPage),
   },
@@ -474,12 +477,14 @@ export const routes: Routes = [
   },
   {
     path: 'blog/:slug',
+    resolve: { file: withFile((route) => `/blog/${route.params['slug']}.md`) },
     // The page sets its own title from the post registry.
     loadComponent: () =>
       import('./pages/blog/blog-post-page').then((m) => m.BlogPostPage),
   },
   {
     path: 'changelog',
+    resolve: { file: withFile('/CHANGELOG.md') },
     title: 'Changelog — mk-kit',
     loadComponent: () =>
       import('./pages/changelog/changelog-page').then((m) => m.ChangelogPage),

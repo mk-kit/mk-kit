@@ -70,6 +70,7 @@ import { MkPagination } from '@mk-kit/ui/navigation/pagination';
 import { MkStep, MkStepper } from '@mk-kit/ui/navigation/stepper';
 import { MkTree, type MkTreeNode } from '@mk-kit/ui/navigation/tree';
 import { MkScrollArea } from '@mk-kit/ui/navigation/scroll-area';
+import { MkAppShell } from '@mk-kit/ui/navigation/app-shell';
 import { MkBackToTop } from '@mk-kit/ui/navigation/back-to-top';
 import { MkAppSwitcher } from '@mk-kit/ui/navigation/app-switcher';
 import { MkAlert } from '@mk-kit/ui/feedback/alert';
@@ -285,6 +286,13 @@ class SsrSmokeRoot implements AfterViewInit {
   ];
 }
 
+@Component({
+  selector: 'ssr-smoke-root',
+  imports: [MkAppShell],
+  template: `<mk-app-shell><p>Shell content</p></mk-app-shell>`,
+})
+class SsrShellRoot {}
+
 const INDEX_HTML = '<html><head><title>ssr-smoke</title></head><body><ssr-smoke-root></ssr-smoke-root></body></html>';
 
 describe('SSR render smoke (@angular/platform-server)', () => {
@@ -378,5 +386,19 @@ describe('SSR render smoke (@angular/platform-server)', () => {
     // Some real content must have been serialized, not just empty shells.
     expect(html).toContain('Monthly revenue');
     expect(html).toContain('Overview content');
+  });
+
+  it('marks the app shell as not started, so a media query can hide the sidebar', async () => {
+    const html = await renderApplication(
+      (context: BootstrapContext) =>
+        bootstrapApplication(
+          SsrShellRoot,
+          { providers: [provideServerRendering(), provideZonelessChangeDetection()] },
+          context,
+        ),
+      { document: INDEX_HTML, url: '/' },
+    );
+    expect(html).toMatch(/<mk-app-shell[^>]*class="[^"]*mk-app-shell--server/);
+    expect(html).toContain('Shell content');
   });
 });

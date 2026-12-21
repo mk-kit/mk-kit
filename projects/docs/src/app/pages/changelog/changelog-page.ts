@@ -2,16 +2,18 @@ import {
   ChangeDetectionStrategy,
   Component,
   afterNextRender,
+  inject,
   signal,
 } from '@angular/core';
 import { MkAlert, MkMarkdown, MkSpinner } from '@mk-kit/ui';
+import { DocsData } from '../../shared/docs-data';
 
 /**
  * Renders the repository's `CHANGELOG.md` with the library's own
  * `<mk-markdown>` component (dogfooding the CommonMark-subset renderer it
  * was built for). The file ships as a build asset (see the docs `assets`
- * entry in angular.json) and is fetched at runtime inside
- * `afterNextRender`, which keeps the page SSR-safe.
+ * entry in angular.json) and is loaded with `DocsData`: before the first
+ * render when this is the first page, otherwise in the browser.
  *
  * Two source tweaks before rendering, because the parser intentionally
  * omits reference-style links:
@@ -90,27 +92,27 @@ import { MkAlert, MkMarkdown, MkSpinner } from '@mk-kit/ui';
   ],
 })
 export class ChangelogPage {
+  private readonly data = inject(DocsData);
   protected readonly source = signal('');
   protected readonly state = signal<'loading' | 'ready' | 'error'>('loading');
 
   constructor() {
-    // afterNextRender only runs in the browser, so the fetch never executes
-    // during prerender/SSR.
-    afterNextRender(() => {
-      void this.load();
-    });
+    const ready = this.data.peek('/CHANGELOG.md');
+    if (ready !== undefined) this.show(ready);
+    else afterNextRender(() => void this.load());
   }
 
   private async load(): Promise<void> {
     try {
-      const res = await fetch('/CHANGELOG.md');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      this.source.set(stripLinkDefinitions(text));
-      this.state.set('ready');
+      this.show(await this.data.load('/CHANGELOG.md'));
     } catch {
       this.state.set('error');
     }
+  }
+
+  private show(text: string): void {
+    this.source.set(stripLinkDefinitions(text));
+    this.state.set('ready');
   }
 }
 

@@ -3,9 +3,11 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
+import { provideClientHydration } from '@angular/platform-browser';
 import {
   PreloadAllModules,
   provideRouter,
+  withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
   withPreloading,
 } from '@angular/router';
@@ -18,6 +20,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
+    // The pages are prerendered; the app takes over their HTML.
+    provideClientHydration(),
     // The docs use the whole Lucide-derived catalogue (gallery, demos), so
     // register it eagerly. Apps can pass a themed subset or a lazy loader to
     // provideMkIcons() instead — see /components/icon.
@@ -26,6 +30,8 @@ export const appConfig: ApplicationConfig = {
     provideMkGlassLight(),
     provideRouter(
       routes,
+      // Leave the prerendered page up until the code of the route is there.
+      withEnabledBlockingInitialNavigation(),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',

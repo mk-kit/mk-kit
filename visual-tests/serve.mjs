@@ -1,9 +1,9 @@
 /**
- * Minimal static server for the built docs app with SPA fallback.
+ * Minimal static server for the built docs.
  *
- * Serves dist/docs/browser; any path that does not resolve to a file returns
- * index.html so Angular's client-side router handles deep links
- * (e.g. /components/buttons). Zero dependencies on purpose — it runs inside
+ * Serves dist/docs/browser the way Cloudflare Pages does: /components/buttons
+ * comes from components/buttons.html, and a path without a file gets
+ * index.html, where Angular's router takes over. Zero dependencies on purpose — it runs inside
  * Playwright's `webServer` both locally and in CI.
  */
 import { createServer } from 'node:http';
@@ -45,11 +45,11 @@ const server = createServer(async (req, res) => {
     body = await readFile(filePath);
     if (!ext) throw new Error('directory');
   } catch {
-    // SPA fallback: unknown routes get the app shell.
-    filePath = join(ROOT, 'index.html');
+    // Like Cloudflare Pages: `/theming` is `theming.html`, and an address
+    // without a file gets the home page.
     ext = '.html';
     try {
-      body = await readFile(filePath);
+      body = await readFile(`${filePath}.html`).catch(() => readFile(join(ROOT, 'index.html')));
     } catch {
       res.writeHead(500).end('dist/docs/browser not found — run `npm run build` first');
       return;

@@ -252,8 +252,8 @@
     "hash": "8e9a0cd597bc27d3"
   },
   "/components/navigation": {
-    "updated": "2026-09-19",
-    "hash": "116cb112b1789938"
+    "updated": "2026-12-21",
+    "hash": "dd952a1a62c4160f"
   },
   "/components/utilities": {
     "updated": "2026-12-21",
@@ -273,11 +273,11 @@
   },
   "/api": {
     "updated": "2026-12-21",
-    "hash": "d99ff0e6308684f3"
+    "hash": "e7e2ddeda8212549"
   },
   "/cost": {
-    "updated": "2026-08-28",
-    "hash": "f73d47b35d258e32"
+    "updated": "2026-12-21",
+    "hash": "0909361611537c2a"
   },
   "/components-index": {
     "updated": "2026-12-21",
@@ -285,10 +285,10 @@
   },
   "/blog": {
     "updated": "2026-12-21",
-    "hash": "2fed84b8e11f0de5"
+    "hash": "a1ba36223800374c"
   },
   "/changelog": {
     "updated": "2026-12-21",
-    "hash": "5b22464e2db70a61"
+    "hash": "a0402ae2862f3ceb"
   }
 }

@@ -6,19 +6,19 @@
  *    blog post (robots.txt already points at it). `lastmod` is the day the
  *    content last changed (`page-dates.json`, see gen-page-dates.mjs).
  * 2. `blog/feed.xml` — RSS 2.0 of the posts.
- * 3. `<page>.html` and `blog/<slug>.html` — a copy of the built `index.html`
- *    with the title, description, Open Graph and canonical tags swapped for the
- *    page. The site is a SPA with no prerender; Cloudflare Pages serves
- *    `/theming` from `theming.html` when it exists (before the SPA fallback), so
- *    crawlers and link previews that do not run JavaScript still see the right
- *    metadata. The app then boots normally and renders the page.
+ * 3. `<page>.html` and `blog/<slug>.html` — the prerendered page, moved from
+ *    `<page>/index.html` and given its title, description, Open Graph and
+ *    canonical tags. Cloudflare Pages serves `/theming` from `theming.html`;
+ *    from `theming/index.html` it would redirect to `/theming/`, which is not
+ *    the address in the sitemap. An address without a file gets `index.html`,
+ *    the home page, where the router sends unknown addresses too.
  *
  * Reads `projects/docs/src/app/pages/blog/posts.json` (the same registry the
  * app imports) and the post bodies from `projects/docs/public/blog/*.md`.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { docsRoutes } from './docs-routes.mjs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { docsRoutes, purchaseRoutes } from './docs-routes.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const dist = join(root, 'dist/docs/browser');
@@ -38,6 +38,7 @@ const esc = (s) =>
 // ---- 1. sitemap ------------------------------------------------------------
 const read = (file) => readFileSync(join(root, file), 'utf8');
 const pages = docsRoutes();
+const afterPurchase = purchaseRoutes();
 const descriptions = JSON.parse(read('projects/docs/src/app/page-descriptions.json'));
 const pageDates = JSON.parse(read('projects/docs/page-dates.json'));
 const released = Object.fromEntries(
@@ -98,34 +99,46 @@ mkdirSync(join(dist, 'blog'), { recursive: true });
 writeFileSync(join(dist, 'blog/feed.xml'), feed);
 
 // ---- 3. per-page HTML with swapped head tags --------------------------------
-const index = readFileSync(join(dist, 'index.html'), 'utf8');
+const fail = (message) => {
+  console.error(`gen-blog: ${message}`);
+  process.exit(1);
+};
 const setMeta = (html, attr, name, value) =>
   html.replace(
-    new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`, 's'),
-    (_m, a, b) => `${a}${esc(value)}${b}`,
+    new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`),
+    (_m, before, after) => `${before}${esc(value)}${after}`,
   );
-const setMetaMultiline = (html, attr, name, value) =>
-  html.replace(
-    new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")|(<meta\\s+${attr}="${name}"\\s+content=\\n?\\s*")[^"]*(")`, 's'),
-    (_m, a, b, c, d) => (a ? `${a}${esc(value)}${b}` : `${c}${esc(value)}${d}`),
-  );
-const writePage = (path, title, description, type) => {
+const finishPage = (path, title, description, type, { indexed = true } = {}) => {
   const url = SITE + path;
-  let html = index.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
-  html = setMetaMultiline(html, 'name', 'description', description);
+  const built = join(dist, path, 'index.html');
+  if (!existsSync(built)) fail(`${path} was not prerendered (${built}).`);
+  let html = readFileSync(built, 'utf8');
+  if (!/<h1[\s>]/.test(html)) fail(`${path} was prerendered without a heading: the page is probably empty.`);
+  html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
+  html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'property', 'og:title', title);
-  html = setMetaMultiline(html, 'property', 'og:description', description);
+  html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'property', 'og:url', url);
   html = setMeta(html, 'property', 'og:type', type);
-  html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`);
-  const file = join(dist, `${path}.html`);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, () => `<link rel="canonical" href="${url}">`);
+  if (!indexed) html = html.replace('</title>', () => '</title>\n    <meta name="robots" content="noindex">');
+  if (path === '/') return writeFileSync(built, html);
+  writeFileSync(join(dist, `${path}.html`), html);
+  rmSync(built);
+  // Leave folders that hold other files (`blog/`, `pro/`).
+  if (!readdirSync(join(dist, path)).length) rmdirSync(join(dist, path));
 };
-// The home page is index.html itself.
-for (const { path, title } of pages) if (path !== '/') writePage(path, title, descriptions[path], 'website');
-for (const p of posts) writePage(`/blog/${p.slug}`, `${p.title} — mk-kit blog`, p.summary, 'article');
+// Deepest first, so that a folder is empty by the time its own page is moved.
+for (const p of posts) finishPage(`/blog/${p.slug}`, `${p.title} — mk-kit blog`, p.summary, 'article');
+for (const { path, title } of afterPurchase) {
+  finishPage(path, title, 'For customers of mk-kit Pro.', 'website', { indexed: false });
+}
+for (const { path, title } of [...pages].sort((a, b) => b.path.length - a.path.length)) {
+  finishPage(path, title, descriptions[path], 'website');
+}
+// The empty shell for pages rendered only in the browser; there are none.
+rmSync(join(dist, 'index.csr.html'), { force: true });
 
 console.log(
-  `gen-blog: sitemap (${urls.length} urls), feed, ${pages.length - 1} pages and ${posts.length} posts written to ${dist}`,
+  `gen-blog: sitemap (${urls.length} urls), feed, ${pages.length + afterPurchase.length} pages and ${posts.length} posts written to ${dist}`,
 );

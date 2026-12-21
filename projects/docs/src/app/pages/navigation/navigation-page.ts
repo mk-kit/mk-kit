@@ -366,6 +366,12 @@ import { DocsExample } from '../../shared/docs-example';
         already wrapped in one, so here is a representative usage snippet rather
         than a nested live shell.
       </p>
+      <p>
+        With server rendering or prerendering the width of the screen is unknown,
+        so the shell leaves its sidebar out of narrow screens until the app
+        starts. Hide your own menu button with a media query (1024px) rather than
+        <code class="docs-inline">isMobile()</code>, which is false on the server.
+      </p>
       <docs-example [code]="appShellCode" [column]="true">
         <p style="margin: 0; color: var(--mk-text-muted)">
           The page you are reading is rendered inside a live

@@ -2,7 +2,7 @@
 
 Playwright screenshot sweep over representative docs pages, each captured
 full-page in **light and dark** mode against the **production build** of the
-docs app (`ng build docs`, served statically with SPA fallback by
+docs app (`ng build docs`, served the way Cloudflare Pages does by
 `serve.mjs`).
 
 ## Running

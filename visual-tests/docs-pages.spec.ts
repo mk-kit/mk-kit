@@ -147,6 +147,8 @@ for (const theme of ['light', 'dark'] as const) {
         // sweep network-dependent and non-deterministic — keep them out.
         await page.route(/azwidgets\.pl/, (route) => route.abort());
         await page.goto(path, { waitUntil: 'networkidle' });
+        // The prerendered HTML is there before the app is: wait until it took over.
+        await page.waitForFunction(() => !document.querySelector('app-root[ngh]'));
         if (waitFor) await page.waitForSelector(waitFor);
         await settle(page, viewportOnly);
         await expect(page).toHaveScreenshot(`${slug}-${theme}.png`, {

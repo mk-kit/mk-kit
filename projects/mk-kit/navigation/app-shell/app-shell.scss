@@ -137,6 +137,15 @@
   transform: translateX(0);
 }
 
+/* Rendered on the server, not started yet: the width is unknown there, so a
+   phone would show the desktop sidebar over the content. Same width as
+   MOBILE_BREAKPOINT in app-shell.ts. */
+@media (max-width: 1024px) {
+  :host(.mk-app-shell--server) .mk-app-shell__sidebar {
+    display: none;
+  }
+}
+
 @keyframes mk-shell-fade {
   from {
     opacity: 0;
