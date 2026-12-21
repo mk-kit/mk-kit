@@ -428,7 +428,7 @@ interface Mapping {
         @defer (on viewport) {
           <docs-home-look look="emboss" />
         } @placeholder {
-          <div class="glass-hold"></div>
+          <div class="glass-hold glass-hold--sheet"></div>
         }
         <p class="section__foot">
           <a mkButton variant="outline" tone="neutral" routerLink="/examples/emboss">
@@ -782,6 +782,10 @@ interface Mapping {
         min-height: 34rem;
         border-radius: 32px;
         background: #2743c9;
+      }
+      /* An embossed sheet has no picture to stand in for. */
+      .glass-hold--sheet {
+        background: var(--mk-surface-2);
       }
 
       /* Hero ------------------------------------------------------------- */
