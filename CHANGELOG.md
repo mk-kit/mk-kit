@@ -8,6 +8,17 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ### Added
 
+- **`emboss` preset** (`@mk-kit/ui/presets/emboss.css`, `data-mk-preset="emboss"`) — the
+  page, the cards and the controls are one matte sheet under one lamp, in light and dark.
+  What you press is raised, what you fill or choose is pressed in, what floats is lifted off.
+  A choice also takes the accent colour and fields keep an edge line, so nothing depends on
+  a shadow alone; text pairs are held to WCAG AA. Steps aside for high contrast and forced
+  colours.
+- **`--mk-emboss-x`, `--mk-emboss-y`, `--mk-emboss-depth`** — where the shadows fall and how
+  deep the relief is. **`.mk-emboss` / `.mk-deboss`** — the sheet raised or pressed in, for
+  your own panels. `.mk-segmented` and `.mk-lens-track` work here too.
+- **Docs: an [Emboss example](https://mk-kit.dev/examples/emboss)** with a lamp to turn, and
+  Emboss as a third style of the site (home page and Appearance menu).
 - **`glass` preset: the lens is liquid.** The selection of
   `mk-button-toggle-group` and pill `mk-tabs` flows to the next choice: its
   front edge runs ahead, the back one catches up, and it is pinched on the way.
@@ -59,6 +70,8 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ### Fixed
 
+- `glass` on an element inside a page that wears another preset now gets its control
+  styles too; before, only the colours changed.
 - `mk-rating`: the stars have the size they were meant to have (18, 24 and 32px). They were
   13px in every size unless the page made buttons inherit the font.
 - Contrast in the dark theme: the active `mk-tabs` tab, links in `mk-markdown`, keywords in

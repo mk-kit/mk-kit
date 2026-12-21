@@ -3,6 +3,7 @@
 // (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
 
 @use 'glass-controls' as c;
+@use 'parts' as *;
 
 /* =========================================================================
  * Glass — a "liquid glass" preset
@@ -326,20 +327,15 @@ $glass-dark: (
   }
 }
 
-/* Small floating panels. The inner surfaces listed in $clear go transparent. */
-$panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast, .mk-glass:not(.mk-glass--thick)';
+$panels: '#{$small-panels}, .mk-glass:not(.mk-glass--thick)';
 
 $strong: "[data-mk-preset='glass'][data-mk-preset='glass'][data-mk-preset='glass']:not([data-mk-contrast='high'])";
 
-/* Large panels that carry forms and prose: a thicker tint. */
-$sheets: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar, .mk-glass--thick';
-
-/* A solid strip or widget inside a panel would hide the glass. */
-$clear: '.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar';
+$sheets: '#{$large-panels}, .mk-glass--thick';
 
 /* A subtree that asks for high contrast keeps solid panels, and one that wears
    another preset keeps that preset's looks. */
-$plain: ":not(:is([data-mk-contrast='high'], [data-mk-preset]:not([data-mk-preset='glass'])) *)";
+$plain: ":not(:is([data-mk-contrast='high'], :where([data-mk-preset='glass']) [data-mk-preset]:not([data-mk-preset='glass'])) *)";
 
 @mixin on-glass {
   --mk-text-muted: var(--mk-glass-text-muted);

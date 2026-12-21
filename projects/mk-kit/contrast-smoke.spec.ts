@@ -11,6 +11,7 @@
  */
 import css from './src/styles/mk-kit.css' with { loader: 'text' };
 import glassCss from './src/styles/presets/glass.css' with { loader: 'text' };
+import embossCss from './src/styles/presets/emboss.css' with { loader: 'text' };
 import momentumCss from './src/styles/presets/momentum.css' with { loader: 'text' };
 import { type MkRgb, mkContrastRatio, mkParseRgb } from '@mk-kit/ui/data/charts';
 
@@ -83,6 +84,7 @@ describe('theme token contrast (WCAG AA)', () => {
 for (const [preset, presetCss] of [
   ['momentum', momentumCss],
   ['glass', glassCss],
+  ['emboss', embossCss],
 ] as const) {
   describe(`preset "${preset}" token contrast (WCAG AA)`, () => {
     for (const theme of ['light', 'dark'] as const) {
@@ -108,6 +110,29 @@ for (const [preset, presetCss] of [
     }
   });
 }
+
+describe('preset "emboss": what depth alone must not carry', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    const at = (name: string) => token(name, theme, embossCss);
+    for (const bg of ['surface', 'surface-2', 'emboss-float', 'emboss-thumb']) {
+      for (const text of ['text', 'text-muted', 'primary-subtle-text']) {
+        it(`${theme}: --mk-${text} on --mk-${bg}`, () => {
+          expect(mkContrastRatio(at(text), at(bg))).toBeGreaterThanOrEqual(AA);
+        });
+      }
+    }
+    for (const tone of ['success', 'warning', 'danger', 'info']) {
+      it(`${theme}: the label of a solid ${tone} button`, () => {
+        expect(mkContrastRatio(at(`${tone}-contrast`), at(tone))).toBeGreaterThanOrEqual(AA);
+      });
+    }
+    it(`${theme}: boxes to tick and chosen tracks stand out from the sheet (3:1)`, () => {
+      expect(mkContrastRatio(at('border-strong'), at('surface'))).toBeGreaterThanOrEqual(3);
+      expect(mkContrastRatio(at('primary'), at('surface-2'))).toBeGreaterThanOrEqual(3);
+      expect(mkContrastRatio(at('focus-ring'), at('surface'))).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
 
 /**
  * Text on glass has no fixed background: it is the tint over whatever scrolls

@@ -1,0 +1,19 @@
+// Which elements play which part, for the presets that restyle components.
+// A partial: `build:theme` folds it into the presets that use it.
+
+/* Text fields and everything that looks like one. */
+$fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field';
+$more-fields: '.mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex';
+/* In-flow components with a surface of their own. */
+$tiles: '.mk-accordion, .mk-alert, .mk-block-editor, .mk-block-renderer, .mk-chat, .mk-chat-message, .mk-form-error-summary, .mk-image-cropper, .mk-media-gallery, .mk-mini-date, .mk-toolbar--bordered, .mk-file-upload, .mk-image, .mk-inline-edit, .mk-kanban, .mk-listbox, .mk-markdown, .mk-numeric-keypad, .mk-org-chart, .mk-phone-input, .mk-profile-card, .mk-progress-bar, .mk-prompt-box, .mk-query-group, .mk-repeater, .mk-rich-text, .mk-signature-pad, .mk-stat-card, .mk-stepper, .mk-transfer-list';
+/* Code keeps most of its fill: its colours are tuned for it. */
+$code: '.mk-code, .mk-code-editor, .mk-diff, .mk-json-viewer, .mk-log-viewer';
+/* Small controls that lie over pictures and other content. */
+$floats: '.mk-carousel__arrow, .mk-carousel__playpause, .mk-media-gallery__actions, .mk-chart__tooltip';
+
+/* Small floating panels. The inner surfaces listed in $clear go transparent. */
+$small-panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-tour__popup, .mk-notification-center__panel, .mk-app-switcher__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block__menu, .mk-block-inserter__panel, .mk-back-to-top__button, .mk-fab__action, .mk-toast';
+/* Large panels that carry forms and prose. */
+$large-panels: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar';
+/* A solid strip or widget inside a panel would hide the glass. */
+$clear: '.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar';

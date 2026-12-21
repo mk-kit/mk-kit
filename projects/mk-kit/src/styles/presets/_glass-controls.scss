@@ -12,15 +12,7 @@
 //   - Motion is feedback. It answers a pointer, a key or a change of value and
 //     then stops. The one exception, the drifting page glow, is opt-in.
 
-/* Text fields and everything that looks like one. */
-$fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field';
-$more-fields: '.mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex';
-/* In-flow components with a surface of their own. */
-$tiles: '.mk-accordion, .mk-alert, .mk-block-editor, .mk-block-renderer, .mk-chat, .mk-chat-message, .mk-form-error-summary, .mk-image-cropper, .mk-media-gallery, .mk-mini-date, .mk-toolbar--bordered, .mk-file-upload, .mk-image, .mk-inline-edit, .mk-kanban, .mk-listbox, .mk-markdown, .mk-numeric-keypad, .mk-org-chart, .mk-phone-input, .mk-profile-card, .mk-progress-bar, .mk-prompt-box, .mk-query-group, .mk-repeater, .mk-rich-text, .mk-signature-pad, .mk-stat-card, .mk-stepper, .mk-transfer-list';
-/* Code keeps most of its fill: its colours are tuned for it. */
-$code: '.mk-code, .mk-code-editor, .mk-diff, .mk-json-viewer, .mk-log-viewer';
-/* Small controls that lie over pictures and other content. */
-$floats: '.mk-carousel__arrow, .mk-carousel__playpause, .mk-media-gallery__actions, .mk-chart__tooltip';
+@use 'parts' as *;
 
 /// The drop shadow + inner rim of a filled, tone-coloured control.
 @mixin gel($tone: var(--_main)) {

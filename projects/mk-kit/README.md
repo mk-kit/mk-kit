@@ -201,6 +201,20 @@ extras are opt-in: `data-mk-ambient="drift"` on `<html>` moves the page glow
 lights a button's rim where the pointer is. `class="mk-glass"` puts a floating
 bar of your own on the same material.
 
+`emboss` is a soft, embossed look: the page, the cards and the controls are one
+matte sheet under one lamp. What you press is raised, what you fill or choose is
+pressed in, menus and dialogs are lifted off:
+
+```css
+@import '@mk-kit/ui/presets/emboss.css';
+```
+
+Depth never carries a state alone: a choice also takes the accent colour, fields
+keep an edge line, focus keeps its ring. `--mk-emboss-x` / `--mk-emboss-y` (−1 to
+1) turn the lamp and `--mk-emboss-depth` sets the relief (0 is flat).
+`class="mk-emboss"` and `class="mk-deboss"` raise or press in panels of your own.
+Live example at <https://mk-kit.dev/examples/emboss>.
+
 ### Density & touch
 
 Three densities — `comfortable`, `compact`, `touch` — via `data-mk-density`
