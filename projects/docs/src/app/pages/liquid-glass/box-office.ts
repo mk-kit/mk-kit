@@ -31,7 +31,7 @@ import { MkSelectionLens } from '@mk-kit/ui/directives';
 import type { Order } from './box-office-data';
 import { BoxOffice, type View, euro } from './box-office-store';
 import { GlassBackdrop } from './glass-backdrop';
-import { GlassOverlays } from './glass-overlays';
+import { PresetOverlays } from '../../shared/preset-overlays';
 import { GlassTuning } from './glass-tuning';
 import { OfficeCalendar } from './office-calendar';
 import { OfficeOrders } from './office-orders';
@@ -115,9 +115,9 @@ export class BoxOfficeStage {
   ]);
 
   constructor() {
-    const overlays = inject(GlassOverlays);
+    const overlays = inject(PresetOverlays);
     const [dialogs, toast] = [inject(MkOverlayService), inject(MkToastService)];
-    effect(() => overlays.dress(!this.theme.isHighContrast(), this.tuning.tokens()));
+    effect(() => overlays.dress(this.theme.isHighContrast() ? null : 'glass', this.tuning.tokens()));
     inject(DestroyRef).onDestroy(() => {
       dialogs.closeAll();
       toast.clear();

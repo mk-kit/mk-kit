@@ -43,7 +43,7 @@ import {
 } from '@mk-kit/ui';
 import { MkMask } from '@mk-kit/ui/directives';
 import { GlassBackdrop } from './glass-backdrop';
-import { GlassOverlays } from './glass-overlays';
+import { PresetOverlays } from '../../shared/preset-overlays';
 import { GlassTuning } from './glass-tuning';
 import { SendButton, type Sending } from './send-button';
 import { followQuarterSpeed } from './slow-motion';
@@ -186,8 +186,8 @@ export class GlassForms {
   protected readonly feedbackState = signal<Sending>('idle');
 
   constructor() {
-    const overlays = inject(GlassOverlays);
-    effect(() => overlays.dress(!this.theme.isHighContrast(), this.tuning.tokens()));
+    const overlays = inject(PresetOverlays);
+    effect(() => overlays.dress(this.theme.isHighContrast() ? null : 'glass', this.tuning.tokens()));
     effect(() => {
       const name = this.account.controls.name;
       if (this.joining()) name.enable();

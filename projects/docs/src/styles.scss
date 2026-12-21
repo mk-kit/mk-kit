@@ -9,6 +9,7 @@
 /* Presets are opt-in per subtree (data-mk-preset) — see /theming. */
 @import '../../mk-kit/src/styles/presets/momentum.css';
 @import '../../mk-kit/src/styles/presets/glass.css';
+@import '../../mk-kit/src/styles/presets/emboss.css';
 
 /* AZ Widgets (contact form, consent banner) pick these up through their
    Shadow DOM, so they follow the docs theme incl. dark mode. */
@@ -177,6 +178,32 @@ code.docs-inline {
 .docs-props td code {
   font-family: var(--mk-font-mono);
   color: var(--mk-primary-subtle-text);
+}
+
+/* Emboss style of the docs themselves ------------------------------------ */
+:root[data-mk-preset='emboss']:not([data-mk-contrast='high']) {
+  .home .band {
+    border: 0;
+  }
+  .home .tile,
+  .cix-card,
+  .docs-example {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+  }
+  .home .wall {
+    border: 0;
+    background: var(--mk-surface);
+  }
+  .docs-nav__link--active {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+  .docs-nav__link--active::before {
+    content: none;
+  }
+  .docs-page a:not([class*='mk-']) {
+    color: var(--mk-primary-subtle-text);
+  }
 }
 
 /* Glass style of the docs themselves ------------------------------------- */

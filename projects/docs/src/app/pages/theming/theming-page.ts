@@ -244,6 +244,51 @@ interface TokenGroup {
         </li>
       </ul>
 
+      <h3>emboss</h3>
+      <p>
+        The page, the cards and the controls are one matte sheet under one lamp,
+        and depth says what a thing does. <strong>Raised</strong> is what you
+        press: buttons, chips, thumbs, cards. <strong>Pressed in</strong> is what
+        you fill or what is chosen: fields, tracks, code, the current page.
+        <strong>Lifted off</strong> is what floats: menus, dialogs, toasts.
+      </p>
+      <p>
+        <a routerLink="/examples/emboss">The emboss example</a> has a lamp you can
+        turn. Or try it on this whole site:
+      </p>
+      <div class="tp-toggle">
+        <button mkButton variant="outline" tone="neutral" (click)="docsStyle.set(docsStyle.style() === 'emboss' ? 'default' : 'emboss')">
+          {{ docsStyle.style() === 'emboss' ? 'Turn emboss off' : 'Turn emboss on' }}
+        </button>
+      </div>
+      <pre class="tp-code"><code>{{ embossCode }}</code></pre>
+      <ul>
+        <li>
+          <strong>Never depth alone.</strong> What is chosen also takes the accent
+          colour, fields and boxes keep an edge line and focus keeps its ring.
+          Text pairs are held to WCAG AA in light and dark.
+        </li>
+        <li>
+          <strong>One lamp.</strong>
+          <code class="docs-inline">--mk-emboss-x</code> and
+          <code class="docs-inline">--mk-emboss-y</code> (−1 to 1) say where
+          shadows fall, <code class="docs-inline">--mk-emboss-depth</code> how deep
+          they are: 1 as designed, 0 flat. Set them on the element that carries
+          <code class="docs-inline">data-mk-preset</code>.
+        </li>
+        <li>
+          <strong>Your own panels.</strong>
+          <code class="docs-inline">class="mk-emboss"</code> is the sheet raised,
+          <code class="docs-inline">class="mk-deboss"</code> the sheet pressed in.
+          Keep them on the page colour: on a photo or a coloured band the relief
+          does not read.
+        </li>
+        <li>
+          <strong>Steps aside</strong> for high contrast and forced colours; on
+          paper the component relief is left out.
+        </li>
+      </ul>
+
       <h3>Runtime accent</h3>
       <p>
         <code class="docs-inline">MkAccentService</code> (<code class="docs-inline">@mk-kit/ui/core</code>)
@@ -506,6 +551,19 @@ this.theme.toggleContrast();   // flip normal <-> high
 
 <!-- or just one region -->
 <section data-mk-preset="momentum">…</section>`;
+
+  protected readonly embossCode = `/* styles.css */
+@import '@mk-kit/ui/styles.css';
+@import '@mk-kit/ui/presets/emboss.css';
+
+<html data-mk-preset="emboss">
+
+/* A lamp at the top right, shadows half as deep */
+[data-mk-preset='emboss'] {
+  --mk-emboss-x: -1;
+  --mk-emboss-y: 1;
+  --mk-emboss-depth: 0.5;
+}`;
 
   protected readonly glassCode = `/* styles.css */
 @import '@mk-kit/ui/styles.css';

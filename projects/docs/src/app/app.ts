@@ -125,7 +125,7 @@ export class App {
           label: 'Theming',
           path: '/theming',
           keywords:
-            'theme css variables tokens dark light mode colors density contrast high-contrast prefers-contrast forced-colors theme-service preset presets momentum manrope glass liquid frosted blur translucent',
+            'theme css variables tokens dark light mode colors density contrast high-contrast prefers-contrast forced-colors theme-service preset presets momentum manrope glass liquid frosted blur translucent emboss neumorphism soft ui',
         },
         {
           label: 'Theme builder',
@@ -193,6 +193,11 @@ export class App {
           label: 'Liquid glass',
           path: '/examples/liquid-glass',
           keywords: 'liquid glass example demo refraction lens loupe spring motion animation blur dock glassmorphism',
+        },
+        {
+          label: 'Emboss',
+          path: '/examples/emboss',
+          keywords: 'emboss embossed deboss neumorphism soft ui relief shadow depth lamp light dial example demo',
         },
       ],
     },
@@ -541,6 +546,6 @@ export class App {
   /** Read out on the trigger, e.g. "dark theme, glass style, high contrast, touch density". */
   protected appearanceSummary(): string {
     const density = this.theme.density() === 'comfortable' ? 'default' : this.theme.density();
-    return `${this.theme.preference()} theme, ${this.docsStyle.style()} style, ${this.theme.contrast()} contrast, ${density} density`;
+    return `${this.theme.preference()} theme, ${this.docsStyle.style() === 'default' ? 'classic' : this.docsStyle.style()} style, ${this.theme.contrast()} contrast, ${density} density`;
   }
 }

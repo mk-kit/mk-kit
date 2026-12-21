@@ -107,6 +107,10 @@ describe('App', () => {
 
       expect(root.getAttribute('data-mk-preset')).toBe('glass');
 
+      await pick('Emboss');
+      expect(root.getAttribute('data-mk-preset')).toBe('emboss');
+      expect(root.hasAttribute('data-mk-ambient')).toBe(false);
+
       await pick('Classic');
       expect(root.hasAttribute('data-mk-preset')).toBe(false);
       expect(localStorage.getItem(DOCS_STYLE_STORAGE_KEY)).toBe('default');

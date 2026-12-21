@@ -7,7 +7,7 @@ const PRESET_ATTR = 'data-mk-preset';
 const AMBIENT_ATTR = 'data-mk-ambient';
 
 /** `default` is the library without a preset, "Classic" on the page. */
-export type DocsStyle = 'default' | 'glass';
+export type DocsStyle = 'default' | 'glass' | 'emboss';
 export type DocsAmbient = 'drift' | 'still';
 
 /**
@@ -52,9 +52,10 @@ export class DocsStyleService {
   }
 
   private apply(): void {
-    const glass = this._style() === 'glass';
-    if (glass) this.root.setAttribute(PRESET_ATTR, 'glass');
-    else this.root.removeAttribute(PRESET_ATTR);
+    const style = this._style();
+    const glass = style === 'glass';
+    if (style === 'default') this.root.removeAttribute(PRESET_ATTR);
+    else this.root.setAttribute(PRESET_ATTR, style);
     if (glass && this._ambient() === 'drift') this.root.setAttribute(AMBIENT_ATTR, 'drift');
     else this.root.removeAttribute(AMBIENT_ATTR);
   }
@@ -69,7 +70,8 @@ export class DocsStyleService {
 
   private read(): DocsStyle {
     try {
-      return localStorage.getItem(DOCS_STYLE_STORAGE_KEY) === 'default' ? 'default' : 'glass';
+      const stored = localStorage.getItem(DOCS_STYLE_STORAGE_KEY);
+      return stored === 'default' || stored === 'emboss' ? stored : 'glass';
     } catch {
       return 'glass';
     }

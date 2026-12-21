@@ -149,6 +149,8 @@ interface Mapping {
     '[style.--mk-primary-subtle]': 'derived().subtle',
     '[style.--mk-primary-subtle-hover]': 'derived().subtleHover',
     '[style.--mk-primary-subtle-text]': 'derived().subtleText',
+    // Every swatch takes white; a preset may expect a dark label here.
+    'style': '--mk-primary-contrast: #ffffff',
     '[style.--mk-chart-1]': 'brand().color',
   },
   template: `
@@ -203,6 +205,7 @@ interface Mapping {
               <span aria-hidden="true">Style</span>
               <mk-button-toggle-group size="sm" tone="neutral" aria-label="Style of this site" [value]="docsStyle.style()" (valueChange)="setStyle($event)">
                 <mk-button-toggle value="glass">Glass</mk-button-toggle>
+                <mk-button-toggle value="emboss">Emboss</mk-button-toggle>
                 <mk-button-toggle value="default">Classic</mk-button-toggle>
               </mk-button-toggle-group>
             </div>
@@ -1481,7 +1484,7 @@ export class HomePage {
   });
 
   protected setStyle(style: unknown): void {
-    if (style === 'glass' || style === 'default') this.docsStyle.set(style);
+    if (style === 'glass' || style === 'emboss' || style === 'default') this.docsStyle.set(style);
   }
 
   protected setDark(dark: boolean): void {

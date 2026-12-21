@@ -12,7 +12,7 @@ import {
  * there that wears the preset too, whatever style the site itself is in.
  */
 @Injectable()
-export class GlassOverlays {
+export class PresetOverlays {
   private readonly document = inject(DOCUMENT);
   private host?: HTMLElement;
   private dressed: string[] = [];
@@ -25,9 +25,9 @@ export class GlassOverlays {
     return this.host;
   }
 
-  dress(preset: boolean, tokens: Record<string, string>): void {
+  dress(preset: 'glass' | 'emboss' | null, tokens: Record<string, string>): void {
     const host = this.root();
-    if (preset) host.setAttribute('data-mk-preset', 'glass');
+    if (preset) host.setAttribute('data-mk-preset', preset);
     else host.removeAttribute('data-mk-preset');
     for (const name of this.dressed) host.style.removeProperty(name);
     for (const [name, value] of Object.entries(tokens)) host.style.setProperty(name, value);
@@ -35,13 +35,13 @@ export class GlassOverlays {
   }
 }
 
-/** For a route: its own overlay, dialog and toast services, mounted in the glass home. */
-export const provideGlassOverlays = (): Provider[] => [
-  GlassOverlays,
+/** For a route: its own overlay, dialog and toast services, mounted in that home. */
+export const providePresetOverlays = (): Provider[] => [
+  PresetOverlays,
   {
     provide: MK_OVERLAY_ROOT,
     useFactory: () => {
-      const overlays = inject(GlassOverlays);
+      const overlays = inject(PresetOverlays);
       return () => overlays.root();
     },
   },
