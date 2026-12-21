@@ -7,6 +7,7 @@
     "build": "ng build docs && node scripts/gen-blog.mjs",
     "gen:selectors": "node scripts/gen-selectors.mjs",
     "gen:api": "node scripts/gen-api.mjs",
+    "gen:page-dates": "node scripts/gen-page-dates.mjs",
     "gen:cost": "node scripts/gen-cost.mjs",
     "build:theme": "sass projects/mk-kit/src/styles:projects/mk-kit/src/styles --no-source-map --style expanded --no-charset",
     "build:lib": "npm run build:core && npm run build:validators && npm run build:theme && ng build mk-kit && npm run build:schematics",
