@@ -6,6 +6,8 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ## [Unreleased]
 
+## [0.63.0] — 2026-12-21
+
 ### Added
 
 - **`emboss` preset** (`@mk-kit/ui/presets/emboss.css`, `data-mk-preset="emboss"`) — the
