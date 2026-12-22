@@ -6,6 +6,8 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ## [Unreleased]
 
+## [0.64.0] — 2026-12-22
+
 ### Added
 
 - **`glass` and `emboss`: the small, everyday pieces.** Badges, tags, chips and avatars are
