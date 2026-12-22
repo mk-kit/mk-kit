@@ -10,6 +10,7 @@
   "/touch": "Touch support in mk-kit: a finger-sized density, tables that stack into cards, dialogs that become bottom sheets, and touch gesture components for Angular.",
   "/migration": "Move an Angular Material app to mk-kit view by view: the counterpart of each Material module, with both libraries installed side by side.",
   "/crud": "Generate an Angular CRUD slice with one command: typed model, data service, table page with search and paging, create and edit form, routes and a spec.",
+  "/mcp": "Give Claude Code, Cursor or Copilot the exact API of every mk-kit Angular component. One command, free, runs locally: setup, tools and a real example.",
   "/embed": "Turn an Angular component into a standalone custom element with @mk-kit/ui/embed: isolated in shadow DOM, themed by the host page through CSS variables.",
   "/testing": "Component harnesses for Angular tests: open a select, pick an option or read a field error the way a user does, without depending on internal DOM.",
   "/pro": "mk-kit Pro adds a dashboard grid, scheduler, Gantt chart, exports and an admin starter to the MIT Angular library. One-time price, perpetual use.",

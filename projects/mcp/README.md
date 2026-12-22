@@ -20,7 +20,9 @@ one exists, so it stays current between package updates.
 claude mcp add mk-kit -- npx -y @mk-kit/mcp
 ```
 
-**Cursor / Windsurf / Claude Desktop / VS Code** — add to the MCP config:
+**The whole team (Claude Code, Copilot in VS Code)** — commit as `.mcp.json` in the
+root of the repository. **Cursor** — `.cursor/mcp.json`. **Claude Desktop** —
+`claude_desktop_config.json`:
 
 ```json
 {
@@ -32,6 +34,8 @@ claude mcp add mk-kit -- npx -y @mk-kit/mcp
   }
 }
 ```
+
+Codex, Zed and more: <https://mk-kit.dev/mcp>.
 
 Runs over stdio; nothing to host. Node ≥ 20.
 

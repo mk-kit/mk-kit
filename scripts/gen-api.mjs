@@ -462,7 +462,7 @@ ${componentPages.map(([p, t]) => `- [${t}](${SITE}${p})`).join('\n')}
 
 ## For AI assistants
 
-- MCP server: \`npx -y @mk-kit/mcp\` (tools: search_mk_kit, get_mk_kit_export, list_mk_kit_exports, get_mk_kit_overview) — https://www.npmjs.com/package/@mk-kit/mcp
+- [MCP server](${SITE}/mcp): \`npx -y @mk-kit/mcp\` (tools: search_mk_kit, get_mk_kit_export, list_mk_kit_exports, get_mk_kit_overview, scaffold_mk_kit)
 
 ## Source
 

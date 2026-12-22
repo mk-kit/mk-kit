@@ -74,6 +74,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/crud/crud-page').then((m) => m.CrudPage),
   },
   {
+    path: 'mcp',
+    title: 'MCP server for AI assistants — mk-kit',
+    loadComponent: () => import('./pages/mcp/mcp-page').then((m) => m.McpPage),
+  },
+  {
     path: 'embed',
     title: 'Embedding as custom elements — mk-kit',
     loadComponent: () => import('./pages/embed/embed-page').then((m) => m.EmbedPage),

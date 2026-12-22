@@ -8,7 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MkAlert, MkInput, MkMarkdown, MkSpinner } from '@mk-kit/ui';
 import { DocsData } from '../../shared/docs-data';
 
@@ -159,7 +159,7 @@ const KIND_LABEL: Record<ApiKind, string> = {
  */
 @Component({
   selector: 'docs-api-page',
-  imports: [MkAlert, MkInput, MkMarkdown, MkSpinner],
+  imports: [MkAlert, MkInput, MkMarkdown, MkSpinner, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container api">
@@ -174,8 +174,8 @@ const KIND_LABEL: Record<ApiKind, string> = {
         <a href="/api.json" target="_blank" rel="noopener">api.json</a>,
         <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>,
         <a href="/llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>
-        — or give your coding assistant the MCP server:
-        <code class="docs-inline">npx -y &#64;mk-kit/mcp</code>.
+        — or give your coding assistant the
+        <a routerLink="/mcp">MCP server</a>.
       </p>
 
       @switch (state()) {

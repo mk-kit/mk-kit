@@ -28,7 +28,7 @@
     "cursor",
     "copilot"
   ],
-  "homepage": "https://mk-kit.dev/api",
+  "homepage": "https://mk-kit.dev/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mk-kit/mk-kit.git",
