@@ -19,7 +19,7 @@ None of this is a criticism. Maintaining 90+ components for free for ten years i
 
 ## What mk-kit is (and is not)
 
-mk-kit is an Angular 22 component library built for admin panels and internal tools: **180 components, MIT, no runtime licence checks, no revenue thresholds, no community edition.** Every input is a signal, every component is standalone and OnPush, it runs zoneless, it is WCAG 2.1 AA, and the whole theme is `--mk-*` CSS custom properties with light and dark out of the box.
+mk-kit is an Angular 22 component library built for admin panels and internal tools: **190+ components, MIT, no runtime licence checks, no revenue thresholds, no community edition.** Every input is a signal, every component is standalone and OnPush, it runs zoneless, it is WCAG 2.1 AA, and the whole theme is `--mk-*` CSS custom properties with light and dark out of the box.
 
 It is deliberately narrower than PrimeNG. There is no PDF viewer, no spreadsheet, no diagram editor, no terminal, no dock. There *is* everything an admin app needs — and the categories PrimeUI sells as PRO are in the free package:
 
@@ -41,7 +41,7 @@ It is deliberately narrower than PrimeNG. There is no PDF viewer, no spreadsheet
 | `p-blockUI` | `mkBlockUi` | |
 | `p-picklist` / `p-orderlist` | `mk-transfer-list` / `mk-sortable-list` | |
 
-The [full component index](/components-index) has all 180; the [API reference](/api) is generated from the source, and there is an `llms.txt` if you would rather ask your editor.
+The [full component index](/components-index) has them all; the [API reference](/api) is generated from the source, and there is an `llms.txt` if you would rather ask your editor.
 
 ## The schematic does the boring part
 
@@ -52,7 +52,7 @@ ng add @mk-kit/ui
 ng g @mk-kit/ui:migrate-primeng --dry-run
 ```
 
-You get a `primeng-migration.md` report before anything is touched. Then apply it:
+The report is printed in the terminal and no file is touched. Then apply it; this time the report is saved as `primeng-migration.md`:
 
 ```bash
 ng g @mk-kit/ui:migrate-primeng
@@ -78,7 +78,7 @@ The rule is simple: **the schematic never rewrites something it cannot make comp
 
 You should know these before you start, not halfway through:
 
-- No organisation chart, dock, terminal, meter group or float-label variant. The first is on the roadmap; the others are not planned.
+- No dock, terminal, meter group or float-label variant, and none of them is planned. (The organisation chart that used to be on this list has shipped: [`mk-org-chart`](/components/org-chart). The schematic does not convert it for you yet.)
 - No PDF viewer, spreadsheet or diagram editor — each is a product on its own, and PrimeUI sells them separately too.
 - Options for selects are data (`[options]`), not projected option elements. The schematic converts the common `{ label, value }` shape; custom option templates move to the component's option template slot.
 - Services are Promise- and signal-based, not Observable-based. `await dialog.confirm()` instead of `.subscribe()`.

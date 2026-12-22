@@ -40,6 +40,10 @@ const fileOf = (slug: string) => `/blog/${slug}.md`;
           <h1>{{ post.title }}</h1>
           <p class="blog-post__meta">
             <time [attr.datetime]="post.date">{{ format(post.date) }}</time>
+            @if (post.updated) {
+              <span aria-hidden="true">·</span>
+              <span>Updated <time [attr.datetime]="post.updated">{{ format(post.updated) }}</time></span>
+            }
             <span aria-hidden="true">·</span>
             <span>Mateusz Kornaś</span>
             @if (minutes(); as m) {

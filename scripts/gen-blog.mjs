@@ -62,7 +62,7 @@ const lastmodOf = (path) => {
 };
 const urls = [
   ...pages.map(({ path }) => ({ path, lastmod: lastmodOf(path), priority: path === '/' ? '1.0' : '0.6' })),
-  ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.date, priority: '0.8' })),
+  ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated ?? p.date, priority: '0.8' })),
 ];
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -120,6 +120,12 @@ const finishPage = (path, title, description, type, { indexed = true } = {}) => 
   html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'property', 'og:url', url);
   html = setMeta(html, 'property', 'og:type', type);
+  // A page with its own share image (scripts/og/render-examples.mjs).
+  const image = `og/${path.slice(1).replaceAll('/', '-')}.png`;
+  if (existsSync(join(dist, image))) {
+    html = setMeta(html, 'property', 'og:image', `${SITE}/${image}`);
+    html = setMeta(html, 'property', 'og:image:alt', title);
+  }
   html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, () => `<link rel="canonical" href="${url}">`);
   // Cloudflare repeats the preloads in a `Link` header, where `<base>` does not
   // count: on /examples/emboss `chunk-x.js` would be /examples/chunk-x.js.
