@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import ts from 'typescript';
+import { docsRoutes } from './docs-routes.mjs';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const LIB = join(ROOT, 'projects/mk-kit');
@@ -427,6 +428,11 @@ const api = {
 const GUIDE_PAGES = ['/introduction', '/getting-started', '/accessibility', '/cost', '/theming', '/core-services', '/touch', '/migration', '/blog', '/components-index', '/changelog'];
 const componentPages = [...routeTitles.entries()].filter(([p]) => p.startsWith('/components/') || p.startsWith('/examples/'));
 
+const posts = JSON.parse(readFileSync(join(ROOT, 'projects/docs/src/app/pages/blog/posts.json'), 'utf8'));
+/** Every other public page, so that nothing in the sitemap is missing here. */
+const listed = new Set([...GUIDE_PAGES, '/', '/api', ...componentPages.map(([p]) => p)]);
+const morePages = docsRoutes().filter(({ path }) => !listed.has(path) || (GUIDE_PAGES.includes(path) && !routeTitles.has(path)));
+
 const counts = entries.flatMap((e) => e.exports).reduce((acc, x) => ((acc[x.kind] = (acc[x.kind] ?? 0) + 1), acc), {});
 
 const llms = `# mk-kit
@@ -438,6 +444,11 @@ Install with \`ng add ${pkg.name}\` (or \`npm i ${pkg.name}\` + import \`${pkg.n
 ## Docs
 
 ${GUIDE_PAGES.filter((p) => routeTitles.has(p)).map((p) => `- [${routeTitles.get(p)}](${SITE}${p})`).join('\n')}
+${morePages.map(({ path, title }) => `- [${title.replace(/ — mk-kit$/, '')}](${SITE}${path})`).join('\n')}
+
+## Guides and articles
+
+${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.summary}`).join('\n')}
 
 ## Component pages
 
