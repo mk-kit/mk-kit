@@ -15,6 +15,21 @@ Install with `ng add @mk-kit/ui` (or `npm i @mk-kit/ui` + import `@mk-kit/ui/sty
 - [Material migration](https://mk-kit.dev/migration)
 - [Blog](https://mk-kit.dev/blog)
 - [All components](https://mk-kit.dev/components-index)
+- [CRUD generator](https://mk-kit.dev/crud)
+- [Embedding as custom elements](https://mk-kit.dev/embed)
+- [Sign-in (@mk-kit/auth)](https://mk-kit.dev/auth)
+- [Theme builder](https://mk-kit.dev/theme-builder)
+- [Testing](https://mk-kit.dev/testing)
+- [mk-kit Pro](https://mk-kit.dev/pro)
+- [Bundle cost](https://mk-kit.dev/cost)
+- [Changelog](https://mk-kit.dev/changelog)
+
+## Guides and articles
+
+- [Building a file drive with mk-kit, and what it broke](https://mk-kit.dev/blog/building-mk-drive): mk-drive is a self-hosted web drive built on @mk-kit/ui as a real showcase. Twenty components on one screen found five library bugs — all fixed in 0.59.0 — and this is the list.
+- [Switching from PrimeNG? Here's the MIT path.](https://mk-kit.dev/blog/switching-from-primeng): What the PrimeUI licence changes, your four options, and how far the migrate-primeng schematic gets you — with the honest gaps listed up front.
+- [Moving from Angular Material to mk-kit, view by view](https://mk-kit.dev/blog/switching-from-angular-material): The component map, the icon alias provider that keeps your Material names, error handling without ErrorStateMatcher, theming with CSS variables, and the order to do it in.
+- [Why mk-kit stays MIT (and how the lights stay on)](https://mk-kit.dev/blog/why-mk-kit-stays-mit): The promise in writing: every release MIT, nothing moves behind a paywall, no runtime checks — and the open-core model that pays for it.
 
 ## Component pages
 
