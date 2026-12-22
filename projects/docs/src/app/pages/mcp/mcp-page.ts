@@ -114,17 +114,15 @@ const SERVERS_JSON = `{
       <p>These share one format. Only the file differs:</p>
       <ul>
         <li>
-          <strong>Claude Code, and Copilot in VS Code:</strong>
-          <code class="docs-inline">.mcp.json</code> in the root of the repository. Commit it and
+          <strong>Claude Code, and Copilot in VS Code:</strong>&ngsp;<code class="docs-inline">.mcp.json</code> in the root of the repository. Commit it and
           the whole team has the server.
         </li>
         <li>
-          <strong>Cursor:</strong> <code class="docs-inline">.cursor/mcp.json</code> in the project,
+          <strong>Cursor:</strong>&ngsp;<code class="docs-inline">.cursor/mcp.json</code> in the project,
           or <code class="docs-inline">~/.cursor/mcp.json</code> for all projects.
         </li>
         <li>
-          <strong>Claude Desktop:</strong>
-          <code class="docs-inline">claude_desktop_config.json</code> (Settings → Developer → Edit
+          <strong>Claude Desktop:</strong>&ngsp;<code class="docs-inline">claude_desktop_config.json</code> (Settings → Developer → Edit
           Config). Restart the app afterwards.
         </li>
       </ul>
