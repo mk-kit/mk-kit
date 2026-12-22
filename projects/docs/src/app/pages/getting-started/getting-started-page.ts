@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { openInStackBlitz, starterApp } from '../../shared/stackblitz';
 import {
   MkAlert,
@@ -27,7 +28,7 @@ export class I18nDemo {}
 
 @Component({
   selector: 'docs-getting-started-page',
-  imports: [MkButton, MkAlert, MkIcon, I18nDemo],
+  imports: [MkButton, MkAlert, MkIcon, I18nDemo, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="docs-page docs-container">
@@ -96,6 +97,12 @@ export class I18nDemo {}
         <button mkButton variant="outline" tone="neutral" (click)="openStarter()">
           Open the starter in StackBlitz ↗
         </button>
+      </p>
+
+      <p>
+        Working with Claude Code, Cursor or Copilot? Add the
+        <a routerLink="/mcp">MCP server</a>, so the assistant looks up every input
+        and import path instead of guessing.
       </p>
 
       <mk-alert tone="info" variant="soft" title="Zoneless-ready">

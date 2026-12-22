@@ -43,6 +43,10 @@
     "updated": "2026-08-30",
     "hash": "8b68a20ba1f93dbe"
   },
+  "/mcp": {
+    "updated": "2026-12-22",
+    "hash": "5d254901273e9909"
+  },
   "/embed": {
     "updated": "2026-08-30",
     "hash": "be1a3d9f06cd7cf6"
@@ -100,8 +104,8 @@
     "hash": "1a3a866092112d9b"
   },
   "/getting-started": {
-    "updated": "2026-08-30",
-    "hash": "6a19ff4f88e4945b"
+    "updated": "2026-12-22",
+    "hash": "2a6f06f029aee80c"
   },
   "/theming": {
     "updated": "2026-12-22",
@@ -273,7 +277,7 @@
   },
   "/api": {
     "updated": "2026-12-22",
-    "hash": "589db79514768b68"
+    "hash": "f179400dbf84cb73"
   },
   "/cost": {
     "updated": "2026-12-21",

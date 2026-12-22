@@ -107,6 +107,11 @@ export class App {
           keywords: 'api reference inputs outputs methods types signatures llms.txt json generated',
         },
         {
+          label: 'MCP server (AI)',
+          path: '/mcp',
+          keywords: 'mcp model context protocol ai assistant claude code cursor copilot codex zed llm prompt agent',
+        },
+        {
           label: 'Bundle cost',
           path: '/cost',
           keywords: 'bundle size cost brotli tree-shaking budget kb kib payload performance entry points',

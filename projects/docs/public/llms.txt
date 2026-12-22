@@ -16,6 +16,7 @@ Install with `ng add @mk-kit/ui` (or `npm i @mk-kit/ui` + import `@mk-kit/ui/sty
 - [Blog](https://mk-kit.dev/blog)
 - [All components](https://mk-kit.dev/components-index)
 - [CRUD generator](https://mk-kit.dev/crud)
+- [MCP server for AI assistants](https://mk-kit.dev/mcp)
 - [Embedding as custom elements](https://mk-kit.dev/embed)
 - [Sign-in (@mk-kit/auth)](https://mk-kit.dev/auth)
 - [Theme builder](https://mk-kit.dev/theme-builder)
@@ -96,7 +97,7 @@ Install with `ng add @mk-kit/ui` (or `npm i @mk-kit/ui` + import `@mk-kit/ui/sty
 
 ## For AI assistants
 
-- MCP server: `npx -y @mk-kit/mcp` (tools: search_mk_kit, get_mk_kit_export, list_mk_kit_exports, get_mk_kit_overview) — https://www.npmjs.com/package/@mk-kit/mcp
+- [MCP server](https://mk-kit.dev/mcp): `npx -y @mk-kit/mcp` (tools: search_mk_kit, get_mk_kit_export, list_mk_kit_exports, get_mk_kit_overview, scaffold_mk_kit)
 
 ## Source
 

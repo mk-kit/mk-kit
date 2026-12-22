@@ -66,6 +66,7 @@ const ROUTES: ReadonlyArray<{
   { path: '/pro', slug: 'pro' },
   { path: '/cost', slug: 'cost', waitFor: '.mk-table tbody tr' },
   { path: '/accessibility', slug: 'accessibility' },
+  { path: '/mcp', slug: 'mcp' },
   { path: '/blog', slug: 'blog' },
   {
     path: '/blog/switching-from-primeng',
