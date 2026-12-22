@@ -1,7 +1,26 @@
 @use '../../src/styles/mixins' as mk;
 
+/// An event in its own colour. That colour is the app's, so its text has to
+/// follow: black or white, by the luminance of the fill, so that every colour
+/// gets at least 4.5:1. Engines without relative colours, and events without a
+/// colour, take the contrast colour of the primary.
+@mixin event-fill {
+  background-color: var(--mk-event-color, var(--mk-primary));
+  color: var(--mk-primary-contrast);
+  @supports (color: color(from red xyz-d65 x y z)) {
+    &[style*='--mk-event-color'] {
+      color: color(
+        from var(--mk-event-color) xyz-d65 calc(0.9505 * clamp(0, (0.183 - y) * 100000, 1))
+          clamp(0, (0.183 - y) * 100000, 1) calc(1.089 * clamp(0, (0.183 - y) * 100000, 1))
+      );
+    }
+  }
+}
+
 :host {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   padding: var(--mk-space-4);
   font-family: var(--mk-font-sans);
   color: var(--mk-text);
@@ -133,7 +152,7 @@
   padding: 1px var(--mk-space-1);
   font-size: var(--mk-font-size-xs);
   line-height: 1.4;
-  color: var(--mk-primary-contrast);
+  @include event-fill;
   white-space: nowrap;
   text-overflow: ellipsis;
   border-radius: var(--mk-radius-md);
@@ -156,7 +175,9 @@
 .mk-event-calendar__timegrid {
   border: var(--mk-border-width) solid var(--mk-border-subtle);
   border-radius: var(--mk-radius-md);
-  overflow: hidden;
+  /* a narrow screen scrolls the days, it does not cut them off */
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .mk-event-calendar__timegrid-head {
@@ -170,7 +191,9 @@
 }
 
 .mk-event-calendar__col-head {
-  flex: 1;
+  flex: 1 0 3.5rem;
+  box-sizing: border-box;
+  min-width: 0;
   padding: var(--mk-space-2);
   text-align: center;
   font-size: var(--mk-font-size-xs);
@@ -202,7 +225,9 @@
 
 .mk-event-calendar__col {
   position: relative;
-  flex: 1;
+  flex: 1 0 3.5rem;
+  box-sizing: border-box;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   border-inline-start: var(--mk-border-width) solid var(--mk-border-subtle);
@@ -238,7 +263,8 @@
   padding: 2px var(--mk-space-1);
   border: 0;
   border-radius: var(--mk-radius-sm);
-  color: var(--mk-primary-contrast);
+  @include event-fill;
+  font-family: inherit;
   font-size: var(--mk-font-size-xs);
   text-align: start;
   cursor: pointer;

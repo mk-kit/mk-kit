@@ -2,6 +2,7 @@
 // The shipped `glass.css` next to it is GENERATED: run `npm run build:theme`
 // (also run by `build:lib` and `start`). Do not edit the generated .css by hand.
 
+@use 'glass-components' as comp;
 @use 'glass-controls' as c;
 @use 'parts' as *;
 
@@ -92,6 +93,11 @@ $glass-static: (
   'duration-normal': 280ms,
   'duration-slow': 420ms,
   'ease-emphasized': 'cubic-bezier(0.22, 1, 0.36, 1)',
+
+  /* `.mk-enter`: a drop that condenses. */
+  'enter-shift': 0.5rem,
+  'enter-scale': 0.94,
+  'enter-ease': 'var(--mk-glass-spring)',
 
   'glass-blur': 22px,
   'glass-saturate': 180%,
@@ -215,6 +221,17 @@ $glass-light: (
   'glass-control-rim':
     'inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(20, 24, 40, 0.1)',
   'glass-thumb': '#ffffff',
+  /* Labels, stars and loaders. */
+  'glass-bead': 'linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 50%)',
+  'glass-bead-rim': 'inset 0 2px 1px -1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.5)',
+  'glass-star': '#f7a823',
+  /* The edge of an empty box, 3:1 on a card. Fields are larger and filled. */
+  'glass-edge': '#828ca0',
+  'glass-field-edge': '#c3cad8',
+  /* The first series is the accent; what was close to it moved away. */
+  'chart-1': '#0b55c4',
+  'chart-5': '#64748b',
+  'glass-shine': 'rgba(255, 255, 255, 0.75)',
   'glass-field': 'rgba(255, 255, 255, 0.5)',
   'glass-code': 'rgba(240, 243, 248, 0.9)',
   'glass-well': 'rgba(20, 24, 40, 0.08)',
@@ -246,8 +263,8 @@ $glass-dark: (
   'selected-text': '#c4dbff',
 
   'primary': '#2470e8',
-  'primary-hover': '#3d83f2',
-  'primary-active': '#5c98f7',
+  'primary-hover': '#1f65d6',
+  'primary-active': '#1a58bd',
   'primary-contrast': '#ffffff',
   'primary-subtle': '#14294f',
   'primary-subtle-hover': '#1a3566',
@@ -266,7 +283,7 @@ $glass-dark: (
   'warning-subtle-text': '#ffd083',
 
   'danger': '#dc3540',
-  'danger-hover': '#f4606a',
+  'danger-hover': '#c92c37',
   'danger-contrast': '#ffffff',
   'danger-text': '#ff8188',
   'danger-subtle': '#35161b',
@@ -314,6 +331,14 @@ $glass-dark: (
   'glass-control-rim':
     'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4)',
   'glass-thumb': '#3d465c',
+  'glass-bead': 'linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 45%)',
+  'glass-bead-rim': 'inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 1px rgba(255, 255, 255, 0.05)',
+  'glass-star': '#ffc24b',
+  'glass-edge': '#6e7690',
+  'glass-field-edge': '#3d4457',
+  'chart-1': '#4f8ff7',
+  'chart-5': '#94a3b8',
+  'glass-shine': 'rgba(255, 255, 255, 0.12)',
   'glass-field': 'rgba(0, 0, 0, 0.26)',
   'glass-code': 'rgba(30, 34, 46, 0.9)',
   'glass-well': 'rgba(255, 255, 255, 0.1)',
@@ -395,6 +420,7 @@ $plain: ":not(:is([data-mk-contrast='high'], :where([data-mk-preset='glass']) [d
     @media screen {
       @include c.ambient($preset);
       @include c.controls($strong, $plain);
+      @include comp.components($strong, $plain);
     }
 
     // Do not fold `not (prefers-reduced-transparency: reduce)` into this query:
@@ -549,6 +575,17 @@ $plain: ":not(:is([data-mk-contrast='high'], :where([data-mk-preset='glass']) [d
     }
 
     @include c.keyframes;
+    @include comp.keyframes;
+
+    /* The durations above outrank the zeros of the base theme: repeat them. */
+    @media (prefers-reduced-motion: reduce) {
+      #{$preset} {
+        --mk-duration-instant: 0ms;
+        --mk-duration-fast: 0ms;
+        --mk-duration-normal: 0ms;
+        --mk-duration-slow: 0ms;
+      }
+    }
 
     @media (prefers-reduced-transparency: reduce) {
       #{$preset} {

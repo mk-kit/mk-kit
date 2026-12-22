@@ -291,6 +291,46 @@ interface TokenGroup {
         </li>
       </ul>
 
+      <h3 id="motion">Motion for your own markup</h3>
+      <p>
+        Four classes for what the components cannot cover: your own cards, rows
+        and sections. The class says <em>what</em> happens, the theme says
+        <em>how</em>: the plain theme slides, glass condenses with a spring,
+        emboss rises out of the sheet. Nothing moves for people who prefer
+        reduced motion.
+      </p>
+      <div class="tp-motion">
+        <button mkButton size="sm" variant="soft" (click)="replay()">Play again</button>
+        @for (run of runs(); track run) {
+          <div class="tp-motion__grid mk-enter-group">
+            @for (card of motionCards; track card) {
+              <button type="button" class="tp-motion__card mk-pressable">{{ card }}</button>
+            }
+          </div>
+        }
+      </div>
+      <pre class="tp-code"><code>{{ motionCode }}</code></pre>
+      <ul>
+        <li>
+          <code class="docs-inline">mk-enter</code>: the element arrives once,
+          when it is rendered. <code class="docs-inline">mk-enter-group</code>
+          does the same for its children, one after another
+          (<code class="docs-inline">--mk-enter-step</code> apart). Tune both with
+          <code class="docs-inline">--mk-enter-duration</code> and
+          <code class="docs-inline">--mk-enter-shift</code>.
+        </li>
+        <li>
+          <code class="docs-inline">mk-enter-view</code> next to either: they
+          arrive as they are scrolled into view. Browsers without scroll-driven
+          animation show them right away.
+        </li>
+        <li>
+          <code class="docs-inline">mk-pressable</code>: a card or a row that is
+          a link or a button. It answers the pointer, gives when pressed and has
+          the focus ring.
+        </li>
+      </ul>
+
       <h3>Runtime accent</h3>
       <p>
         <code class="docs-inline">MkAccentService</code> (<code class="docs-inline">@mk-kit/ui/core</code>)
@@ -424,6 +464,18 @@ interface TokenGroup {
       .tp-accent { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--mk-border); border-radius: 10px; background: var(--mk-surface); color: var(--mk-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
       .tp-accent.on { border-color: var(--mk-primary); box-shadow: 0 0 0 2px var(--mk-primary-subtle); }
       .tp-accent__swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+      .tp-motion { display: grid; justify-items: start; gap: var(--mk-space-4); margin: var(--mk-space-4) 0; }
+      .tp-motion__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--mk-space-4); width: 100%; }
+      .tp-motion__card {
+        padding: var(--mk-space-5);
+        border: 1px solid var(--mk-border);
+        border-radius: var(--mk-radius-lg);
+        background: var(--mk-surface);
+        color: var(--mk-text);
+        font: inherit;
+        font-weight: 600;
+        text-align: start;
+      }
       .tp-grid {
         display: grid;
         grid-template-columns: 260px 1fr;
@@ -553,6 +605,20 @@ this.theme.toggleContrast();   // flip normal <-> high
 
 <!-- or just one region -->
 <section data-mk-preset="momentum">…</section>`;
+
+  /** One entry, replaced to render the group anew and so play it again. */
+  protected readonly runs = signal([0]);
+  protected readonly motionCards = ['Orders', 'Invoices', 'Customers', 'Reports'];
+  protected replay(): void {
+    this.runs.update(([n]) => [n + 1]);
+  }
+
+  protected readonly motionCode = `<section class="mk-enter">…</section>
+
+<div class="mk-enter-group mk-enter-view">
+  <a class="card mk-pressable" href="/orders">Orders</a>
+  <a class="card mk-pressable" href="/invoices">Invoices</a>
+</div>`;
 
   protected readonly embossCode = `/* styles.css */
 @import '@mk-kit/ui/styles.css';

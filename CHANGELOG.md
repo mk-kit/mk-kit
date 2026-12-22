@@ -6,6 +6,59 @@ versions are published to npm on `v*` tags. Dates are ISO-8601.
 
 ## [Unreleased]
 
+## [0.64.0] — 2026-12-22
+
+### Added
+
+- **`glass` and `emboss`: the small, everyday pieces.** Badges, tags, chips and avatars are
+  beads of glass, or labels pressed into the sheet. Rating stars are hollow until they are
+  filled and keep an outline of at least 3:1. Progress bars and rings, spinners, skeletons,
+  steps, alerts and the entries of every list follow the material too.
+- **`glass` and `emboss`: calendars and pickers.** The days between two dates are one strip
+  that closes round at the end of a row; today has a ring next to its dot; days and months
+  answer the pointer like the other controls.
+- **`glass` and `emboss`: motion.** Every panel that a field or a button opens grows out of
+  it (until now six kinds did, and only in glass), a month that is turned to appears softly,
+  stars fill one after another, a tick is stamped into its box in emboss. Nothing of this
+  runs for people who prefer reduced motion.
+- **`.mk-enter`, `.mk-enter-group`, `.mk-enter-view`, `.mk-pressable`** — motion for your own
+  cards, rows and sections, in every theme. The class says what happens, the theme says how.
+- **`--mk-glass-star`, `--mk-emboss-star`** — the fill of a rating. **`--mk-glass-edge`**
+  (at least 3:1) and **`--mk-glass-field-edge`** — the edges of empty boxes and of fields.
+
+### Changed
+
+- **`glass` and `emboss`: the first chart colour is the accent** of the preset, and the
+  series that was close to it moved away. Set `--mk-chart-*` to keep the previous colours.
+- **`mk-event-calendar`:** the text of an event is black or white, whichever reads on its
+  `color` (4.5:1 or more). The colour now arrives as `--mk-event-color`.
+
+### Fixed
+
+- **`mk-badge dot`** was almost invisible in its default `soft` variant, in every theme: a
+  dot now always has the full colour of its tone.
+- **`mk-calendar` in range mode:** hovering a day before the picked one previews it as the
+  start, which is what a click makes it, and a hovered day no longer looks picked before
+  there is a first one.
+- **`mk-avatar-group`:** neighbours no longer cut into the initials.
+- **Panels that a control opens, on phones:** a wide one slid past the edge of the screen
+  with the first scroll of the page.
+- **On phones:** the calendar, the week view of `mk-event-calendar` (its days now scroll)
+  and the button of `mk-submit-input` no longer run out of a narrow container.
+- **Contrast:** the action of a snackbar and "Mark all as read" were hard to read in dark
+  themes, and so was the label of a hovered solid button in dark `glass`.
+- **Forced colours (Windows contrast themes):** the labels of solid buttons, the chosen
+  toggle, selected entries, calendar events and other filled parts were invisible, and all
+  stars of a rating looked filled.
+- **`mk-tabs`** in a grid or flex container scrolls its tabs instead of widening it.
+- **`mk-table`, `mk-transfer-list`:** a selected row stays visibly selected under the pointer.
+- **`mk-datetime-picker`, `mk-tooltip`, `mk-tour`:** no browser border or padding around the
+  panel. **`mk-month-picker`:** a drawn calendar icon that the clear button does not touch.
+- **`mk-month-picker`, `mk-event-calendar`:** months and events use the font of the kit.
+- **`mk-number-input`:** a stretched control gives the extra room to the number.
+- **`glass` and `momentum` with reduced motion:** both presets set the durations again after
+  the base theme had zeroed them, so transitions kept running.
+
 ## [0.63.1] — 2026-12-21
 
 ### Fixed

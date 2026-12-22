@@ -78,6 +78,8 @@ $static: (
   'radius-xl': 24px,
   'radius-2xl': 32px,
 
+  'enter-name': mk-emboss-rise,
+
   'emboss-depth': 1,
   'emboss-x': 1,
   'emboss-y': 1,
@@ -173,8 +175,14 @@ $light: (
   'emboss-shade': 'rgba(74, 62, 96, 0.26)',
   'emboss-edge': '#aaa4b6',
   'emboss-float': '#eeedf1',
+  /* rules on what floats */
+  'emboss-line': '#d7d4dd',
   'emboss-cast': '0 1px 2px rgba(52, 44, 66, 0.24), 0 10px 24px rgba(52, 44, 66, 0.28)',
   'emboss-thumb': '#f3f2f5',
+  'emboss-star': '#e0a126',
+  /* The first series is the accent; the red at the end took its old place. */
+  'chart-1': '#b8351b',
+  'chart-8': '#4f46e5',
   /* No lit halo around what floats: it would glow over whatever is below. */
   'shadow-lg':
     'inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(74, 62, 96, 0.24), 0 14px 34px rgba(52, 44, 66, 0.28)',
@@ -254,8 +262,13 @@ $dark: (
   'emboss-shade': 'rgba(6, 5, 9, 0.52)',
   'emboss-edge': '#57525f',
   'emboss-float': '#322f3a',
+  'emboss-line': '#4a4556',
   'emboss-cast': '0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55)',
   'emboss-thumb': '#4c4757',
+  'emboss-star': '#f0c14b',
+  'chart-1': '#ff8b6c',
+  'chart-3': '#e6bf4c',
+  'chart-8': '#8f8bf7',
   'shadow-lg':
     'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 14px 34px rgba(0, 0, 0, 0.55)',
   'shadow-xl':
@@ -627,7 +640,7 @@ $dark: (
       }
 
       /* --- Fields ------------------------------------------------------------ */
-      #{$p} :is(#{$fields}, #{$more-fields}, .mk-mini-date)#{$plain} {
+      #{$p} :is(#{$fields}, #{$more-fields})#{$plain} {
         --mk-border: var(--mk-emboss-edge);
         background-color: var(--mk-surface-2);
         &:not(:focus-within, :disabled, [aria-disabled='true']) {
@@ -659,10 +672,16 @@ $dark: (
       /* --- Lifted off the sheet ---------------------------------------------- */
       #{$p} :is(#{$small-panels})#{$plain} {
         background-color: var(--mk-emboss-float);
+        --mk-border-subtle: var(--mk-emboss-line);
         border-color: transparent;
         box-shadow: var(--mk-shadow-lg);
       }
+      /* The stripe of a toast is its tone. */
+      #{$p} .mk-toast#{$plain} {
+        border-inline-start-color: var(--_accent);
+      }
       #{$p} :is(#{$large-panels})#{$plain} {
+        --mk-border-subtle: var(--mk-emboss-line);
         --mk-surface: var(--mk-emboss-float);
         background-color: var(--mk-emboss-float);
         border-color: transparent;
@@ -685,6 +704,8 @@ $dark: (
         border-radius: calc(var(--mk-radius-md) - var(--mk-space-1));
       }
     }
+
+    @include keyframes;
 
     @media (prefers-reduced-motion: reduce) {
       #{$p} :is(.mk-button-toggle-group, .mk-tabs__list, .mk-segmented, .mk-lens-track)[data-mk-lens]#{$plain}::before {

@@ -220,6 +220,13 @@ The accent is a warm red; danger is a cooler crimson, so the two stay apart.
 `class="mk-emboss"` and `class="mk-deboss"` raise or press in panels of your own.
 Live example at <https://mk-kit.dev/examples/emboss>.
 
+### Motion for your own markup
+
+In every theme: `mk-enter` (arrives once), `mk-enter-group` (its children, one after
+another), `mk-enter-view` next to either (as they are scrolled into view) and `mk-pressable`
+(a card or a row that is a link or a button). The theme decides how it moves; tune it with
+`--mk-enter-duration`, `--mk-enter-shift` and `--mk-enter-step`. Reduced motion switches it off.
+
 ### Density & touch
 
 Three densities — `comfortable`, `compact`, `touch` — via `data-mk-density`

@@ -8,16 +8,18 @@
 //   $inlays         a coloured piece let into the sheet
 // Charts and pictures are printed on the sheet and keep no relief of their own.
 
+@use 'parts' as *;
+
 $sheets-raised: '.mk-org-chart__node, .mk-file-upload__item, .mk-chat-message__tool, .mk-chat-message__file, .mk-embed-block__card, .mk-media-gallery__tile, .mk-code-editor__frame, .mk-table--stacked .mk-table__row, .mk-transfer-list__list, .mk-avatar, .mk-avatar-group__overflow, .mk-carousel__viewport';
 $keys: '.mk-block-inserter__trigger, .mk-columns-settings__counts button, .mk-button-block__pill, .mk-image-block__upload, .mk-image-block__align, .mk-prompt-box__suggestion, .mk-inline-edit__action, .mk-org-chart__toggle, .mk-image-cropper__zoom-btn, .mk-signature-pad__clear, .mk-on-screen-keyboard__key, .mk-code__copy, .mk-log-viewer__tool, .mk-tour__btn, .mk-splitter__grip, .mk-cmdk__shortcut';
-$wells: '.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array';
+$wells: '.mk-columns-settings, .mk-button-block__settings, .mk-image-block__settings, .mk-embed-block__frame, .mk-image-cropper__viewport, .mk-image__fallback, .mk-query-group:not(.mk-query-group--root), .mk-query-group__combinator, .mk-heading-block__levels, .mk-list-block__opts, .mk-markdown__code, .mk-r-code, .mk-r-embed, .mk-chat__typing, .mk-dynamic-fields__group, .mk-dynamic-fields__array';
 $dashed: '.mk-image-block__drop, .mk-media-gallery__empty, .mk-block__unknown, .mk-column';
 $slots: '.mk-block-inserter__search, .mk-columns-settings select, .mk-columns-settings input, .mk-button-block__field input, .mk-embed-block__input input, .mk-image-block__url input, .mk-image-block__field input[type="text"], .mk-image-block__field input[type="url"], .mk-inline-edit__input, .mk-listbox__filter-input, .mk-phone-input__search, .mk-transfer-list__search, .mk-table__filter-control, .mk-table__cell-input, .mk-tree-select__trigger, .mk-prompt-box__frame, .mk-rich-text-field';
-$labels: '.mk-badge--soft, .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count, .mk-chat-message__system, .mk-card-number-input__brand';
-$inlays: '.mk-badge--solid, .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge, .mk-carousel__dot--active, .mk-timeline-item__dot, .mk-event-calendar__block, .mk-color-picker__swatch, .mk-color-picker__preset:not(.mk-color-picker__preset--active), .mk-file-upload__bar, .mk-loading-bar__fill, .mk-button-block__swatch';
-$held: '.mk-columns-settings__count--active, .mk-button-block__pill--active, .mk-image-block__align--active, .mk-month-picker__cell--selected, .mk-query-group__toggle--active, .mk-on-screen-keyboard__key--active';
+$labels: '.mk-badge--soft:not(.mk-badge--dot), .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count, .mk-chat-message__system, .mk-card-number-input__brand';
+$inlays: '.mk-event-calendar__pill, .mk-event-calendar__cell--today .mk-event-calendar__day-num, .mk-badge--solid, .mk-badge--dot:not(.mk-badge--outline), .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge, .mk-carousel__dot--active, .mk-timeline-item__dot, .mk-event-calendar__block, .mk-color-picker__swatch, .mk-color-picker__preset:not(.mk-color-picker__preset--active), .mk-file-upload__bar, .mk-loading-bar__fill, .mk-button-block__swatch';
+$held: '.mk-heading-block__level--active, .mk-list-block__opt--active, .mk-query-group__toggle--not.mk-query-group__toggle--active, .mk-columns-settings__count--active, .mk-button-block__pill--active, .mk-image-block__align--active, .mk-month-picker__cell--selected, .mk-query-group__toggle--active, .mk-on-screen-keyboard__key--active';
 $ticks: '.mk-listbox__box, .mk-transfer-list__check, .mk-multi-select__check, .mk-media-gallery__check-box';
-$rows: '.mk-tree__item--selected, .mk-listbox__option--selected, .mk-transfer-list__option--checked';
+$rows: '.mk-list-item--selected, .mk-tree__item--selected, .mk-listbox__option--selected, .mk-transfer-list__option--checked';
 $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel__dot:not(.mk-carousel__dot--active), .mk-bottom-sheet__handle, .mk-on-screen-keyboard__space-bar';
 
 @mixin components($p, $plain) {
@@ -61,6 +63,10 @@ $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel_
     border-radius: var(--mk-radius-sm);
     box-shadow: var(--mk-emboss-raise-1);
   }
+  #{$p} .mk-query-group__toggle--not:not(.mk-query-group__toggle--active)#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
 
   #{$p} :is(#{$slots})#{$plain} {
     --mk-border: var(--mk-emboss-edge);
@@ -81,6 +87,8 @@ $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel_
     box-shadow: var(--mk-emboss-rim);
   }
   #{$p} :is(#{$rows})#{$plain} {
+    background-color: var(--mk-selected-bg);
+    border-radius: var(--mk-radius-sm);
     box-shadow: var(--mk-emboss-press-1);
   }
   #{$p} :is(#{$grooves})#{$plain} {
@@ -92,7 +100,7 @@ $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel_
   #{$p} .mk-divider:not(.mk-divider--vertical)#{$plain}::after {
     box-shadow: 0 1px 0 var(--mk-emboss-light);
   }
-  #{$p} :is(.mk-timeline-item__connector, .mk-stepper__connector, .mk-splitter__separator)#{$plain} {
+  #{$p} :is(.mk-timeline-item__connector, .mk-stepper__connector)#{$plain} {
     box-shadow: 1px 1px 0 var(--mk-emboss-light);
   }
 
@@ -100,6 +108,9 @@ $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel_
   #{$p} :is(.mk-alert, .mk-banner__box, .mk-form-error-summary)#{$plain} {
     border-color: color-mix(in srgb, currentColor 16%, transparent);
     box-shadow: var(--mk-emboss-raise-1);
+  }
+  #{$p} .mk-form-error-summary#{$plain} {
+    border-inline-start-color: var(--mk-danger);
   }
   #{$p} .mk-alert--solid#{$plain} {
     border-color: transparent;
@@ -139,6 +150,234 @@ $grooves: '.mk-file-upload__progress, .mk-password-input__segment, .mk-carousel_
     }
     &:active {
       box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+
+  /* Only the pressed side: on a thin bar the lit one would cover the track. */
+  #{$p} :is(.mk-slider__track, .mk-range-slider__track, .mk-progress-bar__track, .mk-password-input__segment)#{$plain} {
+    background-color: color-mix(in srgb, var(--mk-text) 14%, var(--mk-surface));
+    box-shadow: inset 0 1px 2px var(--mk-emboss-shade);
+  }
+  /* A chip in a field stands on the bottom of the hollow. */
+  #{$p} :is(#{$fields}, #{$more-fields}, #{$slots})#{$plain} .mk-chip--soft {
+    background-color: var(--mk-emboss-thumb);
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  /* What stands before the number is in the same hollow. */
+  #{$p} :is(.mk-phone-input__country:not(:hover), .mk-currency-input__symbol)#{$plain} {
+    background-color: transparent;
+  }
+  #{$p} .mk-button--outline:is(:disabled, .mk-button--disabled)#{$plain} {
+    border-color: var(--mk-border-subtle);
+  }
+  #{$p} .mk-switch:not(.mk-switch--checked)#{$plain} .mk-switch__track {
+    background-color: var(--mk-surface-3);
+  }
+  #{$p} .mk-splitter__grip#{$plain} {
+    background-color: var(--mk-emboss-thumb);
+    opacity: 1;
+  }
+  #{$p} .mk-on-screen-keyboard__key:not(.mk-on-screen-keyboard__key--active, :hover, :active)#{$plain} {
+    background-color: var(--mk-emboss-thumb);
+    &.mk-on-screen-keyboard__key--action {
+      background-color: var(--mk-surface-3);
+    }
+  }
+  /* The chosen person is pressed in, not lifted. */
+  #{$p} .mk-org-chart__node--selected#{$plain} {
+    box-shadow: 0 0 0 1px var(--mk-primary), var(--mk-emboss-press-1);
+  }
+
+  /* --- Badges on things ------------------------------------------------------ */
+  #{$p} .mk-badge-overlay#{$plain} {
+    box-shadow: var(--mk-emboss-rim), 0 0 0 var(--mk-border-width-strong) var(--mk-surface);
+  }
+
+  /* --- Rating: stars punched out, then filled in ------------------------------- */
+  /* The outline carries the contrast (3:1), the fill and the relief the look. */
+  #{$p} .mk-rating__star#{$plain} svg {
+    overflow: visible;
+    fill: var(--mk-surface-3);
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    filter: drop-shadow(1px 1px 0 var(--mk-emboss-light));
+  }
+  #{$p} .mk-rating:not(.mk-rating--invalid)#{$plain} .mk-rating__star--filled svg {
+    fill: var(--mk-emboss-star);
+    filter: drop-shadow(-1px -1px 1px var(--mk-emboss-light)) drop-shadow(1px 2px 2px var(--mk-emboss-shade));
+  }
+  #{$p} .mk-rating--invalid#{$plain} .mk-rating__star--filled svg {
+    fill: currentColor;
+  }
+
+  /* --- Calendar and pickers ------------------------------------------------------ */
+  #{$p} .mk-calendar#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-1);
+  }
+  #{$p} .mk-calendar--invalid#{$plain} {
+    border-color: var(--mk-danger);
+  }
+  #{$p} :is(#{$cal-nav})#{$plain} {
+    border-radius: var(--mk-radius-sm);
+    &:hover {
+      background-color: transparent;
+      box-shadow: var(--mk-emboss-raise-1);
+    }
+    &:active {
+      box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+  /* A day is a key: it rises under the pointer and stays down once chosen. */
+  #{$p} :is(.mk-calendar__day:not(.mk-calendar__day--disabled, .mk-calendar__day--selected, .mk-calendar__day--range-start, .mk-calendar__day--range-end), .mk-month-picker__cell:not(.mk-month-picker__cell--selected, :disabled))#{$plain} {
+    &:hover {
+      background-color: var(--mk-emboss-thumb);
+      box-shadow: var(--mk-emboss-raise-1);
+    }
+    &:active {
+      box-shadow: var(--mk-emboss-press-1);
+    }
+  }
+  #{$p} .mk-calendar__day--today:not(.mk-calendar__day--selected, .mk-calendar__day--range-start, .mk-calendar__day--range-end)#{$plain} {
+    border-color: color-mix(in srgb, var(--mk-primary) 55%, transparent);
+  }
+  #{$p} .mk-calendar__day#{$plain} {
+    border-radius: var(--mk-radius-md);
+  }
+  #{$p} :is(.mk-calendar__day--range-start, .mk-calendar__day--range-end)#{$plain} {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+  @include day-range($p, $plain) {
+    background-color: var(--mk-primary-subtle);
+    /* No blur: the strip is one piece per day, a soft shadow would show the joints. */
+    box-shadow: inset 0 1px 0 var(--mk-emboss-shade), inset 0 -1px 0 var(--mk-emboss-light);
+  }
+
+  @include field-focus($p, $plain);
+  @include hugs($p);
+
+  /* --- Entries of a list ------------------------------------------------------------ */
+  #{$p} :is(#{$options})#{$plain} {
+    border-radius: calc(var(--mk-radius-md) - var(--mk-space-1));
+  }
+  #{$p} :is(#{$options-chosen})#{$plain} {
+    background-color: var(--mk-selected-bg);
+    /* the ring of the keyboard cursor is a shadow too: leave it */
+    &:not(.mk-cascader__option--cursor) {
+      box-shadow: var(--mk-emboss-press-0);
+    }
+  }
+  #{$p} :is(.mk-multi-select__option--selected .mk-multi-select__check, .mk-listbox__option--selected .mk-listbox__box, .mk-transfer-list__option--checked .mk-transfer-list__check)#{$plain} {
+    box-shadow: var(--mk-emboss-rim-in);
+  }
+
+  /* --- Loaders and rings: a groove, and what runs in it --------------------------------- */
+  #{$p} .mk-spinner__circle#{$plain} {
+    opacity: 1;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    border-top-color: currentColor;
+    box-shadow: 1px 1px 0 var(--mk-emboss-light);
+  }
+  #{$p} .mk-progress-ring__track#{$plain} {
+    stroke: var(--mk-surface-3);
+  }
+  #{$p} .mk-progress-ring#{$plain} .mk-progress-ring__svg {
+    overflow: visible;
+    filter: drop-shadow(1px 1px 0 var(--mk-emboss-light));
+  }
+  #{$p} :is(.mk-skeleton--rect, .mk-skeleton--circle, .mk-skeleton__line)#{$plain} {
+    box-shadow: var(--mk-emboss-press-1);
+  }
+
+  /* --- Your own clickable sheet ----------------------------------------------------------- */
+  #{$p} .mk-pressable#{$plain} {
+    border-color: transparent;
+    box-shadow: var(--mk-emboss-raise-2);
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        box-shadow: var(--mk-emboss-raise-3);
+      }
+    }
+    &:active:not(:disabled, [aria-disabled='true']) {
+      box-shadow: var(--mk-emboss-press-2);
+    }
+  }
+
+  /* --- Motion ------------------------------------------------------------------------------- */
+  /* A sheet has weight: it moves a short way and stops, it never bounces. */
+  @media (prefers-reduced-motion: no-preference) {
+    #{$p} :is(#{$opening})#{$plain} {
+      @include grows;
+      animation: mk-emboss-lift var(--mk-duration-normal) var(--mk-ease-emphasized);
+    }
+    #{$p} :is(#{$arriving}, .mk-dialog-panel)#{$plain} {
+      animation: mk-emboss-lift var(--mk-duration-slow) var(--mk-ease-emphasized);
+    }
+    #{$p} .mk-tooltip#{$plain} {
+      transition-timing-function: var(--mk-ease-emphasized);
+    }
+
+    #{$p} :is(.mk-calendar__day, .mk-month-picker__cell, #{$cal-nav}, #{$options}, .mk-otp__cell, .mk-checkbox__box, .mk-radio__control, .mk-stepper__marker)#{$plain} {
+      transition:
+        box-shadow var(--mk-duration-fast) var(--mk-ease-standard),
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        border-color var(--mk-duration-fast) var(--mk-ease-standard),
+        color var(--mk-duration-fast) var(--mk-ease-standard);
+    }
+    #{$p} .mk-calendar__cell#{$plain} .mk-calendar__day-num {
+      animation: mk-emboss-print var(--mk-duration-normal) var(--mk-ease-standard) backwards;
+    }
+
+    /* A tick is stamped into its box. */
+    #{$p} :is(.mk-checkbox__check, .mk-checkbox__dash)#{$plain} {
+      scale: 1.7;
+      transition:
+        scale var(--mk-duration-fast) var(--mk-ease-emphasized),
+        opacity var(--mk-duration-fast) var(--mk-ease-standard);
+    }
+    #{$p} .mk-checkbox--checked#{$plain} .mk-checkbox__check,
+    #{$p} .mk-checkbox--indeterminate#{$plain} .mk-checkbox__dash {
+      scale: 1;
+    }
+    #{$p} .mk-rating__star#{$plain} svg {
+      scale: 0.9;
+      transition:
+        scale var(--mk-duration-normal) var(--mk-ease-emphasized),
+        fill var(--mk-duration-fast) var(--mk-ease-standard),
+        filter var(--mk-duration-fast) var(--mk-ease-standard);
+    }
+    #{$p} .mk-rating__star--filled#{$plain} svg {
+      scale: 1;
+    }
+    #{$p} .mk-rating__star:active:not(:disabled)#{$plain} {
+      transform: scale(0.94);
+    }
+    /* Pressed keys go down with their relief. */
+    #{$p} :is(.mk-button:not(.mk-button--link), .mk-chip--selectable, .mk-fab__button, .mk-numeric-keypad__key, .mk-pressable):active:not(:disabled, [aria-disabled='true'])#{$plain} {
+      scale: 0.985;
+    }
+  }
+}
+
+@mixin keyframes {
+  @keyframes mk-emboss-lift {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes mk-emboss-print {
+    from {
+      opacity: 0;
+    }
+  }
+  /* `.mk-enter`: flat first, then up out of the sheet. */
+  @keyframes mk-emboss-rise {
+    from {
+      opacity: 0;
+      scale: 0.985;
+      box-shadow: 0 0 0 transparent;
     }
   }
 }

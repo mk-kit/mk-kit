@@ -511,7 +511,7 @@ const KIND_LABEL: Record<ApiKind, string> = {
         gap: var(--mk-space-2);
         padding: var(--mk-space-1) var(--mk-space-3);
         border: 1px solid var(--mk-border);
-        border-radius: var(--mk-radius-full);
+        border-radius: var(--mk-radius-pill);
         font-family: var(--mk-font-mono);
         font-size: var(--mk-font-size-sm);
         color: var(--mk-text) !important;

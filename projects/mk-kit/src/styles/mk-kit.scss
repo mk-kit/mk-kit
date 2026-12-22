@@ -879,6 +879,76 @@ $page: 'html:has(> body:is(.mk-app, [data-mk-preset]))';
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Motion for your own markup. The class says what happens, the theme or preset
+ * says how: a plain theme slides, glass condenses with a spring, emboss rises
+ * out of the sheet.
+ *
+ *   .mk-enter         the element arrives once, when it is rendered.
+ *   .mk-enter-group   its children arrive one after another (--mk-enter-step
+ *                     apart; from the twelfth on, together).
+ *   .mk-enter-view    next to either: they arrive as they are scrolled into
+ *                     view. Where scroll-driven animation is missing, they are
+ *                     simply there.
+ *   .mk-pressable     a card or a row of yours that is a link or a button: it
+ *                     answers the pointer and gives when pressed.
+ *
+ * Nothing moves for people who prefer reduced motion. */
+.mk-pressable:not(:disabled, [aria-disabled='true']) {
+  cursor: pointer;
+}
+.mk-pressable:focus-visible {
+  outline: var(--mk-focus-ring-width) solid var(--mk-focus-ring);
+  outline-offset: var(--mk-focus-ring-offset);
+}
+@media (hover: hover) {
+  .mk-pressable:hover:not(:disabled, [aria-disabled='true']) {
+    box-shadow: var(--mk-shadow-md);
+  }
+}
+@keyframes mk-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--mk-enter-shift, 0.75rem);
+    scale: var(--mk-enter-scale, 1);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .mk-pressable {
+    transition:
+      box-shadow var(--mk-duration-normal) var(--mk-ease-standard),
+      scale var(--mk-duration-fast) var(--mk-ease-standard);
+  }
+  .mk-pressable:active:not(:disabled, [aria-disabled='true']) {
+    scale: 0.99;
+  }
+  .mk-enter,
+  .mk-enter-group > * {
+    animation: var(--mk-enter-name, mk-enter) var(--mk-enter-duration, var(--mk-duration-slow))
+      var(--mk-enter-ease, var(--mk-ease-emphasized)) backwards;
+  }
+  @for $i from 2 through 12 {
+    .mk-enter-group > :nth-child(#{$i}) {
+      animation-delay: calc(#{$i - 1} * var(--mk-enter-step, 45ms));
+    }
+  }
+  .mk-enter-group > :nth-child(n + 13) {
+    animation-delay: calc(12 * var(--mk-enter-step, 45ms));
+  }
+  /* In view: the scroll position is the clock, so delays do not apply. */
+  .mk-enter-view.mk-enter,
+  .mk-enter-group.mk-enter-view > * {
+    animation: none;
+  }
+  @supports (animation-timeline: view()) {
+    .mk-enter-view.mk-enter,
+    .mk-enter-group.mk-enter-view > * {
+      animation: var(--mk-enter-name, mk-enter) auto var(--mk-ease-out) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 14rem);
+    }
+  }
+}
+
 /* Respect reduced-motion globally for library animations */
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -998,6 +1068,64 @@ $page: 'html:has(> body:is(.mk-app, [data-mk-preset]))';
     background-color: Highlight !important;
     color: HighlightText !important;
   }
+  /* The same for everything else that is filled and has text on it. Without the
+     opt-out the browser lays a Canvas plate under the text, and a label in the
+     contrast colour (Canvas too) is gone: white on white. */
+  .mk-button--solid,
+  .mk-fab__button,
+  .mk-button-toggle--selected .mk-button-toggle__btn,
+  .mk-badge--solid,
+  .mk-tag--solid,
+  .mk-chip--solid,
+  .mk-alert--solid,
+  .mk-chat__badge,
+  .mk-chat-message--own .mk-chat-message__bubble,
+  .mk-list-item--selected,
+  .mk-listbox__option--selected,
+  .mk-transfer-list__option--checked,
+  .mk-cascader__option--selected,
+  .mk-time-picker__option--selected,
+  .mk-datetime-picker__option--selected,
+  .mk-month-picker__cell--selected,
+  .mk-mini-date__seg:focus,
+  .mk-event-calendar__pill,
+  .mk-event-calendar__block,
+  .mk-event-calendar__cell--today .mk-event-calendar__day-num,
+  .mk-stepper__step--active .mk-stepper__marker,
+  .mk-timeline-item__dot,
+  .mk-app-switcher__icon,
+  .mk-tour__btn--primary,
+  .mk-log-viewer__follow,
+  .mk-rich-text__tool--active,
+  .mk-query-group__toggle--active,
+  .mk-cta,
+  .mk-block-inserter__plus,
+  .mk-block-inserter__option--active,
+  .mk-columns-settings__count--active,
+  .mk-button-block__pill--active,
+  .mk-image-block__align--active,
+  .mk-heading-block__level--active,
+  .mk-list-block__opt--active {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+  .mk-button--solid:is(:disabled, .mk-button--disabled) {
+    background-color: GrayText !important;
+    color: Canvas !important;
+  }
+  /* The map has no colours here: its numbers are plain text. */
+  .mk-heatmap__value {
+    color: CanvasText;
+  }
+  /* --- Rating: without colour an empty star is an outline ------------------ */
+  .mk-rating__star:not(.mk-rating__star--filled) svg {
+    fill: none !important;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    overflow: visible;
+  }
+
   .mk-calendar__day--in-range {
     forced-color-adjust: none;
     background-color: Highlight !important;

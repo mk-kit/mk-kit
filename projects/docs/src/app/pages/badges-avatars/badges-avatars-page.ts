@@ -279,7 +279,7 @@ import { DocsExample } from '../../shared/docs-example';
             </mk-chip>
           }
         </div>
-        <mk-chip removable tone="neutral" (removed)="removedNote.set('Removed the token')">
+        <mk-chip removable tone="neutral" style="align-self: start" (removed)="removedNote.set('Removed the token')">
           Removable
         </mk-chip>
         @if (removedNote()) {

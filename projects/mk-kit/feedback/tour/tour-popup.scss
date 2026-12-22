@@ -11,6 +11,8 @@
   padding: var(--mk-space-4);
   color: var(--mk-text);
   background: var(--mk-surface);
+  /* in place of the browser's border for [popover] */
+  border: var(--mk-border-width) solid var(--mk-border);
   border-radius: var(--mk-radius-lg);
   box-shadow: var(--mk-shadow-lg);
   font-family: var(--mk-font-sans);

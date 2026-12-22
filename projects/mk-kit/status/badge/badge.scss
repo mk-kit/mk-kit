@@ -63,5 +63,7 @@
   padding: 0;
   border-radius: var(--mk-radius-circle);
 }
+/* A dot has no text to keep readable: the pale fill of `soft` would hide it. */
+:host(.mk-badge--dot.mk-badge--soft) { background-color: var(--_main); }
 :host(.mk-badge--dot.mk-badge--sm) { width: 0.5rem; height: 0.5rem; }
 :host(.mk-badge--dot.mk-badge--lg) { width: 0.75rem; height: 0.75rem; }

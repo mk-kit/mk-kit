@@ -7,6 +7,8 @@
 /* The group owns the frame + focus ring; the input is bare inside it. */
 .mk-submit-input__field {
   flex: 1;
+  /* not the browser's 20 characters: those pushed the button out on phones */
+  width: 100%;
   min-width: 0;
   height: 100%;
   padding-inline: var(--mk-space-3);

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import {
+  MkAvatar,
+  MkBadge,
   MkButton,
   MkButtonToggle,
   MkButtonToggleGroup,
@@ -9,7 +11,10 @@ import {
   MkMenu,
   MkMenuItem,
   MkMenuTrigger,
+  MkProgressBar,
+  MkRating,
   MkSlider,
+  MkSpinner,
   MkSwitch,
   MkTab,
   MkTabs,
@@ -23,6 +28,8 @@ import {
 @Component({
   selector: 'docs-preset-demo',
   imports: [
+    MkAvatar,
+    MkBadge,
     MkButton,
     MkButtonToggle,
     MkButtonToggleGroup,
@@ -32,7 +39,10 @@ import {
     MkMenu,
     MkMenuItem,
     MkMenuTrigger,
+    MkProgressBar,
+    MkRating,
     MkSlider,
+    MkSpinner,
     MkSwitch,
     MkTab,
     MkTabs,
@@ -100,6 +110,17 @@ import {
                 <button mkButton tone="info">Info</button>
               </div>
             </mk-tab>
+            <mk-tab label="Details">
+              <div class="pane__buttons">
+                <mk-avatar name="Ada Lovelace" status="online" size="sm" />
+                <mk-badge tone="success">Active</mk-badge>
+                <mk-badge tone="warning">Pending</mk-badge>
+                <mk-badge tone="danger" variant="solid">3</mk-badge>
+                <mk-spinner size="sm" />
+                <mk-rating ariaLabel="Rate the room" [(value)]="stars" />
+              </div>
+              <mk-progress-bar label="Stars given" [value]="stars() * 20" />
+            </mk-tab>
           </mk-tabs>
         </div>
       </div>
@@ -156,6 +177,7 @@ import {
     }
     .pane {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: start;
       gap: var(--mk-space-4);
       min-width: 0;
@@ -185,6 +207,7 @@ import {
 })
 export class PresetDemo {
   readonly preset = input.required<'glass' | 'emboss'>();
+  protected readonly stars = signal(4);
   protected readonly panel = computed(() => (this.preset() === 'glass' ? 'mk-glass' : 'mk-emboss'));
   protected readonly theme = inject(MkThemeService);
   protected readonly range = signal<unknown>('week');

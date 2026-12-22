@@ -270,3 +270,13 @@
   --mk-chart-7: #e5709c;
   --mk-chart-8: #86a0ff;
 }
+
+/* The durations above outrank the zeros of the base theme: repeat them. */
+@media (prefers-reduced-motion: reduce) {
+  [data-mk-preset=momentum]:not([data-mk-contrast=high]) {
+    --mk-duration-instant: 0ms;
+    --mk-duration-fast: 0ms;
+    --mk-duration-normal: 0ms;
+    --mk-duration-slow: 0ms;
+  }
+}
