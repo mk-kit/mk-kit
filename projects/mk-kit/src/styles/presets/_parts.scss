@@ -3,7 +3,7 @@
 
 /* Text fields and everything that looks like one. */
 $fields: '.mk-input:not(.mk-input--grouped), .mk-input-group, .mk-select__trigger, .mk-multi-select__control, .mk-autocomplete__input, .mk-number-input, .mk-tag-input__field';
-$more-fields: '.mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex';
+$more-fields: '.mk-date-picker__field, .mk-date-range-picker__field, .mk-datetime-picker__field, .mk-time-picker__field, .mk-week-picker__field, .mk-month-picker__trigger, .mk-cascader__trigger, .mk-iban-input__field, .mk-currency-input, .mk-card-number-input, .mk-password-input__field, .mk-phone-input, .mk-postal-code-input__field, .mk-tax-id-input__field, .mk-otp__cell, .mk-color-picker__hex, .mk-tree-select__trigger, .mk-mini-date';
 /* In-flow components with a surface of their own. */
 $tiles: '.mk-accordion, .mk-alert, .mk-block-editor, .mk-block-renderer, .mk-chat, .mk-chat-message, .mk-form-error-summary, .mk-image-cropper, .mk-media-gallery, .mk-mini-date, .mk-toolbar--bordered, .mk-file-upload, .mk-image, .mk-inline-edit, .mk-kanban, .mk-listbox, .mk-markdown, .mk-numeric-keypad, .mk-org-chart, .mk-phone-input, .mk-profile-card, .mk-progress-bar, .mk-prompt-box, .mk-query-group, .mk-repeater, .mk-rich-text, .mk-signature-pad, .mk-stat-card, .mk-stepper, .mk-transfer-list';
 /* Code keeps most of its fill: its colours are tuned for it. */
@@ -17,3 +17,86 @@ $small-panels: '.mk-menu__panel, .mk-popover__panel, .mk-hovercard__panel, .mk-t
 $large-panels: '.mk-dialog-panel, .mk-bottom-sheet-panel, .mk-drawer__panel, .mk-cmdk__panel, .mk-on-screen-keyboard__panel, .mk-app-shell--mobile .mk-app-shell__sidebar';
 /* A solid strip or widget inside a panel would hide the glass. */
 $clear: '.mk-dialog__header, .mk-dialog__footer, .mk-bottom-sheet__header, .mk-bottom-sheet__footer, .mk-drawer__header, .mk-drawer__footer, .mk-calendar';
+
+/* Labels: they say something and are not pressed. */
+$labels-soft: '.mk-badge--soft:not(.mk-badge--dot), .mk-tag--soft, .mk-chip--soft:not(.mk-chip--selectable), .mk-nav-item__badge, .mk-kanban__column-count, .mk-transfer-list__count, .mk-table__group-count';
+$labels-solid: '.mk-badge--solid:not(.mk-badge--dot), .mk-tag--solid, .mk-chip--solid:not(.mk-chip--selectable), .mk-chat__badge';
+
+/* Entries of the lists that open under a field. */
+$options: '.mk-select__option, .mk-multi-select__option, .mk-autocomplete__option, .mk-cascader__option, .mk-time-picker__option, .mk-datetime-picker__option, .mk-phone-input__option, .mk-mention__option, .mk-listbox__option, .mk-transfer-list__option';
+$options-chosen: '.mk-select__option--selected, .mk-cascader__option--path, .mk-time-picker__option--selected, .mk-datetime-picker__option--selected, .mk-phone-input__option--selected';
+
+/* Square buttons that turn a page of the calendar. */
+$cal-nav: '.mk-calendar__nav, .mk-month-picker__nav';
+
+/* Panels that a trigger opens, and the ones that arrive on their own. */
+$opening: '.mk-menu__panel:not(.mk-menu__panel--submenu), .mk-popover__panel, .mk-hovercard__panel, .mk-app-switcher__panel, .mk-notification-center__panel, .mk-select__list, .mk-multi-select__list, .mk-autocomplete__list, .mk-mention__list, .mk-time-picker__list, .mk-cascader__panel, .mk-tree-select__panel, .mk-phone-input__panel, .mk-date-picker__panel, .mk-date-range-picker__panel, .mk-datetime-picker__panel, .mk-month-picker__panel, .mk-week-picker__panel, .mk-block-inserter__panel';
+$arriving: '.mk-toast, .mk-snackbar, .mk-tour__popup';
+
+/// Which way a panel grows: away from what opened it.
+@mixin grows {
+  transform-origin: top;
+  &[data-placement^='top'] {
+    transform-origin: bottom;
+  }
+  &[data-placement^='left'],
+  &[data-placement^='right'] {
+    transform-origin: center;
+  }
+}
+
+/// The days between two dates are one strip under the row, not a fill per
+/// button: the ends run under the first and the last day, and every row closes
+/// round. The content block paints it.
+@mixin day-range($p, $plain) {
+  /* A first day alone has no strip yet. */
+  $cell: '#{$p} .mk-calendar--range#{$plain} .mk-calendar__grid:has(.mk-calendar__day--in-range, .mk-calendar__day--range-end:not(.mk-calendar__day--range-start)) .mk-calendar__cell';
+  #{$p} .mk-calendar--range#{$plain} .mk-calendar__grid {
+    isolation: isolate;
+  }
+  #{$cell} {
+    position: relative;
+    &:where(:has(.mk-calendar__day--in-range, .mk-calendar__day--range-start, .mk-calendar__day--range-end))::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 3px 0;
+      @content;
+    }
+    &:has(.mk-calendar__day--range-start)::before {
+      inset-inline-start: 50%;
+    }
+    &:has(.mk-calendar__day--range-end)::before {
+      inset-inline-end: 50%;
+    }
+    &:is(:first-child, :has(.mk-calendar__day--range-start))::before {
+      border-start-start-radius: var(--mk-radius-pill);
+      border-end-start-radius: var(--mk-radius-pill);
+    }
+    &:is(:last-child, :has(.mk-calendar__day--range-end))::before {
+      border-start-end-radius: var(--mk-radius-pill);
+      border-end-end-radius: var(--mk-radius-pill);
+    }
+  }
+  #{$cell} .mk-calendar__day--in-range:not(:hover) {
+    background-color: transparent;
+  }
+}
+
+/// One focus for every field: the ring hugs the inside of the edge, so it is
+/// never clipped and two neighbours look alike. (The base draws it inside for
+/// text fields and outside for pickers.)
+@mixin field-focus($p, $plain) {
+  #{$p} :is(#{$fields}, #{$more-fields})#{$plain}:is(:focus-within, :focus-visible) {
+    outline-offset: -2px;
+  }
+}
+
+/// Tracks that hold a few pieces end where the pieces end, even as a stretched
+/// grid item. Zero specificity: any width of yours wins.
+@mixin hugs($p) {
+  :where(#{$p} :is(.mk-rating, .mk-tabs--pill .mk-tabs__list)) {
+    width: fit-content;
+    max-width: 100%;
+  }
+}

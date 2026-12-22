@@ -102,13 +102,16 @@
 
 /* Grid --------------------------------------------------------------------- */
 .mk-calendar__grid {
+  /* Seven cells wide, less where the container is narrower. */
+  width: calc(7 * (var(--_cell-size) + 2px));
+  max-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
 }
 
 .mk-calendar__weekday {
-  width: var(--_cell-size);
+  width: calc(100% / 7);
   padding: 0 0 var(--mk-space-2);
   font-size: var(--mk-font-size-xs);
   font-weight: var(--mk-font-weight-semibold);
@@ -131,7 +134,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  width: var(--_cell-size);
+  width: min(100%, var(--_cell-size));
   height: var(--_cell-size);
   font-family: inherit;
   font-size: var(--mk-font-size-sm);

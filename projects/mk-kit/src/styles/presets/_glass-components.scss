@@ -1,0 +1,406 @@
+// Glass preset, part three: the small, everyday pieces. Badges, tags, avatars,
+// stars, days, options, meters, loaders and messages. A partial of `glass.scss`.
+//
+// The roles, so that a new component knows where it belongs:
+//   bead   a label. A drop of tinted glass with a rim, never a shadow under it:
+//          it is not a button.
+//   drop   a coloured mark (a dot, a star, a chosen day): it holds light.
+//   tube   a meter: a recessed track, and liquid in it.
+// The fills keep the tokens' colours, so a label has the contrast of its tokens.
+//
+// Everything that moves is in one `prefers-reduced-motion: no-preference` block.
+
+@use 'glass-controls' as c;
+@use 'parts' as *;
+
+/// A coloured mark with light in it and a faint glow around.
+@mixin drop($tone, $glow: 3px) {
+  background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.75), transparent 46%);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    0 0 0 $glow color-mix(in srgb, #{$tone} 20%, transparent);
+}
+
+@mixin components($p, $plain) {
+  /* --- Labels: beads ------------------------------------------------------ */
+  #{$p} :is(#{$labels-soft})#{$plain} {
+    background-image: var(--mk-glass-bead);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--_main, var(--mk-primary)) 20%, transparent),
+      var(--mk-glass-bead-rim);
+  }
+  #{$p} :is(#{$labels-solid})#{$plain} {
+    background-image: var(--mk-glass-gel);
+    box-shadow: var(--mk-glass-gel-rim);
+  }
+  #{$p} :is(.mk-badge--outline:not(.mk-badge--dot), .mk-tag--outline, .mk-chip--outline:not(.mk-chip--selectable))#{$plain} {
+    box-shadow: var(--mk-glass-bead-rim);
+  }
+  /* A tag is a label, its cousin the button is a capsule: keep them apart. */
+  #{$p} .mk-tag#{$plain} {
+    border-radius: 8px;
+  }
+  #{$p} .mk-badge--dot:not(.mk-badge--outline)#{$plain} {
+    @include drop(var(--_main));
+  }
+  /* The ring in the colour of the sheet cuts it out of what it sits on. */
+  #{$p} .mk-badge-overlay#{$plain} {
+    background-image: var(--mk-glass-gel);
+    box-shadow: var(--mk-glass-gel-rim), 0 0 0 var(--mk-border-width-strong) var(--mk-surface);
+  }
+  #{$p} .mk-badge-overlay--dot#{$plain} {
+    background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.75), transparent 46%);
+  }
+
+  /* --- Avatars ------------------------------------------------------------ */
+  #{$p} .mk-avatar:not(.mk-avatar-group > *)#{$plain} {
+    box-shadow: inset 0 0 0 1px var(--mk-glass-divider), var(--mk-glass-bead-rim);
+  }
+  #{$p} :is(.mk-avatar, .mk-avatar-group__overflow)#{$plain} {
+    background-image: var(--mk-glass-bead);
+  }
+  #{$p} .mk-avatar__status#{$plain} {
+    background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.75), transparent 46%);
+  }
+
+  /* --- Rating: hollow stars that fill with light ---------------------------- */
+  /* The outline carries the contrast (3:1), so the fill is free to shine. */
+  #{$p} .mk-rating__star#{$plain} svg {
+    overflow: visible;
+    fill: var(--mk-glass-well);
+    stroke: var(--mk-glass-edge);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  #{$p} .mk-rating:not(.mk-rating--invalid)#{$plain} .mk-rating__star--filled svg {
+    fill: var(--mk-glass-star);
+    stroke: currentColor;
+    filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--mk-glass-star) 55%, transparent));
+  }
+  #{$p} .mk-rating--invalid#{$plain} .mk-rating__star svg {
+    stroke: currentColor;
+  }
+  #{$p} .mk-rating--invalid#{$plain} .mk-rating__star--filled svg {
+    fill: currentColor;
+  }
+
+  /* --- Calendar and pickers -------------------------------------------------- */
+  #{$p} .mk-calendar#{$plain} {
+    border-radius: var(--mk-radius-xl);
+  }
+  /* In a panel the panel has the edge. */
+  #{$p} :is(#{$opening}, #{$large-panels})#{$plain} .mk-calendar {
+    border-color: transparent;
+    border-radius: inherit;
+  }
+  #{$p} :is(#{$cal-nav})#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+    &:hover {
+      box-shadow: var(--mk-glass-control-rim);
+    }
+  }
+  /* a circle, or a capsule where the cells are narrow */
+  #{$p} .mk-calendar__day#{$plain} {
+    border-radius: var(--mk-radius-pill);
+  }
+  #{$p} .mk-calendar__day:hover:not(.mk-calendar__day--disabled, .mk-calendar__day--selected, .mk-calendar__day--range-start, .mk-calendar__day--range-end)#{$plain} {
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  /* Today: a ring as well as the dot, it is what people look for first. */
+  #{$p} .mk-calendar__day--today:not(.mk-calendar__day--selected, .mk-calendar__day--range-start, .mk-calendar__day--range-end)#{$plain} {
+    border-color: color-mix(in srgb, var(--mk-primary) 45%, transparent);
+  }
+  #{$p} :is(.mk-calendar__day--range-start, .mk-calendar__day--range-end, .mk-month-picker__cell--selected)#{$plain} {
+    @include c.gel(var(--mk-primary));
+  }
+  #{$p} .mk-month-picker__cell#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+  }
+  #{$p} :is(.mk-event-calendar__pill, .mk-event-calendar__block)#{$plain} {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 30%);
+    box-shadow: var(--mk-glass-gel-rim);
+  }
+  @include day-range($p, $plain) {
+    background-color: color-mix(in srgb, var(--mk-primary) 15%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* --- Entries of a list -------------------------------------------------------- */
+  /* Concentric with the panel: its radius minus its padding. */
+  #{$p} :is(#{$options})#{$plain} {
+    border-radius: calc(var(--mk-radius-md) - var(--mk-space-1));
+  }
+  #{$p} :is(#{$options-chosen})#{$plain} {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--mk-primary) 9%, transparent),
+      color-mix(in srgb, var(--mk-primary) 9%, transparent)
+    );
+  }
+  #{$p} :is(.mk-multi-select__check, .mk-listbox__box, .mk-transfer-list__check)#{$plain} {
+    --mk-border-strong: var(--mk-glass-edge);
+    --mk-border: var(--mk-glass-edge);
+    border-radius: 34%;
+  }
+  #{$p} :is(.mk-multi-select__option--selected .mk-multi-select__check, .mk-listbox__option--selected .mk-listbox__box, .mk-transfer-list__option--checked .mk-transfer-list__check)#{$plain} {
+    background-image: var(--mk-glass-gel);
+    box-shadow: var(--mk-glass-gel-rim);
+  }
+
+  /* --- Meters: liquid in a tube --------------------------------------------------- */
+  #{$p} :is(.mk-progress-bar__track, .mk-file-upload__progress, .mk-password-input__segment)#{$plain} {
+    box-shadow: var(--mk-glass-well-rim);
+  }
+  #{$p} .mk-progress-bar__track#{$plain} {
+    background-color: var(--mk-glass-well);
+  }
+  #{$p} :is(.mk-progress-bar__fill, .mk-file-upload__bar, .mk-loading-bar__fill)#{$plain} {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 60%);
+  }
+  #{$p} .mk-loading-bar__fill#{$plain} {
+    box-shadow: 0 0 10px color-mix(in srgb, var(--mk-primary) 65%, transparent);
+  }
+  #{$p} .mk-progress-ring__track#{$plain} {
+    stroke: var(--mk-glass-well);
+  }
+  #{$p} .mk-progress-ring#{$plain} .mk-progress-ring__svg {
+    overflow: visible;
+    filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--_ring) 45%, transparent));
+  }
+
+  /* --- Loaders ---------------------------------------------------------------------- */
+  /* A comet: a ring of light with a tail. */
+  #{$p} .mk-spinner__circle#{$plain} {
+    border: 0;
+    opacity: 1;
+    background: conic-gradient(from 20deg, transparent 8%, currentColor 96%, transparent);
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--_thickness) - 0.5px),
+      #000 calc(100% - var(--_thickness))
+    );
+  }
+  #{$p} :is(.mk-skeleton--rect, .mk-skeleton--circle, .mk-skeleton__line)#{$plain} {
+    background-color: var(--mk-glass-well);
+    box-shadow: inset 0 1px 0 var(--mk-glass-divider);
+    &::after {
+      background-image: linear-gradient(90deg, transparent, var(--mk-glass-shine) 50%, transparent);
+    }
+  }
+
+  /* --- Messages ----------------------------------------------------------------------- */
+  #{$p} :is(.mk-alert, .mk-banner__box, .mk-form-error-summary)#{$plain} {
+    box-shadow: var(--mk-glass-bead-rim);
+  }
+  #{$p} .mk-alert--solid#{$plain} {
+    @include c.gel;
+  }
+
+  /* --- Steps and places ------------------------------------------------------------------ */
+  #{$p} .mk-stepper__marker#{$plain} {
+    box-shadow: var(--mk-glass-bead-rim);
+  }
+  #{$p} .mk-stepper__step--active:not(.mk-stepper__step--error)#{$plain} .mk-stepper__marker {
+    @include c.gel(var(--mk-primary));
+  }
+  #{$p} .mk-tree__item--selected#{$plain} {
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  #{$p} .mk-timeline-item__dot:not(.mk-timeline-item--icon *)#{$plain} {
+    background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.75), transparent 46%);
+  }
+  #{$p} :is(.mk-color-picker__swatch, .mk-color-picker__preset)#{$plain} {
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.4), transparent 45%);
+  }
+  #{$p} .mk-carousel__dot--active#{$plain} {
+    box-shadow: var(--mk-glass-gel-rim);
+  }
+
+  #{$p} .mk-list-item--selected#{$plain} {
+    border-radius: var(--mk-radius-md);
+    box-shadow: var(--mk-glass-control-rim);
+  }
+  #{$p} .mk-color-picker__preset#{$plain}:not(.mk-color-picker__preset--active) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-text) 28%, transparent);
+  }
+
+  /* --- Switches inside other components: a well and a lens ---------------------------------- */
+  #{$p} :is(.mk-query-group__combinator, .mk-heading-block__levels, .mk-list-block__opts)#{$plain} {
+    padding: 2px;
+    border-color: transparent;
+    border-radius: var(--mk-glass-control-radius);
+    @include c.well;
+  }
+  #{$p} :is(.mk-query-group__toggle, .mk-heading-block__level, .mk-list-block__opt)#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+  }
+  #{$p} :is(.mk-query-group__toggle--active, .mk-heading-block__level--active, .mk-list-block__opt--active)#{$plain} {
+    @include c.gel(var(--mk-primary));
+  }
+
+  /* --- Keys, and the buttons of a tour -------------------------------------------------------- */
+  #{$p} :is(.mk-numeric-keypad__key, .mk-on-screen-keyboard__key, .mk-prompt-box__suggestion)#{$plain} {
+    background-image: var(--mk-glass-bead);
+    border-color: var(--mk-glass-field-edge);
+    box-shadow: var(--mk-glass-control-rim);
+    &:active:not(:disabled) {
+      box-shadow: var(--mk-glass-well-rim);
+    }
+  }
+  #{$p} .mk-tour__btn#{$plain} {
+    border-radius: var(--mk-glass-control-radius);
+  }
+  #{$p} .mk-tour__btn--primary#{$plain} {
+    @include c.gel(var(--mk-primary));
+  }
+
+  /* --- Chat ------------------------------------------------------------------------------------- */
+  #{$p} .mk-chat-message__bubble#{$plain} {
+    box-shadow: var(--mk-glass-bead-rim), 0 1px 3px color-mix(in srgb, var(--mk-text) 14%, transparent);
+  }
+  #{$p} .mk-chat-message:not(.mk-chat-message--own)#{$plain} .mk-chat-message__bubble {
+    background-color: var(--mk-surface);
+  }
+  @include hugs($p);
+
+  /* --- Your own clickable sheet ------------------------------------------------------------ */
+  #{$p} .mk-pressable#{$plain} {
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        box-shadow: var(--mk-glass-rim), var(--mk-shadow-md);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* A value that changes settles with a spring. No entrance on page load:
+       these are transitions, so only a change moves them. */
+    #{$p} .mk-rating__star#{$plain} svg {
+      scale: 0.88;
+      transition:
+        scale var(--mk-duration-slow) var(--mk-glass-spring),
+        fill var(--mk-duration-fast) var(--mk-ease-standard);
+    }
+    #{$p} .mk-rating__star--filled#{$plain} svg {
+      scale: 1;
+    }
+    /* one after another, as a wave */
+    @for $i from 2 through 5 {
+      #{$p} .mk-rating__star--filled:nth-child(#{$i})#{$plain} svg {
+        transition-delay: #{($i - 1) * 28ms};
+      }
+    }
+    #{$p} .mk-rating__star:active:not(:disabled)#{$plain} {
+      transform: scale(0.86);
+    }
+
+    #{$p} :is(.mk-calendar__day, .mk-month-picker__cell)#{$plain} {
+      transition:
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        color var(--mk-duration-fast) var(--mk-ease-standard),
+        box-shadow var(--mk-duration-fast) var(--mk-ease-standard),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+      &:active:not(:disabled, .mk-calendar__day--disabled) {
+        scale: 0.86;
+        transition-duration: var(--mk-duration-instant);
+      }
+    }
+    #{$p} :is(#{$cal-nav}, .mk-number-input__btn, .mk-chip__remove)#{$plain} {
+      transition:
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        color var(--mk-duration-fast) var(--mk-ease-standard),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+      &:active:not(:disabled) {
+        scale: 0.84;
+      }
+    }
+    /* A month that was turned to condenses. */
+    #{$p} .mk-calendar__cell#{$plain} .mk-calendar__day-num {
+      animation: mk-glass-condense var(--mk-duration-normal) var(--mk-ease-emphasized) backwards;
+    }
+
+    #{$p} :is(#{$options})#{$plain} {
+      transition:
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+      &:active:not([aria-disabled='true']) {
+        scale: 0.98;
+      }
+    }
+    #{$p} :is(.mk-multi-select__check, .mk-listbox__box, .mk-transfer-list__check)#{$plain} {
+      transition:
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        border-color var(--mk-duration-fast) var(--mk-ease-standard),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+    }
+    #{$p} :is(#{$options}):active#{$plain} :is(.mk-multi-select__check, .mk-listbox__box, .mk-transfer-list__check) {
+      scale: 0.8;
+    }
+
+    #{$p} .mk-otp__cell#{$plain} {
+      transition:
+        border-color var(--mk-duration-fast) var(--mk-ease-standard),
+        box-shadow var(--mk-duration-normal) var(--mk-ease-emphasized),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+      &:focus {
+        scale: 1.06;
+      }
+    }
+    #{$p} .mk-progress-bar:not(.mk-progress-bar--indeterminate)#{$plain} .mk-progress-bar__fill {
+      transition-duration: var(--mk-duration-slow);
+      transition-timing-function: var(--mk-ease-emphasized);
+    }
+    #{$p} .mk-stepper__marker#{$plain} {
+      transition:
+        background-color var(--mk-duration-fast) var(--mk-ease-standard),
+        color var(--mk-duration-fast) var(--mk-ease-standard),
+        scale var(--mk-duration-slow) var(--mk-glass-spring);
+    }
+    #{$p} .mk-stepper__step--active#{$plain} .mk-stepper__marker {
+      scale: 1.08;
+    }
+    #{$p} .mk-tooltip#{$plain} {
+      transform: scale(0.86);
+      transition:
+        opacity var(--mk-duration-fast) var(--mk-ease-out),
+        transform var(--mk-duration-normal) var(--mk-glass-spring);
+      &.mk-tooltip--visible {
+        transform: scale(1);
+      }
+    }
+    #{$p} .mk-badge-overlay#{$plain} {
+      animation: mk-glass-pop var(--mk-duration-slow) var(--mk-glass-spring) backwards;
+    }
+
+    /* Panels grow out of what opened them; messages rise. */
+    #{$p} :is(#{$opening})#{$plain} {
+      @include grows;
+      animation: mk-glass-in var(--mk-duration-normal) var(--mk-glass-spring);
+    }
+    #{$p} :is(#{$arriving})#{$plain} {
+      animation: mk-glass-in var(--mk-duration-slow) var(--mk-glass-spring);
+    }
+
+    #{$p} .mk-pressable#{$plain} {
+      transition:
+        box-shadow var(--mk-duration-normal) var(--mk-ease-standard),
+        scale var(--mk-duration-normal) var(--mk-glass-spring);
+      &:active:not(:disabled, [aria-disabled='true']) {
+        scale: 0.98;
+      }
+    }
+  }
+}
+
+@mixin keyframes {
+  @keyframes mk-glass-condense {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+  @keyframes mk-glass-pop {
+    from {
+      scale: 0;
+    }
+  }
+}

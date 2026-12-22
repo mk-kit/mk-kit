@@ -83,7 +83,7 @@
 }
 
 /* "+N" overflow scrim on the last visible tile. The scrim token is dark in
-   both themes, so pair it with the always-light primary-contrast text. */
+   both themes, so the text is white: primary-contrast is dark in some. */
 .mk-gallery__more {
   position: absolute;
   inset: 0;
@@ -92,7 +92,7 @@
   justify-content: center;
   border-radius: var(--_radius);
   background-color: var(--mk-overlay-scrim);
-  color: var(--mk-primary-contrast);
+  color: white;
   font-size: var(--mk-font-size-xl);
   font-weight: var(--mk-font-weight-semibold);
   pointer-events: none;

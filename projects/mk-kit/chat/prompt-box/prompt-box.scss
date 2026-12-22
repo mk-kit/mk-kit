@@ -15,7 +15,7 @@
 .mk-prompt-box__suggestion {
   padding: var(--mk-space-1) var(--mk-space-3);
   border: var(--mk-border-width) solid var(--mk-border);
-  border-radius: var(--mk-radius-full, 999px);
+  border-radius: var(--mk-radius-pill);
   background: var(--mk-surface);
   color: var(--mk-text);
   font: inherit;

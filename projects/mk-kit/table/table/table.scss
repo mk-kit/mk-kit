@@ -151,7 +151,7 @@
 :host .mk-table__body .mk-table__row--selected .mk-table__td,
 :host(.mk-table--zebra) .mk-table__body .mk-table__row--selected:nth-child(even) .mk-table__td,
 :host(.mk-table--zebra) .mk-table__body .mk-table__row--selected.mk-table__row--even .mk-table__td,
-:host(.mk-table--hover) .mk-table__body .mk-table__row--selected:hover .mk-table__td {
+:host(.mk-table--hover) .mk-table__body .mk-table__row.mk-table__row--selected:hover .mk-table__td {
   background-color: var(--mk-selected-bg);
   color: var(--mk-selected-text);
 }
@@ -514,7 +514,7 @@
 }
 .mk-table__group-count {
   padding: 0 var(--mk-space-2);
-  border-radius: var(--mk-radius-full);
+  border-radius: var(--mk-radius-pill);
   background-color: var(--mk-surface-3);
   color: var(--mk-text-muted);
   font-size: var(--mk-font-size-sm);

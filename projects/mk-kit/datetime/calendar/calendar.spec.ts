@@ -130,6 +130,33 @@ describe('MkCalendar range-mode aria-selected', () => {
     expect(selectedDayNums(el)).toEqual([]);
   });
 
+  /** Day numbers carrying a `mk-calendar__day--<name>` class, this month's only. */
+  const painted = (el: HTMLElement, name: string) =>
+    Array.from(el.querySelectorAll(`.mk-calendar__day--${name}:not(.mk-calendar__day--outside)`)).map((d) =>
+      Number(d.textContent!.trim()),
+    );
+  const hover = (el: HTMLElement, d: number) =>
+    Array.from(el.querySelectorAll('.mk-calendar__day:not(.mk-calendar__day--outside)'))
+      .find((b) => Number(b.textContent!.trim()) === d)!
+      .dispatchEvent(new MouseEvent('mouseenter'));
+
+  it('previews an earlier day as the start, as a click would make it', () => {
+    const { fixture, el } = render(day(12), null);
+    hover(el, 9);
+    fixture.detectChanges();
+    expect(painted(el, 'range-start')).toEqual([9]);
+    expect(painted(el, 'range-end')).toEqual([12]);
+    expect(painted(el, 'in-range')).toEqual([10, 11]);
+  });
+
+  it('does not paint the hovered day as an end before a first day is picked', () => {
+    const { fixture, el } = render(null, null);
+    hover(el, 9);
+    fixture.detectChanges();
+    expect(painted(el, 'range-start')).toEqual([]);
+    expect(painted(el, 'range-end')).toEqual([]);
+  });
+
   it('hover preview stays visual-only (no aria-selected churn)', () => {
     const { fixture, el } = render(day(10), null);
     // Hover a later day: the CSS preview may extend, but the accessibility

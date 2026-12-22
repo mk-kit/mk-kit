@@ -460,6 +460,9 @@
   }
 
   /* --- Checkbox and radio ------------------------------------------------ */
+  #{$p} :is(.mk-checkbox__box, .mk-radio__control)#{$plain} {
+    --mk-border-strong: var(--mk-glass-edge);
+  }
   #{$p} .mk-checkbox__box#{$plain} {
     border-radius: 34%;
     transition:
@@ -488,6 +491,8 @@
       scale var(--mk-duration-normal) var(--mk-glass-spring);
   }
   #{$p} .mk-radio__dot#{$plain} {
+    background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.65), transparent 50%);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--_main) 22%, transparent);
     @include motion(transform);
   }
 
@@ -535,14 +540,18 @@
   }
 
   /* --- Fields: the content stays solid, the focus blooms ------------------ */
-  #{$p} :is(#{$fields})#{$plain} {
+  #{$p} :is(#{$fields}, #{$more-fields})#{$plain} {
     transition:
       border-color var(--mk-duration-fast) var(--mk-ease-standard),
       box-shadow var(--mk-duration-normal) var(--mk-ease-emphasized);
-    &:focus-within {
+    --mk-border: var(--mk-glass-field-edge);
+    --mk-border-strong: var(--mk-glass-edge);
+    &:is(:focus-within, :focus-visible) {
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-focus-ring) 20%, transparent);
     }
   }
+
+  @include field-focus($p, $plain);
 
   /* On a pane a field is a recess in the glass, not a sheet laid on it. */
   #{$p} .mk-glass#{$plain} {
@@ -618,18 +627,7 @@
     backdrop-filter: blur(12px) saturate(var(--mk-glass-saturate));
   }
 
-  /* --- Panels grow out of what opened them -------------------------------- */
-  #{$p} :is(.mk-menu__panel:not(.mk-menu__panel--submenu), .mk-popover__panel, .mk-hovercard__panel, .mk-app-switcher__panel, .mk-notification-center__panel, .mk-select__list)#{$plain} {
-    transform-origin: top;
-    animation: mk-glass-in var(--mk-duration-normal) var(--mk-glass-spring);
-    &[data-placement^='top'] {
-      transform-origin: bottom;
-    }
-    &[data-placement^='left'],
-    &[data-placement^='right'] {
-      transform-origin: center;
-    }
-  }
+  /* The panels that a trigger opens are in `_glass-components.scss`. */
   #{$p} .mk-dialog-panel#{$plain} {
     animation: mk-glass-in var(--mk-duration-slow) var(--mk-glass-spring);
   }
@@ -655,14 +653,9 @@
         .mk-radio__dot,
         .mk-chip,
         .mk-pagination__btn,
-        .mk-menu__panel,
-        .mk-popover__panel,
-        .mk-hovercard__panel,
-        .mk-app-switcher__panel,
-        .mk-notification-center__panel,
-        .mk-select__list,
         .mk-dialog-panel,
-        #{$fields}
+        #{$fields},
+        #{$more-fields}
       ) {
       &,
       &::before,

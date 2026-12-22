@@ -135,6 +135,8 @@ export class MkAnchoredPanel implements AfterViewInit, OnDestroy {
         this.position(wasTrack);
       }) ?? null;
   }
+  /** The anchor's horizontal place the current `left` was computed for. */
+  private placedFor: { left: number; width: number } | null = null;
   private readonly onScroll = () => this.reposition(true);
   private readonly onResize = () => this.reposition(false);
   private readonly onDocPointerdown = (e: Event) => {
@@ -311,8 +313,15 @@ export class MkAnchoredPanel implements AfterViewInit, OnDestroy {
         rtl: this.isAnchorRtl(),
       },
     );
+    // Scrolling the page down does not move the anchor sideways, so the panel
+    // keeps the horizontal place it was clamped to. Following the anchor
+    // unclamped here pushed a wide panel off a phone's edge on the first scroll.
+    const beside = /^(left|right)/.test(pos.placement);
+    if (!track || beside || layoutAnchor.left !== this.placedFor?.left || layoutAnchor.width !== this.placedFor.width) {
+      el.style.left = `${pos.left + ox}px`;
+      this.placedFor = { left: layoutAnchor.left, width: layoutAnchor.width };
+    }
     el.style.top = `${pos.top + oy}px`;
-    el.style.left = `${pos.left + ox}px`;
     el.setAttribute('data-placement', pos.placement);
   }
 

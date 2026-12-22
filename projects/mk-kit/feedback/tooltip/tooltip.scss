@@ -2,6 +2,8 @@
   position: fixed;
   z-index: var(--mk-z-tooltip);
   max-width: 16rem;
+  /* the browser gives every [popover] a border */
+  border: 0;
   padding: var(--mk-space-1) var(--mk-space-2);
   background-color: var(--mk-surface-inverse);
   color: var(--mk-text-inverse);

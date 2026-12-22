@@ -213,6 +213,8 @@ describe('MkAnchoredPanel (directive lifecycle)', () => {
     await fixture.whenStable();
 
     const trigger = fixture.nativeElement.querySelector('button');
+    // Let the first, deferred placement run before the anchor moves.
+    await new Promise((r) => setTimeout(r, 50));
     // On-screen anchor near the left edge; a clamped reposition would pull the
     // panel to x >= gap, a tracking one must honour the anchor exactly.
     trigger.getBoundingClientRect = () =>
@@ -227,6 +229,37 @@ describe('MkAnchoredPanel (directive lifecycle)', () => {
     expect(fixture.componentInstance.dismissed()).toBe(0);
 
     fixture.destroy();
+  });
+
+  it('keeps a clamped panel on screen while the page scrolls vertically', async () => {
+    const vv = Object.assign(new EventTarget(), { width: 390, height: 800, offsetLeft: 0, offsetTop: 0 });
+    Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true });
+    try {
+      const fixture = TestBed.createComponent(AnchoredHost);
+      fixture.detectChanges();
+      fixture.componentInstance.open.set(true);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const trigger = fixture.nativeElement.querySelector('button');
+      const panel = document.querySelector('.panel') as HTMLElement;
+      const box = (top: number, left: number, width: number, height: number) =>
+        ({ top, left, width, height, right: left + width, bottom: top + height }) as DOMRect;
+      panel.getBoundingClientRect = () => box(0, 0, 330, 200);
+      trigger.getBoundingClientRect = () => box(100, 65, 260, 40);
+      vv.dispatchEvent(new Event('resize'));
+      await new Promise((r) => setTimeout(r, 50));
+      expect(panel.style.left).toBe('56px'); // 390 - 330 - 4
+
+      trigger.getBoundingClientRect = () => box(80, 65, 260, 40);
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise((r) => setTimeout(r, 50));
+      expect(panel.style.left).toBe('56px');
+      expect(panel.style.top).toBe('124px');
+      fixture.destroy();
+    } finally {
+      delete (window as any).visualViewport;
+    }
   });
 
   it('dismisses when the anchor scrolls fully out of the viewport', async () => {

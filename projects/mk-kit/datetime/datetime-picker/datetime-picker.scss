@@ -133,6 +133,9 @@
 .mk-datetime-picker__panel {
   display: flex;
   align-items: stretch;
+  /* the browser pads every [popover]: that showed as a second frame */
+  padding: 0;
+  max-width: calc(100vw - 2 * var(--mk-space-2));
   background-color: var(--mk-surface);
   border: var(--mk-border-width) solid var(--mk-border);
   border-radius: var(--mk-radius-lg);
@@ -175,6 +178,13 @@
   padding: var(--mk-space-2) var(--mk-space-3);
   color: var(--mk-text-subtle);
   font-size: var(--mk-font-size-sm);
+}
+
+/* The panel is the surface; the calendar in it has no frame of its own. */
+.mk-datetime-picker__panel mk-calendar {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Narrow viewports: stack the time list under the calendar. */

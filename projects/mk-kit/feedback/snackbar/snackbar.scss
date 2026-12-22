@@ -44,7 +44,8 @@
   background: transparent;
   border: none;
   border-radius: var(--mk-radius-sm);
-  color: color-mix(in srgb, var(--mk-primary) 65%, white);
+  /* towards the ink of the bar, which is light on dark or dark on light */
+  color: color-mix(in srgb, var(--mk-primary) 55%, var(--mk-text-inverse));
   font-family: inherit;
   font-size: var(--mk-font-size-sm);
   font-weight: var(--mk-font-weight-semibold);
@@ -54,7 +55,7 @@
   transition: background-color var(--mk-duration-fast) var(--mk-ease-standard);
 }
 .mk-snackbar__action:hover {
-  background-color: color-mix(in srgb, transparent 88%, white);
+  background-color: color-mix(in srgb, transparent 88%, currentColor);
 }
 .mk-snackbar__action:focus-visible {
   @include mk.focus-ring;
@@ -78,7 +79,7 @@
 }
 .mk-snackbar__close:hover {
   opacity: 1;
-  background-color: color-mix(in srgb, transparent 85%, white);
+  background-color: color-mix(in srgb, transparent 85%, currentColor);
 }
 .mk-snackbar__close:focus-visible {
   @include mk.focus-ring;

@@ -283,23 +283,32 @@ export class MkCalendar implements ControlValueAccessor, Validator {
     return this.rangeEnd() ?? this.hoveredDate();
   }
 
-  protected isRangeStart(d: Date): boolean {
+  /**
+   * The range as it is painted, ends in order: hovering a day before the
+   * picked one previews it as the start, which is what a click would make it.
+   * Until a first day is picked there is nothing to preview.
+   */
+  private readonly paintedRange = computed<{ lo: Date | null; hi: Date | null }>(() => {
     const s = this.rangeStart();
-    return this.rangeMode() && !!s && isSameDay(d, s);
+    if (!this.rangeMode() || !s) return { lo: null, hi: this.rangeMode() ? this.rangeEnd() : null };
+    const end = this.previewEnd();
+    if (!end) return { lo: s, hi: null };
+    return isBefore(startOfDay(end), startOfDay(s)) ? { lo: end, hi: s } : { lo: s, hi: end };
+  });
+
+  protected isRangeStart(d: Date): boolean {
+    const { lo } = this.paintedRange();
+    return !!lo && isSameDay(d, lo);
   }
 
   protected isRangeEnd(d: Date): boolean {
-    if (!this.rangeMode()) return false;
-    const end = this.previewEnd();
-    return !!end && isSameDay(d, end);
+    const { hi } = this.paintedRange();
+    return !!hi && isSameDay(d, hi);
   }
 
   protected isInRange(d: Date): boolean {
-    if (!this.rangeMode()) return false;
-    const s = this.rangeStart();
-    const end = this.previewEnd();
-    if (!s || !end) return false;
-    const [lo, hi] = isAfter(end, s) ? [s, end] : [end, s];
+    const { lo, hi } = this.paintedRange();
+    if (!lo || !hi) return false;
     const day = startOfDay(d);
     return isAfter(day, startOfDay(lo)) && isBefore(day, startOfDay(hi));
   }

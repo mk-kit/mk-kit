@@ -261,3 +261,13 @@ $momentum-dark: (
   color-scheme: dark;
   @include emit($momentum-dark);
 }
+
+/* The durations above outrank the zeros of the base theme: repeat them. */
+@media (prefers-reduced-motion: reduce) {
+  #{$preset} {
+    --mk-duration-instant: 0ms;
+    --mk-duration-fast: 0ms;
+    --mk-duration-normal: 0ms;
+    --mk-duration-slow: 0ms;
+  }
+}

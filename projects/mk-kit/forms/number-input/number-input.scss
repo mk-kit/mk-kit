@@ -33,6 +33,8 @@
 }
 
 .mk-number-input__field {
+  /* a stretched control gives the room to the number */
+  flex: 1 1 auto;
   width: 4.5rem;
   min-width: 0;
   padding: 0 var(--mk-space-2);

@@ -78,7 +78,7 @@
   cursor: pointer;
   user-select: none;
 }
-.mk-transfer-list__option:hover {
+.mk-transfer-list__option:hover:not(.mk-transfer-list__option--checked) {
   background-color: var(--mk-hover-overlay);
 }
 .mk-transfer-list__option:focus-visible {

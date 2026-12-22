@@ -111,6 +111,74 @@ for (const [preset, presetCss] of [
   });
 }
 
+describe('solid buttons keep their label readable while they are hovered and pressed', () => {
+  for (const [name, source] of [['glass', glassCss], ['emboss', embossCss]] as const) {
+    for (const theme of ['light', 'dark'] as const) {
+      for (const [tone, state] of [['primary', 'hover'], ['primary', 'active'], ['danger', 'hover'], ['success', 'hover'], ['warning', 'hover'], ['info', 'hover']]) {
+        it(`${name}, ${theme}: ${tone}-${state}`, () => {
+          expect(mkContrastRatio(token(`${tone}-contrast`, theme, source), token(`${tone}-${state}`, theme, source))).toBeGreaterThanOrEqual(AA);
+        });
+      }
+    }
+  }
+});
+
+describe('forced colours', () => {
+  // The browser lays a Canvas plate under text, so a filled part must opt out
+  // or its label is white on white.
+  const forced = css.slice(css.lastIndexOf('@media (forced-colors: active)')).replace(/\/\*[^]*?\*\//g, '');
+  for (const part of ['.mk-button--solid', '.mk-button-toggle--selected .mk-button-toggle__btn', '.mk-fab__button', '.mk-event-calendar__pill']) {
+    it(`${part} keeps its label`, () => {
+      const rule = [...forced.matchAll(/([^{}]+)\{([^}]*)\}/g)].find(
+        ([, selector, body]) => selector.split(',').some((s) => s.trim() === part) && body.includes('forced-color-adjust: none'),
+      );
+      expect(rule?.[2]).toContain('color: HighlightText');
+    });
+  }
+  it('tells empty stars from filled ones without colour', () => {
+    expect(forced).toMatch(/\.mk-rating__star:not\(\.mk-rating__star--filled\) svg \{\s*fill: none/);
+  });
+});
+
+describe('presets and people who turn motion down', () => {
+  for (const [name, presetCss] of [['momentum', momentumCss], ['glass', glassCss]] as const) {
+    it(`"${name}" sets the durations, so it also zeroes them for reduced motion`, () => {
+      // Its selector outranks the `:root` zeros of the base theme.
+      const zeroed = presetCss.match(/prefers-reduced-motion: reduce\)\s*\{\s*\[data-mk-preset[^{]*\{[^}]*--mk-duration-slow: 0ms/);
+      expect(zeroed).not.toBeNull();
+    });
+  }
+  it('"emboss" leaves the durations to the base theme', () => {
+    expect(embossCss).not.toContain('--mk-duration-slow:');
+  });
+});
+
+describe('a rating shows how many stars there are, not only the filled ones (3:1)', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    it(`${theme}: outlines, empty and filled`, () => {
+      const glass = (name: string) => token(name, theme, glassCss);
+      const emboss = (name: string) => token(name, theme, embossCss);
+      expect(mkContrastRatio(glass('glass-edge'), glass('surface'))).toBeGreaterThanOrEqual(3);
+      expect(mkContrastRatio(glass('warning'), glass('surface'))).toBeGreaterThanOrEqual(3);
+      expect(mkContrastRatio(emboss('border-strong'), emboss('surface'))).toBeGreaterThanOrEqual(3);
+      expect(mkContrastRatio(emboss('warning'), emboss('surface'))).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
+
+describe('the action of a snackbar, on the bar in the inverse colour', () => {
+  for (const [name, source] of [['base', baseCss], ['momentum', momentumCss], ['glass', glassCss], ['emboss', embossCss]] as const) {
+    for (const theme of ['light', 'dark'] as const) {
+      it(`${name}, ${theme}`, () => {
+        // color-mix(in srgb, primary 55%, text-inverse), see snackbar.scss
+        const primary = token('primary', theme, source);
+        const ink = token('text-inverse', theme, source).map((v, i) => primary[i] * 0.55 + v * 0.45) as unknown as MkRgb;
+        expect(mkContrastRatio(ink, token('surface-inverse', theme, source))).toBeGreaterThanOrEqual(AA);
+      });
+    }
+  }
+});
+
 describe('preset "emboss": what depth alone must not carry', () => {
   for (const theme of ['light', 'dark'] as const) {
     const at = (name: string) => token(name, theme, embossCss);

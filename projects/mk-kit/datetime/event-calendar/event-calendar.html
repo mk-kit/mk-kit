@@ -80,7 +80,7 @@
             @for (event of cell.visible; track $index) {
               <span
                 class="mk-event-calendar__pill"
-                [style.background-color]="event.color || 'var(--mk-primary)'"
+                [style.--mk-event-color]="event.color || null"
                 [title]="event.title"
                 (click)="onEventClick($event, event)"
               >
@@ -150,7 +150,7 @@
               [style.left.%]="(100 / p.lanes) * p.lane"
               [style.width.%]="100 / p.lanes"
               [style.transform]="blockTransform(p)"
-              [style.background-color]="p.event.color || 'var(--mk-primary)'"
+              [style.--mk-event-color]="p.event.color || null"
               [title]="placementTitle(p)"
               [attr.aria-label]="editable() ? blockAriaLabel(p) : null"
               [attr.aria-roledescription]="editable() ? movableRoledescription : null"
@@ -188,7 +188,7 @@
               @for (event of col.allDay; track $index) {
                 <span
                   class="mk-event-calendar__pill"
-                  [style.background-color]="event.color || 'var(--mk-primary)'"
+                  [style.--mk-event-color]="event.color || null"
                   [title]="event.title"
                   (click)="onEventClick($event, event)"
                 >

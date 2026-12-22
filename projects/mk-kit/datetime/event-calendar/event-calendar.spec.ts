@@ -28,6 +28,16 @@ describe('MkEventCalendar', () => {
     throw new Error(`cell for day ${day} not found`);
   }
 
+  it("hands an event's own colour to the stylesheet, and nothing for the default", () => {
+    fixture.componentRef.setInput('events', [
+      { date: new Date(2026, 6, 9), title: 'Own', color: '#ffd400' },
+      { date: new Date(2026, 6, 9), title: 'Default' },
+    ] satisfies MkCalendarEvent[]);
+    fixture.detectChanges();
+    const pills = [...fixture.nativeElement.querySelectorAll('.mk-event-calendar__pill')] as HTMLElement[];
+    expect(pills.map((p) => p.style.getPropertyValue('--mk-event-color'))).toEqual(['#ffd400', '']);
+  });
+
   it('groups events onto the correct day cell', () => {
     const events: MkCalendarEvent[] = [
       { date: new Date(2026, 6, 9, 10, 0), title: 'Standup' },
