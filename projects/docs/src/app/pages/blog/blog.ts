@@ -6,6 +6,8 @@ export interface BlogPost {
   title: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
+  /** ISO date of the last real change of the text; also the page's `lastmod`. */
+  updated?: string;
   summary: string;
   tags: string[];
 }
