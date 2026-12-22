@@ -844,7 +844,7 @@ interface NestedSection {
         color: var(--mk-text-muted);
         background: var(--mk-surface);
         border: var(--mk-border-width) solid var(--mk-border);
-        border-radius: var(--mk-radius-full, 999px);
+        border-radius: var(--mk-radius-pill);
       }
       .dnd-col__list {
         list-style: none;

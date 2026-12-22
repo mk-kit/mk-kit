@@ -253,3 +253,17 @@ code.docs-inline {
     color: var(--mk-primary-subtle-text);
   }
 }
+
+/* Forced colours: filled parts of the site itself, as in the library's own
+   block (otherwise their text is white on a white plate). */
+@media (forced-colors: active) {
+  .docs-brand__mark,
+  .api-entry--active {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  .api-entry--active * {
+    color: inherit !important;
+  }
+}

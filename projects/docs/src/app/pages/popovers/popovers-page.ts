@@ -252,7 +252,7 @@ import { DocsExample } from '../../shared/docs-example';
         flex: none;
         width: 2.5rem;
         height: 2.5rem;
-        border-radius: var(--mk-radius-full);
+        border-radius: var(--mk-radius-pill);
         background: var(--mk-primary);
         color: var(--mk-primary-contrast);
         font-size: var(--mk-font-size-sm);

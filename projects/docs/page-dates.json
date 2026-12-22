@@ -1,7 +1,7 @@
 {
   "/components/badges-avatars": {
-    "updated": "2026-08-28",
-    "hash": "ec81d4a30a2d8104"
+    "updated": "2026-12-22",
+    "hash": "e68ecf7cfd082381"
   },
   "/components/cards-lists": {
     "updated": "2026-08-26",
@@ -64,8 +64,8 @@
     "hash": "de7e12df13619343"
   },
   "/components/popovers": {
-    "updated": "2026-12-21",
-    "hash": "ff14646ac4c88499"
+    "updated": "2026-12-22",
+    "hash": "b8845a2f6d6d6230"
   },
   "/components/dialogs": {
     "updated": "2026-08-26",
@@ -104,8 +104,8 @@
     "hash": "6a19ff4f88e4945b"
   },
   "/theming": {
-    "updated": "2026-12-21",
-    "hash": "099a7463248224f3"
+    "updated": "2026-12-22",
+    "hash": "f8a6d30d85371c30"
   },
   "/core-services": {
     "updated": "2026-08-30",
@@ -148,8 +148,8 @@
     "hash": "134d12ec4067f7d2"
   },
   "/components/drag-drop": {
-    "updated": "2026-09-05",
-    "hash": "4d8d90efaa158ada"
+    "updated": "2026-12-22",
+    "hash": "7c7103dd2eebe0c4"
   },
   "/components/context-menu": {
     "updated": "2026-08-26",
@@ -272,8 +272,8 @@
     "hash": "8cd3f65b730026aa"
   },
   "/api": {
-    "updated": "2026-12-21",
-    "hash": "e7e2ddeda8212549"
+    "updated": "2026-12-22",
+    "hash": "589db79514768b68"
   },
   "/cost": {
     "updated": "2026-12-21",
